@@ -2,7 +2,7 @@
 
 Línea base main afb96e8: 86/86 pruebas Node y Chromium modular WebGL/offline PASS. La investigación real de REA y los resultados originales están en docs/REA-INVESTIGATION.md y docs/evidence.
 
-Candidata: 95/95 Node. Incluye las 86 regresiones anteriores, eventos de recogida/entrega sin mutación de estado, navegación de menús con mando, normales de vegetación, carga real de los cuatro GLB, cache asíncrona/recursos compartidos, integridad de modelos, articulaciones, siluetas, identidades de partidas, animación de personajes, cuatro perfiles y pasos fijos con 120 Hz. El validador comprueba Three.js fijado, licencia, cache PWA, integridad/frescura de distribución y HTML inline. npm audit: 0 vulnerabilidades observadas.
+Candidata: 96/96 Node. Incluye las 86 regresiones anteriores, eventos de recogida/entrega sin mutación de estado, navegación de menús con mando, normales de vegetación, carga real de los cuatro GLB, cache asíncrona/recursos compartidos, integridad de modelos, articulaciones, siluetas, identidades de partidas, animación de personajes, cuatro perfiles y pasos fijos con 120 Hz. El validador comprueba Three.js fijado, licencia, cache PWA, integridad/frescura de distribución y HTML inline. npm audit: 0 vulnerabilidades observadas.
 
 Pruebas Chromium ejecutadas:
 

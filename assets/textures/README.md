@@ -1,6 +1,6 @@
 # Texturas originales
 
-Las texturas se construyen determinísticamente en `src/materials/library.js` con Canvas local: color, normal, rugosidad y oclusión de asfalto/estuco; un atlas compartido de rótulos ficticios. El juego incluye el algoritmo en el bundle y no descarga estas imágenes.
+Las texturas se construyen determinísticamente en `src/materials/library.js` con Canvas local: color, normal, rugosidad y oclusión de asfalto/estuco/madera/ladrillo; un atlas compartido de rótulos ficticios. El juego incluye el algoritmo en el bundle y no descarga estas imágenes.
 
 `python3 tests/visual_qa.py` exporta los PNG reales de la biblioteca antes de tomar las capturas. Son recursos originales del proyecto, sin fuentes externas ni IA generativa. El atlas tiene 16 celdas de 512 × 128 dentro de una imagen de 2048 × 512. Los mapas de superficie son de 128 × 128, repetidos en coordenadas mundiales para mantener la escala del grano.
 

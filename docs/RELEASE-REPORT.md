@@ -22,7 +22,7 @@ No se han modificado model.js, traffic.js, customers.js, stunts.js, legends.js, 
 ## Validación observada
 
 - Línea base: 86/86 Node y Chromium WebGL/offline.
-- Candidata: 95/95 Node, validador de recursos/licencias/distribución, npm audit sin vulnerabilidades.
+- Candidata: 96/96 Node, validador de recursos/licencias/distribución, npm audit sin vulnerabilidades.
 - Chromium modular WebGL + recarga offline: PASS.
 - HTML autónomo con red desactivada: PASS. file:// bloqueado por política administrativa del Chromium local, no por una excepción JavaScript del juego; CI tiene un gate separado para file://.
 - Fallback forzado: PASS.
@@ -42,4 +42,4 @@ La versión no se presenta como final comercial. Hay límites artísticos y téc
 
 ## Publicación
 
-RC.1 puede integrarse y publicarse después de que los gates obligatorios y la inspección de capturas de la revisión final estén superados. La denominación GOLD permanece reservada para una aceptación artística y física suficiente; no se asigna una puntuación arbitraria. La versión desplegada y sus comprobaciones se registran al finalizar. No force push.
+RC.1 puede integrarse y publicarse después de que los gates obligatorios y la inspección de capturas de la revisión final estén superados. La denominación GOLD permanece reservada para una aceptación artística y física suficiente; no se asigna una puntuación arbitraria. La versión desplegada y sus comprobaciones se registran en la [PR de publicación](https://github.com/ivan7800/CRAZY-CAB-404/pull/1) y en [Actions](https://github.com/ivan7800/CRAZY-CAB-404/actions). La URL de juego es https://ivan7800.github.io/CRAZY-CAB-404/ y la comparación visual está en docs/visual-comparison.html. No force push.

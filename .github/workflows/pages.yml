@@ -47,12 +47,16 @@ jobs:
           cp index.html style.css CRAZY-CAB-404.html manifest.webmanifest icon.svg icon-192.png icon-512.png sw.js THIRD_PARTY_ASSETS.md site/
           cp dist/game.js dist/build.json site/dist/
           cp vendor/THREE-LICENSE.txt site/vendor/
+          cp README.md QA.md CHANGELOG.md site/
+          cp -r assets docs site/
           touch site/.nojekyll
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: remastered-real-captures
-          path: docs/captures/
+          path: |
+            docs/captures/
+            assets/textures/
       - uses: actions/upload-artifact@v4
         with:
           name: remastered-3.0-rc-distribution
