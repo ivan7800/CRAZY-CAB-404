@@ -47,7 +47,7 @@ function building(b,lib,x,z,w,d,h,art,k,row){
  for(const side of [-1,1])for(const axis of [0,1]){
   const length=axis?d:w,count=Math.max(2,Math.floor(length/3.2)),front=(axis?x:z)+side*((axis?w:d)/2+.035);
   const P=(u,y,v)=>axis?[front+side*v,y,z+u]:[x+u,y,front+side*v];
-  const entranceGround=groundHeight(axis?front:x,axis?z:front),rise=floor-entranceGround;for(let step=0;step<Math.ceil(rise/.18);step++){const yy=entranceGround+(step+1)*.18,projection=(Math.ceil(rise/.18)-step)*.20+.12;b.put('box',trim,...P(0,yy-.09,projection/2),axis?projection:2.4,.18,axis?2.4:projection);}
+  const entranceGround=groundHeight(axis?front:x,axis?z:front),rise=floor-entranceGround;for(let step=0;step<Math.ceil(rise/.18);step++){const yy=entranceGround+(step+1)*.18,projection=Math.min(1.05,(Math.ceil(rise/.18)-step)*.14+.12);b.put('box',trim,...P(0,yy-.09,projection/2),axis?projection:2.4,.18,axis?2.4:projection);}
   const box=(col,u,y,v,ww,hh,dd,kind='stone')=>b.put('box',col,...P(u,y,v),axis?dd:ww,hh,axis?ww:dd,0,0,0,kind);
   for(let level=0;level<Math.floor((h-2)/3.2);level++){
    let yy=floor+3.1+level*3.2;
@@ -99,7 +99,7 @@ export function buildCity(lib){
   }else for(let side of [-1,1])for(let q of [-1,1]){
    const xx=x+side*(shortcut?12:9),zz=z+q*9,ww=shortcut?10.3:15.5;
    let h=j===0?6+(i%2)*2:j===1?12+(k%3)*3.2:j===2?9+(k%3)*3.2:j===3?23+(k%4)*5:j===4?6+(k%3)*3:6+(k%2)*2.5;
-   building(b,lib,xx,zz,ww,15.2,h,art,k+side+q,j);
+   building(b,lib,xx,zz,ww,14,h,art,k+side+q,j);
   }
   if(shortcut){surface(root,lib,x,z,10,40,(a,c)=>groundHeight(a,c)+.19,0x7b8581,2,'road');for(let t=-16;t<=16;t+=5)b.put('box',0xffd473,x,groundHeight(x,z+t)+.22,z+t,.16,.02,2);}
   for(let side of [-1,1])for(let q of [-1,1]){
@@ -108,7 +108,7 @@ export function buildCity(lib){
    let xx=x+side*17,zz=z+q*15,yy=groundHeight(xx,zz);b.put('round',0xb98362,xx,yy+.35,zz,1.4,.6,1.2);b.put('sphere',0x598766,xx,yy+.83,zz,1.8,.8,1.5,0,0,0,'leaf');
   }
   for(let side of [-1,1]){let xx=x+side*19,zz=z,yy=groundHeight(xx,zz);b.put('cylinder',0x315563,xx,yy+2.4,zz,.13,4.7,.13,0,0,0,'metal');b.put('round',0x315563,xx,yy+4.8,zz,.28,.16,1.4,0,0,0,'metal');b.put('round',0xffe6ad,xx,yy+4.72,zz+.40,.23,.06,.53,0,0,0,'light');}
-  let xx=x+(shortcut?13:-12),zz=z+18,yy=groundHeight(xx,zz);b.put('round',0xac7952,xx,yy+.48,zz,2.4,.16,.72,0,0,0,'wood');b.put('round',0xac7952,xx,yy+.83,zz+.3,2.4,.50,.12,0,0,0,'wood');for(let side of [-1,1])b.put('box',0x3c5960,xx+side*.85,yy+.25,zz,.1,.4,.65,0,0,0,'metal');
+  let xx=x+(shortcut?13:-12),zz=z+16.5,yy=groundHeight(xx,zz);b.put('round',0xac7952,xx,yy+.48,zz,2.4,.16,.72,0,0,0,'wood');b.put('round',0xac7952,xx,yy+.83,zz+.3,2.4,.50,.12,0,0,0,'wood');for(let side of [-1,1])b.put('box',0x3c5960,xx+side*.85,yy+.25,zz,.1,.4,.65,0,0,0,'metal');
   b.put('cylinder',0x40746f,x+17,groundHeight(x+17,z)+.46,z, .60,.9,.60,0,0,0,'metal');
  }
  // Four original ramps, identical footprint/height and direction to the simulation.

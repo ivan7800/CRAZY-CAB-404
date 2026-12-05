@@ -1,8 +1,8 @@
 {
   "version": "3.0.0-rc.1",
   "three": "0.180.0",
-  "hash": "af5950b52d942b84",
-  "bytes": 5553224,
+  "hash": "26110be176daa5df",
+  "bytes": 5553240,
   "inputs": [
     "src/performance.js",
     "src/legends.js",
