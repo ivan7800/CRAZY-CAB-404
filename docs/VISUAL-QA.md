@@ -35,7 +35,8 @@ La comparación navegable está en [visual-comparison.html](visual-comparison.ht
 9. Materiales cacheados sin recepción de sombras tras LOW → HIGH: recompilación al cambiar la capacidad de sombras.
 10. Normales de frondas canceladas por caras duplicadas: corregidas, con doble cara en el material.
 11. Escaleras, toldos y bancos separados del corredor de evasión peatonal, manteniendo el plano y las colisiones originales.
-12. Fundaciones sobre pendiente: elevación de plataforma por extremos y escaleras, dentro de manzanas sólidas.
+12. Marina: cotas de cascos corregidas respecto al agua, explanada para contenedores, pilotes y bases de faro/garaje prolongados bajo la línea de agua.
+13. Fundaciones sobre pendiente: elevación de plataforma por extremos y escaleras, dentro de manzanas sólidas.
 
 ## Límites residuales
 

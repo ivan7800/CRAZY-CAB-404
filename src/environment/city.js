@@ -113,15 +113,16 @@ export function buildCity(lib){
  }
  // Four original ramps, identical footprint/height and direction to the simulation.
  for(const r of RAMPS){surface(root,lib,r.x,r.z,r.width,r.length,(x,z)=>groundHeight(x,z)+rampHeight(r,x,z)+.04,0xcb8853,.5);for(let i=0;i<6;i++)surface(root,lib,r.x,r.z-4+i*1.6,r.width-.3,.20,(x,z)=>groundHeight(x,z)+rampHeight(r,x,z)+.06,0xffd896,.20);}
- // Hand-composed marina: piers, container stacks, lighthouses and sailing silhouettes.
+ // Hand-composed marina: a grounded apron, supported piers and original sailing silhouettes.
+ b.put('box',0xb7b49e,0,-.55,184,352,1.1,12);
  for(const x of [-130,-65,65,130]){
   b.put('box',0xae9772,x,-.15,195,15,.8,31,0,0,0,'wood');
-  for(let q of [-6,6])for(let z of [185,197,208])b.put('cylinder',0x887459,x+q,-.1,z,.6,2,.6,0,0,0,'wood');
+  for(let q of [-6,6])for(let z of [185,197,208])b.put('cylinder',0x887459,x+q,-.3,z,.6,3,.6,0,0,0,'wood');
   b.put('cylinder',0xe5b957,x,7,187,1,14,1,0,0,0,'metal');b.put('box',0xe5b957,x+6,13.8,187,13,.4,.5,0,0,0,'metal');b.put('cylinder',0x52646c,x+11,10.4,187,.07,6,.07,0,0,0,'metal');
  }
- for(let i=0;i<10;i++){let x=-150+i*31,z=221+(i%3)*8;b.put('round',0xf5e4bd,x,.25,z,3.4,1.1,9);b.put('round',0x216779,x,.85,z+.4,2.8,.23,7);b.put('round',0xf3eddf,x,1.37,z+.7,2.1,1,2.8);b.put('cylinder',0xd6e0d1,x,5.5,z,.08,10,.08,0,0,0,'metal');const sail=new T.Shape();sail.moveTo(0,0);sail.lineTo(0,8);sail.lineTo(3.2,0);const g=new T.ShapeGeometry(sail),m=new T.Mesh(g,lib.material(0xffedcd));m.position.set(x,1.1,z);m.material.side=T.DoubleSide;root.add(m);}
+ for(let i=0;i<10;i++){let x=-150+i*31,z=221+(i%3)*8;b.put('round',0xf5e4bd,x,-.50,z,3.4,1.1,9);b.put('round',0x216779,x,.10,z+.4,2.8,.23,7);b.put('round',0xf3eddf,x,.62,z+.7,2.1,1,2.8);b.put('cylinder',0xd6e0d1,x,4.75,z,.08,10,.08,0,0,0,'metal');const sail=new T.Shape();sail.moveTo(0,0);sail.lineTo(0,8);sail.lineTo(3.2,0);const g=new T.ShapeGeometry(sail),m=new T.Mesh(g,lib.material(0xffedcd));m.position.set(x,.35,z);m.material.side=T.DoubleSide;root.add(m);}
  for(let i=0;i<8;i++){const x=-162+i*7,z=185;for(let level=0;level<1+i%2;level++){b.put('box',[0xd47454,0x397d89,0xe8c576][i%3],x,1.2+level*2.5,z,6,2.4,3);for(let q=-2;q<=2;q++)b.put('box',0x536d6c,x+q,1.2+level*2.5,z+1.52,.045,2.2,.05);}}
- b.put('cylinder',0xf2e5c6,155,8,203,5.6,16,5.6);b.put('cylinder',0xd97659,155,12,203,5.65,2.5,5.65);b.put('cylinder',0x3c6b7b,155,17,203,6.4,2.5,6.4,0,0,0,'glass');b.put('cone',0x41696d,155,19,203,7.8,2,7.8);
+ b.put('cylinder',0xbdb79f,155,-.65,203,8.5,2.4,8.5);b.put('cylinder',0xf2e5c6,155,8,203,5.6,16,5.6);b.put('cylinder',0xd97659,155,12,203,5.65,2.5,5.65);b.put('cylinder',0x3c6b7b,155,17,203,6.4,2.5,6.4,0,0,0,'glass');b.put('cone',0x41696d,155,19,203,7.8,2,7.8);
  // Broad continuous coastal ridges, rather than a row of cone primitives.
  for(let layer=0;layer<3;layer++){
   const geo=new T.PlaneGeometry(1400,170,100,14);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position;
