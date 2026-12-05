@@ -1,5 +1,5 @@
 // Generated from the distribution. No CDN; no arbitrary request caching.
-const CACHE='crazy-cab-404-remastered-392c4fb579dba073',PREFIX='crazy-cab-404-';
+const CACHE='crazy-cab-404-remastered-af5950b52d942b84',PREFIX='crazy-cab-404-';
 const FILES=["./","./index.html","./style.css","./dist/game.js","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./vendor/THREE-LICENSE.txt","./THIRD_PARTY_ASSETS.md"];
 const allowed=new Set(FILES.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'}))))));

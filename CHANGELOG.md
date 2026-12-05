@@ -1,6 +1,7 @@
 # 3.0.0-rc.1 — Remastered (2026-12-05)
 
 - Three.js r180 local sustituye al renderizador del ejecutable completo, conservando simulación, IA, audio, progresión e IDs anteriores.
+- Mapas PBR originales, atlas de rótulos, SSAO/FXAA, transiciones de pasajeros, chispas/aterrizajes/celebraciones y menús con mando.
 - Cuatro GLB originales, ciudad modular de seis distritos, materiales PBR, reflejos, sombras, cielo/mar, personajes articulados, efectos acotados y cámara con barrido conservador.
 - Título, HUD, garaje 3D con vista previa de bloqueados, ajustes de accesibilidad y cuatro perfiles gráficos.
 - Compilación reproducible, PWA versionada y HTML autónomo inline; fallback y recuperación de contexto.

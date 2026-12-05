@@ -8,8 +8,8 @@ Estado: **candidata de desarrollo, no GOLD**. Base: main afb96e89e55dd5e5aa1ded2
 - Cuatro GLB originales con siluetas distintas, interiores, conductores, materiales, ruedas y dirección visual. IDs y prestaciones conservados.
 - Ciudad reconstruida usando el plano anterior: seis distritos, 24 destinos, ocho atajos y cuatro rampas.
 - Fachadas con profundidad, balcones, comercios/toldos, terrazas, palmeras curvas, marina y horizonte continuo.
-- PBR, texturas procedurales originales, reflejos de entorno, cielo, agua, ACES, niebla, sombras y bloom moderado en ULTRA.
-- Peatones articulados, saludo y marcha, LOD por distancia; tráfico de menor coste.
+- PBR con mapas de color/normal/rugosidad/AO, atlas de rótulos, reflejos de entorno, cielo/agua, ACES, niebla, sombras, SSAO/FXAA en HIGH/ULTRA y bloom moderado en ULTRA.
+- Peatones articulados con marcha, saludo, impaciencia, evasión y transiciones de recogida/entrega; LOD por distancia; tráfico ligero con berlinas, compactos y minibuses.
 - HUD y menús nuevos, garaje con vista previa de bloqueados, créditos, accesibilidad y preferencias persistentes.
 - Cuatro perfiles, limitador hasta 120 Hz, simulación fija conservada, instancias, frustum y efectos con memoria acotada.
 - PWA versionada y HTML autónomo compilado de forma reproducible.
@@ -22,7 +22,7 @@ No se han modificado model.js, traffic.js, customers.js, stunts.js, legends.js, 
 ## Validación observada
 
 - Línea base: 86/86 Node y Chromium WebGL/offline.
-- Candidata: 91/91 Node, validador de recursos/licencias/distribución, npm audit sin vulnerabilidades.
+- Candidata: 95/95 Node, validador de recursos/licencias/distribución, npm audit sin vulnerabilidades.
 - Chromium modular WebGL + recarga offline: PASS.
 - HTML autónomo con red desactivada: PASS. file:// bloqueado por política administrativa del Chromium local, no por una excepción JavaScript del juego; CI tiene un gate separado para file://.
 - Fallback forzado: PASS.
@@ -34,12 +34,12 @@ No se han modificado model.js, traffic.js, customers.js, stunts.js, legends.js, 
 La versión no se presenta como final comercial. Hay límites artísticos y técnicos concretos:
 
 - Carrocerías, rostros y entornos siguen siendo arte procedural estilizado y requieren una aceptación visual más exigente; no se certifica el salto artístico solicitado como 9,5/10.
-- No hay personajes esqueléticos de producción ni animación detallada de puertas, embarque/desembarque o expresiones faciales.
-- No hay SSAO de pantalla completo, mapas de normales pintados, compresión de modelos especializada ni streaming de sectores. Hay sombras de contacto, sombreado PBR y LOD por densidad/distancia.
-- Tráfico conserva circuitos y dimensiones/colisiones aproximadas; no se añaden rutas, cruces peatonales autónomos ni autobuses de tamaño incompatible con los colliders.
+- El rig es jerárquico simple; hay embarque, desembarque y celebración, pero no expresiones faciales ni apertura detallada de puertas.
+- SSAO y los mapas PBR están integrados. Los recursos procedurales no usan compresión de modelos especializada ni streaming desde red; la ciudad acotada usa culling de instancias y LOD por densidad/distancia.
+- Tráfico conserva circuitos y dimensiones/colisiones aproximadas; no se añaden rutas ni cruces peatonales autónomos. Los minibuses visuales respetan las dimensiones aproximadas del tráfico anterior.
 - FPS, sensación de conducción, mando físico y calidad de audio pendientes de hardware real. No se afirma compatibilidad física completa con la lista de plataformas.
 - GitHub Actions y Pages deben verificarse sobre el commit publicado. Un despliegue verde de la base no valida la candidata.
 
 ## Publicación
 
-La rama de desarrollo y una PR borrador son el destino de revisión de RC.1. No integrar main ni desplegar la remasterización mientras los gates o la aceptación anterior sigan pendientes. El sitio oficial puede seguir sirviendo Ultra 2.0; eso no se registra como publicación de 3.0. No force push.
+RC.1 puede integrarse y publicarse después de que los gates obligatorios y la inspección de capturas de la revisión final estén superados. La denominación GOLD permanece reservada para una aceptación artística y física suficiente; no se asigna una puntuación arbitraria. La versión desplegada y sus comprobaciones se registran al finalizar. No force push.

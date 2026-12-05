@@ -32,8 +32,10 @@ La comparación navegable está en [visual-comparison.html](visual-comparison.ht
 6. Modelos GLB sin flags de sombras después de exportación: restaurados al parsear el modelo; sombras de contacto en todos los perfiles.
 7. Contador ULTRA que mostraba solo la última pasada: reset explícito y suma de las pasadas del compositor.
 8. Framing móvil del garaje: elevado para separar el taxi de las opciones.
-9. Fundaciones sobre pendiente: elevación de plataforma por extremos y escaleras, dentro de manzanas sólidas.
+9. Materiales cacheados sin recepción de sombras tras LOW → HIGH: recompilación al cambiar la capacidad de sombras.
+10. Normales de frondas canceladas por caras duplicadas: corregidas, con doble cara en el material.
+11. Fundaciones sobre pendiente: elevación de plataforma por extremos y escaleras, dentro de manzanas sólidas.
 
 ## Límites residuales
 
-La iluminación estilizada y los modelos procedurales siguen requiriendo refinamiento artístico. El puerto y zonas densas necesitan medición de GPU real. El rig es jerárquico simple, sin expresiones faciales ni animación detallada de embarque. No se declaran resueltos los objetivos de arte final, playthrough completo, compatibilidad física y rendimiento por dispositivo. Consultar RELEASE-REPORT.md.
+La iluminación estilizada y los modelos procedurales siguen requiriendo refinamiento artístico. El puerto y zonas densas necesitan medición de GPU real. El rig es jerárquico simple, con embarque/bajada/celebración y sin expresiones faciales ni apertura detallada de puertas. No se declaran resueltos los objetivos de arte final, playthrough completo, compatibilidad física y rendimiento por dispositivo. Consultar RELEASE-REPORT.md.

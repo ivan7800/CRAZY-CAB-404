@@ -10,20 +10,21 @@ src/main.js
   ├── pasos fijos de simulación a 60 Hz
   ├── vista (eye, at, FOV) + lectura de estado
   └── rendering/renderer.js
+       ├── state-adapter.js → eventos visuales a partir de cambios de estado
        ├── resources.js → GLTFLoader + caché y promesas compartidas
        ├── vehicles/models.js → modelos originales / tráfico ligero
        ├── environment/city.js → plano original + instancias / frustum / distancia
        ├── materials/library.js → materiales, grano y rótulos locales
        ├── atmosphere.js → cielo, agua, entorno, sol y sombras
        ├── characters/people.js → extremidades y animación de presentación
-       └── effects/arcade.js → partículas y marcas con capacidad fija
+       └── effects/arcade.js → partículas, chispas, celebraciones y marcas con capacidad fija
 ```
 
 La adaptación consiste en lectura de estado y transformaciones de actores persistentes. No copia ni vuelve a implementar tarifas, colisiones, IA o progresión. La selección de un conductor conserva su identificador y prestaciones anteriores, aunque el arquetipo visual se reconstruya.
 
 ## Propiedad de recursos
 
-Resources es propietario de los cuatro modelos parseados. Las solicitudes simultáneas comparten una promesa; cada consumidor recibe una jerarquía clonada con geometrías/materiales compartidos. MaterialLibrary posee cachés deterministas de materiales/texturas; los actores y efectos pertenecen al renderizador. dispose libera GPU, entorno, postprocesado, geometrías, materiales y texturas. Los caches tienen límites naturales (4 taxis, 24 vehículos, 72 peatones y 24 marcadores) y partículas/marcas tienen capacidad explícita.
+Resources es propietario de los cuatro modelos parseados. Las solicitudes simultáneas comparten una promesa; cada consumidor recibe una jerarquía clonada con geometrías/materiales compartidos. MaterialLibrary posee cachés deterministas de mapas de color, normal, rugosidad y AO, además de un atlas de rótulos; los actores y efectos pertenecen al renderizador. dispose libera GPU, entorno, postprocesado, geometrías, materiales y texturas. Los caches tienen límites naturales (4 taxis, 24 vehículos, 72 peatones y 24 marcadores) y partículas/marcas tienen capacidad explícita.
 
 La escena estática usa InstancedMesh. Cada conjunto conserva matrices fuente; las visibles se compactan por distancia y frustum cada cuatro dibujos. Se descartan detalles pequeños a distancia; peatones y tráfico tienen radios según perfil. Es LOD por densidad y distancia, no streaming de sectores desde red ni mallas esqueléticas comerciales.
 
@@ -39,4 +40,4 @@ Si falla WebGL2 o el contexto se pierde, se dispone el renderizador y se cambia 
 
 ## Límites deliberados
 
-La interfaz sigue orquestada en main para evitar una reorganización extensa. Los módulos de simulación permanecen en sus rutas originales. Hay PBR, texturas procedurales y sombras, pero no se presenta esta candidata como un paquete de arte modelado manualmente de calidad comercial. La lista detallada de aceptación pendiente está en RELEASE-REPORT.md.
+La interfaz sigue orquestada en main para evitar una reorganización extensa. Los módulos de simulación permanecen en sus rutas originales. Hay PBR, texturas procedurales, SSAO a media resolución, sombras, FXAA y bloom selectivo, pero no se presenta esta candidata como un paquete de arte modelado manualmente de calidad comercial. La lista detallada de aceptación pendiente está en RELEASE-REPORT.md.
