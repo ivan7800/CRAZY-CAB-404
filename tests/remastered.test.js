@@ -41,3 +41,5 @@ test('menu navigation reads vertical stick, d-pad and back without changing thro
 });
 
 test('curved palm leaves have finite outward lighting normals',()=>{const g=frondGeometry(),n=g.attributes.normal;assert.ok(Array.from(n.array).every(Number.isFinite));assert.ok(n.getY(15)>.6);assert.ok(Math.hypot(n.getX(15),n.getY(15),n.getZ(15))>.99);g.dispose();});
+
+test('Blue Rocket driver fits beneath the low sports roof',()=>{const c=buildCab('nico'),driver=c.getObjectByName('driver'),b=new Box3().setFromObject(driver);assert.ok(driver);assert.ok(b.max.y<TAXI_STYLES.nico.roof-.01);});

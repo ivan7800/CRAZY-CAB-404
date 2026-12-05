@@ -23,7 +23,7 @@ function coachwork(width,length,low,top){
 }
 function driver(parent,id){
  const skin=material(id==='mara'?0xb97e58:id==='nico'?0xc58e68:id==='lola'?0xe2a878:0x8c634b),shirt=material(id==='mara'?0x1b5b65:id==='nico'?0xf3dcaa:id==='lola'?0xf0cd69:0x353c59),hair=material(id==='lola'?0x602e25:0x2a292b);
- const g=new T.Group();g.position.set(-.42,.84,.05);parent.add(g);
+ const g=new T.Group();g.name='driver';g.position.set(-.42,id==='nico'?.66:.84,.05);parent.add(g);
  add(g,new T.CapsuleGeometry(.17,.24,3,7),shirt,0,.24,0);
  add(g,new T.SphereGeometry(.16,10,7),skin,0,.60,-.025).scale.set(.85,1.15,.9);
  add(g,new T.SphereGeometry(.166,10,6,0,Math.PI*2,0,Math.PI*.57),hair,0,.65,-.01);

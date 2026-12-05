@@ -36,7 +36,7 @@ export class RemasteredRenderer{
  }
  async selectDriver(id){
   if(this.driver===id)return;this.driver=id;const model=await this.resources.load(id);if(this.disposed||this.driver!==id)return;
-  this.player?.removeFromParent();this.garageCar?.removeFromParent();this.player=model;this.readyDriver=id;this.actorRoot.add(model);this.garageCar=model.clone(true);this.garageCar.position.y=.03;this.showroom.add(this.garageCar);
+  const rider=this.people.get('rider');if(rider&&rider.parent!==this.actorRoot)this.actorRoot.add(rider);this.player?.removeFromParent();this.garageCar?.removeFromParent();this.player=model;this.readyDriver=id;this.actorRoot.add(model);this.garageCar=model.clone(true);this.garageCar.position.y=.03;this.showroom.add(this.garageCar);
  }
  buildSignals(){const poleMat=this.library.material(0x315563,'metal'),red=this.library.material(0xe95947,'light'),green=this.library.material(0x4fe0a2,'light'),dark=this.library.material(0x264651);for(const p of SIGNALS)for(const axis of ['x','z']){const group=new T.Group(),x=p.x+(axis==='z'?8:-8),z=p.z+(axis==='z'?-8:8);group.position.set(x,groundHeight(x,z),z);const pole=new T.Mesh(new T.CylinderGeometry(.075,.10,3.8,7),poleMat);pole.position.y=1.9;group.add(pole);const box=new T.Mesh(new T.BoxGeometry(.37,.95,.32),dark);box.position.y=3.7;group.add(box);const lamps=[];for(let i=0;i<2;i++){const lamp=new T.Mesh(new T.SphereGeometry(.12,7,5),i?green:red);lamp.position.set(0,3.97-i*.45,-.18);group.add(lamp);lamps.push(lamp);}this.actorRoot.add(group);this.signalPool.push({group,lamps,p,axis,red,green,dark});}}
  vehicle(s,dt){
@@ -62,6 +62,7 @@ export class RemasteredRenderer{
    group.visible=true;group.position.set(p.x,groundHeight(p.x,p.z),p.z);group.children[1].position.y=3.7+Math.sin(s.elapsed*3)*.18;for(const mesh of group.children)mesh.material.color.set('#'+markerColor(s,id));
    if(!s.job&&!s.challenge)this.person('fare:'+id,{...p,shirt:markerColor(s,id),walk:0,dir:1},s.elapsed,true);
   }
+  if(s.job&&this.player&&!this.transfers.some(t=>t.type==='pickup'&&s.elapsed-t.start<t.duration)){const rider=this.person('rider',{id:s.job.from,x:c.x,z:c.z,shirt:customerProfile(s.job.profile).color,walk:0,dir:1},s.elapsed);if(rider){this.player.add(rider);rider.position.set(.42,.56,.63);rider.rotation.set(0,0,0);rider.scale.setScalar(.5);for(let i=0;i<4;i++)rider.userData.limbs[i].rotation.set(i%2?.4:Math.PI/2,0,0);}}
   this.transfers=this.transfers.filter(p=>s.elapsed-p.start<p.duration);
   for(const transfer of this.transfers){
    const t=Math.max(0,Math.min(1,(s.elapsed-transfer.start)/transfer.duration)),pick=transfer.type==='pickup',door={x:c.x+Math.cos(c.yaw)*1.1,z:c.z+Math.sin(c.yaw)*1.1};
