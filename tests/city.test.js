@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {BLOCKS,GRID,ROAD,LIMIT,SHORTCUT_WIDTH,STOPS,groundHeight,blocked,routeDistance,dist,create,step,district} from '../src/model.js';
+import {city,actors} from '../src/world.js';
+test('hand-authored city has six districts, 36 blocks and eight unique shortcuts',()=>{assert.equal(BLOCKS.length,36);assert.equal(new Set(BLOCKS.map(b=>`${b.x},${b.z}`)).size,36);assert.equal(BLOCKS.filter(b=>b.shortcut).length,8);assert.equal(new Set(BLOCKS.map(b=>district(b.z))).size,6);});
+test('terrain is continuous with safe grades and 18m elevation span',()=>{assert.equal(groundHeight(0,-174),18);assert.equal(groundHeight(0,174),0);for(let z=-178;z<178;z+=.25)assert.ok(Math.abs(groundHeight(0,z+.25)-groundHeight(0,z))<.08);});
+test('every shortcut connects two main roads and has collision walls',()=>{for(let b of BLOCKS){assert.equal(blocked(b.x,b.z),!b.shortcut);if(b.shortcut){for(let z=b.z-GRID/2;z<=b.z+GRID/2;z+=.5)assert.equal(blocked(b.x,z),false);assert.equal(blocked(b.x+SHORTCUT_WIDTH/2,b.z),true);assert.equal(blocked(b.x-SHORTCUT_WIDTH/2,b.z),true);}}});
+test('all stops connected by navigable grid with conservative route lengths',()=>{for(let a of STOPS)for(let b of STOPS){let d=routeDistance(a,b);assert.ok(d>=dist(a,b)-.001);assert.equal(d,routeDistance(b,a));assert.ok(d<=696);}
+// Flood-fill at 1m resolution to verify actual collision connectivity.
+let todo=[[0,0]],seen=new Set(['0,0']);for(let i=0;i<todo.length;i++){let [x,z]=todo[i];for(let [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){let a=x+dx,b=z+dz,k=`${a},${b}`;if(!seen.has(k)&&!blocked(a,b)){seen.add(k);todo.push([a,b]);}}}for(let p of STOPS)assert.ok(seen.has(`${p.x},${p.z}`),p.name);});
+test('drive north through every shortcut without colliding',()=>{for(let b of BLOCKS.filter(b=>b.shortcut)){let s=create('free');s.traffic=[];Object.assign(s.car,{x:b.x,z:b.z+GRID/2,yaw:0,v:10});for(let i=0;i<100;i++)step(s,{throttle:1},.05);assert.ok(s.car.z<b.z-GRID/2,JSON.stringify(b));}});
+test('city and elevated actors generate finite bounded mesh',()=>{let m=city();assert.ok(m.a.length>0&&m.a.length/9<750000);assert.ok(m.a.every(Number.isFinite));let s=create('free');s.car.z=-145;assert.ok(actors(s).a.every(Number.isFinite));});

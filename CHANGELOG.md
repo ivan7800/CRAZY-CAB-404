@@ -1,0 +1,13 @@
+# Changelog
+
+## R02 — Palm Bay Premium (0.2.0)
+- Hand-authored 36-block layout, six named districts and eight drive-through shortcuts.
+- 24 destinations (nine added); rotating passenger replacements and fares/time budgets based on main-road route lengths.
+- Continuous terrain, 0–18 m elevation; grade resistance, elevated actors and tracking camera.
+- Distinct villas, market stalls, towers, hotels, garages, port warehouses, plazas, parks, four piers and lighthouse.
+- Shared collision layout, 2D fallback and minimap; shortcut markers and district/elevation HUD.
+- 16 Node tests pass and Chromium inline 2D smoke test passes. GPU visual verification pending.
+- R01 remains unchanged; no external assets or dependencies introduced.
+
+## R01 — Arcade Engine (0.1.0)
+- Original WebGL engine, 36 blocks, 15 destinations, 18 traffic cars, three modes, fares and tips, boost/drift, local records and controls.
