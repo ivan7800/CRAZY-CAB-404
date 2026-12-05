@@ -1,3 +1,7 @@
+# R08 QA — 2026-12-05
+
+70/70 synchronous source tests passed using V8 with minimal test/assert adapter, not Node CLI. Includes 11 new roster, mode, checkpoint, unlock, record and mesh tests. Portable script parsed; all UI IDs resolved; simulated DOM/Canvas initialization, driver selection, free-mode save, unlock and challenge HUD/result checked. Trial route uses 836 m of estimated main-road distance including start. No real browser or physical controller playthrough; challenge balance remains provisional. R07 GitHub Actions completed successfully before R08. REA not executed.
+
 # R07 QA — 2026-12-05
 
 Candidate: 57/57 synchronous V8 source tests passed using minimal test/assert adapter, not Node CLI. After a station-setting guard was added, all ten music tests reran successfully, including a simulated Web Audio graph for pause/mute/resume/track switching. Portable script parsed. R06 GitHub Actions completed successfully before R07. Real audio output, browser autoplay, listening quality and final mix have not been verified. No copied commercial music or external samples; original synthesized instrumental arrangements. REA documentation consulted; REA not executed.

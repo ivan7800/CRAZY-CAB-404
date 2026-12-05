@@ -1,5 +1,11 @@
 # Changelog
 
+## R08 — Taxi Legends (0.8.0)
+- Four original drivers and distinct taxi colors, chassis and handling; two initial and two unlockable.
+- Ordered eight-checkpoint time trial and timed stunt challenge, independent local records and progression.
+- Integrated garage selector, unlock requirements, challenge HUD and shared 3D/2D checkpoint markers.
+
+
 ## R07 — Palm Bay FM (0.7.0)
 - Four original 32-bar instrumental arrangements, automatic station rotation, manual next track, independent persisted volumes.
 - Web Audio engine, wind, drift and action effects; bounded voices and pause/mute scheduling.

@@ -1,4 +1,4 @@
-# CRAZY CAB 404 — R07 Palm Bay FM
+# CRAZY CAB 404 — R08 Taxi Legends
 
 Prototipo independiente de conducción arcade de taxis, código y recursos geométricos originales. Sin assets, música, código ni marcas del juego de referencia. No afiliado a SEGA.
 
@@ -9,10 +9,10 @@ Prototipo independiente de conducción arcade de taxis, código y recursos geom�
 - Detente en el círculo de color de un cliente, sigue flecha/minimapa y detente en el verde. Consigue propinas por esquivas cercanas y derrapes mientras progresas hacia el destino; los golpes reducen la comodidad. Arcade 180 s, relajado 300 s, paseo libre sin límite global. Los clientes sí tienen límite individual.
 
 ## Publicación
-Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R06 completado correctamente; R07 pendiente de ejecución).
+Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R07 completado correctamente; R08 pendiente de ejecución).
 
 ## Arquitectura
-`src/music.js` composiciones y eventos; `src/audio.js` síntesis Web Audio; `src/stunts.js` rampas, saltos y combos; `src/customers.js` perfiles, ofertas, economía y valoración; `src/traffic.js` tráfico, señales y peatones; `src/model.js` simulación independiente, `src/gl.js` renderizador WebGL 1 original, `src/world.js` geometría y objetos, `src/fallback.js` vista superior 2D, `src/main.js` controles/interfaz/audio, `tools/build_portable.py` compilación HTML sin dependencias externas.
+`src/legends.js` conductores, desafíos y progresión; `src/music.js` composiciones y eventos; `src/audio.js` síntesis Web Audio; `src/stunts.js` rampas, saltos y combos; `src/customers.js` perfiles, ofertas, economía y valoración; `src/traffic.js` tráfico, señales y peatones; `src/model.js` simulación independiente, `src/gl.js` renderizador WebGL 1 original, `src/world.js` geometría y objetos, `src/fallback.js` vista superior 2D, `src/main.js` controles/interfaz/audio, `tools/build_portable.py` compilación HTML sin dependencias externas.
 
 ## QA
 `npm test` con Node 22. Prueba Chromium opcional: instalar Playwright (`python -m pip install playwright`), instalar navegador (`python -m playwright install chromium`), ejecutar `python tests/browser.py`. Para documento autónomo sin servidor: `CAB_INLINE=1 python tests/browser.py` (PowerShell: `$env:CAB_INLINE='1'; python tests/browser.py`).
@@ -40,3 +40,6 @@ Dirección low-poly arcade original: carrocerías facetadas, parabrisas inclinad
 
 ## R07 Palm Bay FM
 Cuatro composiciones instrumentales originales de 32 compases (Redline Avenue, Concrete & Sunshine, Pacific Switchback, Last Fare at Sunset), con arreglos de bajo, guitarra sintetizada, melodía y percusión. Rotación automática; R o botón FM cambia de tema. Música 25% y efectos 45% por defecto, ajustes locales independientes y silencio general. Motor, viento y derrape continuos, señales de turbo, salto, aterrizaje, impacto y pasajeros. Web Audio local, sin descargas ni muestras externas. La síntesis se parece a instrumentos eléctricos pero no es una grabación de guitarras reales. Escucha y ajuste de mezcla pendientes.
+
+## R08 Taxi Legends
+Mara Cruz (Golden Classic) y Nico Vega (Blue Rocket) disponibles desde el principio; Lola Santos (Coral Cruiser) tras 3 carreras; Kai Romero (Mint Phantom) tras 8 carreras o un desafío ganado. Cuatro carrocerías/colores, aceleración, velocidad, giro y frenada diferenciados. Contrarreloj: ocho controles en orden, 150 segundos. Acrobacias: 450 puntos, al menos un salto limpio y un derrape, 120 segundos. Sin pasajeros en desafíos. Récords por conductor y modo, progresión guardada en localStorage; los turnos cronometrados deben terminar, paseo libre se guarda al volver al menú. No requiere cuenta ni servidor. Modelos y dificultad pendientes de aceptación visual y manual.

@@ -1,7 +1,7 @@
 import {RAMPS,rampHeight} from './stunts.js';
 import {passengerProfile} from './customers.js';
 import {SIGNALS,signalGreen} from './traffic.js';
-import {Mesh,face3,quad3,frustum3} from './gl.js';import {GRID,ROAD,LIMIT,STOPS,BLOCKS,SHORTCUT_WIDTH,groundHeight} from './model.js';
+import {Mesh,face3,quad3,frustum3} from './gl.js';import {GRID,ROAD,LIMIT,STOPS,BLOCKS,SHORTCUT_WIDTH,groundHeight,markerIds,markerColor} from './model.js';
 const styles={villa:['e8ba91','c47852'],market:['e9bd73','df6c45'],tower:['a4cbd2','397d95'],hotel:['f1d8b0','57a7aa'],garage:['b9b4a1','9a6145'],port:['c6a887','477a91']};
 function platform(m,x,z,w,d,c,lift=.04){m.surface(x,z,w,d,(a,b)=>groundHeight(a,b)+lift,c,3);}
 function fixed(m,x,z,w,d,h,c){let y=groundHeight(x,z),lo=Math.min(groundHeight(x,z-d/2),groundHeight(x,z+d/2));m.box(x,lo-.05,z,w,y-lo+h+.05,d,c);return y+h;}
@@ -15,7 +15,7 @@ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){let X=i*GRID,Z=j*GRID;for(let k=-3;
 for(let x of [-130,-66,66,130]){m.box(x,-.2,194,16,.6,30,'a88d6c');for(let q of [-6,6])m.box(x+q,-.8,203,.8,1.6,.8,'75614d');m.box(x,0,188,1.2,15,1.2,'c89043').box(x+6,14.4,188,13,.8,.8,'c89043').box(x+12,9.5,188,.12,5,.12,'525b5b');}m.box(151,0,202,5,14,5,'e9e0ca').box(151,14,202,6,2,6,'d16c50').box(151,16,202,4,2,4,'fff0ad');for(const r of RAMPS)rampMesh(m,r);coastalDetails(m);return m;}
 function roadDistanceLocal(t){return Math.abs(t-Math.round(t/GRID)*GRID);}
 export function vehicle(m,x,z,yaw,c,taxi=false,kind='sedan',pose=null){
- const base=groundHeight(x,z),scale=kind==='compact'?.84:1,co=Math.cos(yaw),si=Math.sin(yaw);
+ const base=groundHeight(x,z),scale=kind==='compact'?.84:kind==='sport'?1.06:1,co=Math.cos(yaw),si=Math.sin(yaw);
  const P=(u,v,t)=>[x+u*co+t*scale*si,base+v,z-u*si+t*scale*co];
  const box=(dx,y,dz,w,h,d,col)=>m.box(...P(dx,y,dz),w,h,d*scale,col,yaw);
  // Ground-conforming contact shadow, not a full shadow map.
@@ -24,7 +24,7 @@ export function vehicle(m,x,z,yaw,c,taxi=false,kind='sedan',pose=null){
  const rings=[[-2.15,.88,.48,.86],[-1.80,1.02,.37,1.02],[1.68,1.02,.37,1.02],[2.12,.87,.48,.88]];
  for(let i=0;i<rings.length-1;i++){let [z0,a,lo,hi]=rings[i],[z1,b,lo1,hi1]=rings[i+1];panel(m,P(-a,lo,z0),P(-a,hi,z0),P(-b,hi1,z1),P(-b,lo1,z1),c);panel(m,P(a,lo,z0),P(b,lo1,z1),P(b,hi1,z1),P(a,hi,z0),c);panel(m,P(-a,hi,z0),P(a,hi,z0),P(b,hi1,z1),P(-b,hi1,z1),c);panel(m,P(-a,lo,z0),P(-b,lo1,z1),P(b,lo1,z1),P(a,lo,z0),'30383d');}
  for(let i of [0,3]){let [zz,a,lo,hi]=rings[i];panel(m,P(-a,lo,zz),P(a,lo,zz),P(a,hi,zz),P(-a,hi,zz),c);}
- const van=kind==='van',roof=van?2.16:1.75,front=van?-.9:-.85,back=van?1.8:1.20;
+ const van=kind==='van',roof=van?2.16:kind==='sport'?1.54:1.75,front=van?-.9:-.85,back=van?1.8:1.20;
  const A=P(-.88,1.02,front),B=P(.88,1.02,front),C=P(.72,roof,van?-.58:-.28),D=P(-.72,roof,van?-.58:-.28),E=P(-.88,1.02,back),F=P(.88,1.02,back),G=P(.72,roof,van?1.65:.82),H=P(-.72,roof,van?1.65:.82);
  panel(m,A,B,C,D,'557f98');panel(m,F,E,H,G,'426b81');panel(m,E,A,D,H,'385b70');panel(m,B,F,G,C,'385b70');panel(m,D,C,G,H,c);
  box(0,1.03,-1.47,1.76,.045,.68,c);box(0,.39,-2.16,1.75,.15,.16,'b9c9cc');box(0,.39,2.16,1.75,.15,.16,'b9c9cc');
@@ -41,7 +41,7 @@ export function vehicle(m,x,z,yaw,c,taxi=false,kind='sedan',pose=null){
 }
 function wheel3(m,P,side,z,scale,n){const x=side*1.025,outer=x+side*.17,inner=x-side*.15;for(let i=0;i<n;i++){let a=i*Math.PI*2/n,b=(i+1)*Math.PI*2/n;const p=(u,r,t)=>P(u,.43+Math.cos(t)*r,z+Math.sin(t)*r/scale);const q=(a,b,c,d,col)=>side>0?quad3(m,a,d,c,b,col):quad3(m,a,b,c,d,col);q(p(inner,.40,a),p(outer,.40,a),p(outer,.40,b),p(inner,.40,b),'242a30');q(p(outer,.40,a),p(outer,.25,a),p(outer,.25,b),p(outer,.40,b),'353d43');if(side>0)face3(m,P(outer,.43,z),p(outer,.25,a),p(outer,.25,b),i%2?'98a7af':'c5d0d1');else face3(m,P(outer,.43,z),p(outer,.25,b),p(outer,.25,a),i%2?'98a7af':'c5d0d1');}}
 function contactShadow(m,x,z,yaw,w,d,lift=0){const co=Math.cos(yaw),si=Math.sin(yaw),center=[x,groundHeight(x,z)+.035,z],c=lift>1?'414e55':'35424a';for(let i=0;i<12;i++){const p=j=>{let a=j*Math.PI/6,u=Math.cos(a)*w*.6,v=Math.sin(a)*d*.55,xx=x+u*co+v*si,zz=z-u*si+v*co;return [xx,groundHeight(xx,zz)+.04,zz];};face3(m,center,p(i+1),p(i),c);}}
-export function actors(s){let m=new Mesh();for(let t of s.traffic)vehicle(m,t.x,t.z,-t.yaw,t.color,false,t.kind);for(let p of s.pedestrians)walkingPerson(m,p);for(let p of SIGNALS)signalMesh(m,p,s.elapsed);vehicle(m,s.car.x,s.car.z,-s.car.yaw,'ffca28',true,'sedan',s.car);cabEffects(m,s);let ids=s.job?[s.job.to]:s.available;for(let id of ids){let p=STOPS[id],base=groundHeight(p.x,p.z),c=s.job?'39e9a1':passengerProfile(s,id).color;for(let i=0;i<16;i++){let a=i*Math.PI/8;m.box(p.x+Math.sin(a)*4.3,groundHeight(p.x+Math.sin(a)*4.3,p.z+Math.cos(a)*4.3)+.045,p.z+Math.cos(a)*4.3,1.45,.08,.23,c,a+Math.PI/2);}let y=base+3.0+Math.sin(s.elapsed*3)*.25;m.box(p.x,y,p.z,.8,.8,.8,c,Math.PI/4+s.elapsed);if(!s.job){m.box(p.x,base+.15,p.z,.48,1.1,.43,passengerProfile(s,id).color).box(p.x,base+1.27,p.z,.45,.45,.45,'d8a277');for(let a of [-1,1])m.box(p.x+a*.14,base,p.z,.18,.54,.2,'363e4b');}}return m;}
+export function actors(s){let m=new Mesh();for(let t of s.traffic)vehicle(m,t.x,t.z,-t.yaw,t.color,false,t.kind);for(let p of s.pedestrians)walkingPerson(m,p);for(let p of SIGNALS)signalMesh(m,p,s.elapsed);vehicle(m,s.car.x,s.car.z,-s.car.yaw,s.driver.color,true,s.driver.kind,s.car);cabEffects(m,s);let ids=markerIds(s);for(let id of ids){let p=STOPS[id],base=groundHeight(p.x,p.z),c=markerColor(s,id);for(let i=0;i<16;i++){let a=i*Math.PI/8;m.box(p.x+Math.sin(a)*4.3,groundHeight(p.x+Math.sin(a)*4.3,p.z+Math.cos(a)*4.3)+.045,p.z+Math.cos(a)*4.3,1.45,.08,.23,c,a+Math.PI/2);}let y=base+3.0+Math.sin(s.elapsed*3)*.25;m.box(p.x,y,p.z,.8,.8,.8,c,Math.PI/4+s.elapsed);if(!s.job&&!s.challenge){m.box(p.x,base+.15,p.z,.48,1.1,.43,passengerProfile(s,id).color).box(p.x,base+1.27,p.z,.45,.45,.45,'d8a277');for(let a of [-1,1])m.box(p.x+a*.14,base,p.z,.18,.54,.2,'363e4b');}}return m;}
 
 function walkingPerson(m,p){
   const y=groundHeight(p.x,p.z),s=Math.sin(p.walk)*.20;
