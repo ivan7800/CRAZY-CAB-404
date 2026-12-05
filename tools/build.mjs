@@ -1,6 +1,6 @@
 import {build} from 'esbuild';
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
-import {createHash} from 'node:crypto';
+import {CACHE_FILES,distributionDigest} from './distribution.mjs';
 await mkdir('dist',{recursive:true});await mkdir('vendor',{recursive:true});
 await copyFile('node_modules/three/LICENSE','vendor/THREE-LICENSE.txt');
 const result=await build({entryPoints:['src/main.js'],bundle:true,format:'iife',target:['es2022'],minify:true,legalComments:'inline',outfile:'dist/game.js',metafile:true});
@@ -9,8 +9,7 @@ html=html.replace(/<link rel="manifest"[^>]+><link rel="icon"[^>]+>/,'').replace
 html=html.replace('<a href="vendor/THREE-LICENSE.txt">THREE-LICENSE.txt</a>','<details><summary>licencia MIT de Three.js</summary><pre>'+await readFile('vendor/THREE-LICENSE.txt','utf8')+'</pre></details>');
 html=html.replace('<a href="THIRD_PARTY_ASSETS.md">autoría y licencias</a>','el registro de autoría distribuido con el código fuente');
 await writeFile('CRAZY-CAB-404.html',html);
-const hash=createHash('sha256').update(code).update(css).update(await readFile('index.html')).digest('hex').slice(0,16);
-const files=['./','./index.html','./style.css','./dist/game.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./vendor/THREE-LICENSE.txt','./THIRD_PARTY_ASSETS.md'];
+const hash=await distributionDigest(),files=CACHE_FILES;
 const sw=`// Generated from the distribution. No CDN; no arbitrary request caching.
 const CACHE='crazy-cab-404-remastered-${hash}',PREFIX='crazy-cab-404-';
 const FILES=${JSON.stringify(files)};
