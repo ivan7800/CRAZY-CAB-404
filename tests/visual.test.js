@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {Mesh,face3,quad3,frustum3} from '../src/gl.js';
+import {city,actors,vehicle} from '../src/world.js';
+import {create,groundHeight} from '../src/model.js';
+test('new primitives have finite attributes and unit normals',()=>{let m=new Mesh();frustum3(m,0,0,0,1,.5,2,'aabbcc',8);quad3(m,[0,0,0],[0,0,1],[1,0,1],[1,0,0],'ffffff');assert.ok(m.a.every(Number.isFinite));for(let i=0;i<m.a.length;i+=9)assert.ok(Math.abs(Math.hypot(...m.a.slice(i+3,i+6))-1)<1e-6);});
+test('all vehicle styles are bounded and use multiple original material colors',()=>{for(const kind of ['sedan','van','compact']){let m=new Mesh();vehicle(m,0,0,0,'ffcc33',kind==='sedan',kind);assert.ok(m.a.length>2000);assert.ok(m.a.every(Number.isFinite));let colors=new Set();for(let i=0;i<m.a.length;i+=9){assert.ok(Math.abs(m.a[i])<2);assert.ok(Math.abs(m.a[i+2])<3);colors.add(m.a.slice(i+6,i+9).join(','));}assert.ok(colors.size>=7);}});
+test('static city geometry respects budget and RGB bounds',()=>{let m=city();assert.ok(m.a.length/9<750000);assert.ok(m.a.every(Number.isFinite));for(let i=0;i<m.a.length;i+=9)for(let k=6;k<9;k++)assert.ok(m.a[i+k]>=0&&m.a[i+k]<=1);});
+test('boost and drift effects remain bounded with finite attributes',()=>{let s=create('free'),a=actors(s).a.length;s.car.v=25;s.car.travelYaw=-.4;s.boost=1;let b=actors(s);assert.ok(b.a.length>a);assert.ok(b.a.length/9<100000);assert.ok(b.a.every(Number.isFinite));});
+test('airborne vehicle geometry follows taxi vertical pose',()=>{let m=new Mesh(),s=create('free');s.car.y=groundHeight(0,0)+5;s.car.airborne=true;vehicle(m,0,0,0,'ffca28',true,'sedan',s.car);let max=-Infinity;for(let i=1;i<m.a.length;i+=9)max=Math.max(max,m.a[i]);assert.ok(max>groundHeight(0,0)+6);});
+
+test('taxi roof and body use outward-facing normals',()=>{let m=new Mesh();vehicle(m,0,0,0,'ffcc33',true);let top=0,left=0,right=0;for(let i=0;i<m.a.length;i+=9){const [x,y,z,nx,ny,nz,r,g,b]=m.a.slice(i,i+9);if(Math.abs(r-1)>.001||Math.abs(g-.8)>.001||Math.abs(b-.2)>.001)continue;if(Math.abs(y-(groundHeight(0,0)+1.75))<.001&&ny>.9)top++;if(x<-.85&&nx<-.8)left++;if(x>.85&&nx>.8)right++;}assert.ok(top>0&&left>0&&right>0);});

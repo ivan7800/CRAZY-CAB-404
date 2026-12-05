@@ -1,3 +1,7 @@
+# R06 QA — 2026-12-05
+
+Candidate: 48/48 synchronous V8 source tests passed before winding correction; six visual tests rerun after correcting vehicle and palm normals. Static mesh: 567855 vertices / 20442780 bytes of float attributes; dynamic initial scene: 59826 vertices. No FPS measured. Browser/real GPU visual acceptance pending. REA not executed.
+
 # R05 QA — 2026-12-05
 
 43/43 synchronous source tests passed using V8 with a minimal test/assert adapter (not Node CLI). Portable script parsed. Includes 33 previous tests and ten new stunt tests. The first integration had a syntax error and was rewritten; the first simulation then detected a downhill ramp overshoot in Sunset; vertical launch cap reduced to 6.5 m/s, all four clean normal-speed landings and boosted bounds tests now pass. R04 GitHub Actions completed successfully before R05. Browser, physical controller/GPU, performance and manual stunt balance pending. REA not executed.

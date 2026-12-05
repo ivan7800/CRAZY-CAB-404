@@ -1,5 +1,12 @@
 # Changelog
 
+## R06 — Dreamcast Premium (0.6.0)
+- Original faceted vehicle meshes, polygonal tires, refined glass and lamps, warm directional and cool ambient lighting, fog and geometric contact shadows.
+- Triangular palm fronds, architectural details, storefronts, coastal boats and distant hills.
+- Speed-dependent FOV, boost and drift geometry, revised arcade HUD and menu styling.
+- Physics and routes unchanged; GPU and browser acceptance pending.
+
+
 ## R05 — Crazy Stunts (0.5.0)
 - Four authored ramp surfaces, ballistic jump and landing logic, air steering, damped pitch/roll and drift slip.
 - Fresh-press dash, independent stunt score, timed combo multiplier, HUD and jump tips.

@@ -1,4 +1,4 @@
-# CRAZY CAB 404 — R05 Crazy Stunts
+# CRAZY CAB 404 — R06 Dreamcast Premium
 
 Prototipo independiente de conducción arcade de taxis, código y recursos geométricos originales. Sin assets, música, código ni marcas del juego de referencia. No afiliado a SEGA.
 
@@ -9,7 +9,7 @@ Prototipo independiente de conducción arcade de taxis, código y recursos geom�
 - Detente en el círculo de color de un cliente, sigue flecha/minimapa y detente en el verde. Consigue propinas por esquivas cercanas y derrapes mientras progresas hacia el destino; los golpes reducen la comodidad. Arcade 180 s, relajado 300 s, paseo libre sin límite global. Los clientes sí tienen límite individual.
 
 ## Publicación
-Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R04 completado correctamente; R05 pendiente de ejecución).
+Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R05 completado correctamente; R06 pendiente de ejecución).
 
 ## Arquitectura
 `src/stunts.js` rampas, saltos y combos; `src/customers.js` perfiles, ofertas, economía y valoración; `src/traffic.js` tráfico, señales y peatones; `src/model.js` simulación independiente, `src/gl.js` renderizador WebGL 1 original, `src/world.js` geometría y objetos, `src/fallback.js` vista superior 2D, `src/main.js` controles/interfaz/audio, `tools/build_portable.py` compilación HTML sin dependencias externas.
@@ -34,3 +34,6 @@ Seis perfiles (habitual, con prisa, turista, aventurero, VIP y mensajero), ofert
 
 ## R05 Crazy Stunts
 Cuatro rampas naranjas en atajos. Para saltar, circula a 12 m/s (43,2 km/h) o más en el sentido de subida. E o A activa Dash con nueva pulsación y recarga de cuatro segundos; Espacio o X y giro activan derrape con deslizamiento. Puntos de estilo separados de la caja, combos de cinco segundos con multiplicador máximo x2, giros aéreos y propinas de salto sujetas al límite R04. El coche mantiene colisiones de edificios aun en el aire; puede superar tráfico si tiene suficiente altura. Sin recogidas ni entregas en vuelo. No hay suspensión por rueda ni volteretas completas. El uso del turbo en una rampa puede acabar en aterrizaje duro. Validación manual de sensación, gráficos y rendimiento pendiente.
+
+## R06 Dreamcast Premium
+Dirección low-poly arcade original: carrocerías facetadas, parabrisas inclinados, ruedas poligonales, palmeras con hojas triangulares, escaparates, detalles de fachadas, barcos y horizonte costero. Iluminación direccional cálida y ambiente frío, niebla atmosférica, sombras de contacto geométricas (sin mapas de sombras), efectos geométricos de turbo y derrape, FOV dinámico e interfaz arcade. No requiere recursos externos. Se conserva la física y el trazado; fallback 2D funcional anterior. Validación visual física y rendimiento pendientes; no es una certificación de calidad comercial.
