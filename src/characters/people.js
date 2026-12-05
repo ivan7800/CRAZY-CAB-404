@@ -15,10 +15,10 @@ export function buildPerson(id=0,shirt=0xdf805d){
  // Eye line is deliberately restrained at driving distance.
  mesh(new T.BoxGeometry(.24,.045,.045),hair,0,1.60,-.155);
  if(id%5===1)mesh(new T.BoxGeometry(.31,.38,.14),pants,0,1.05,.20);
- root.scale.setScalar(.90+(id%5)*.045);root.userData.limbs=limbs;return root;
+ root.scale.setScalar(.90+(id%5)*.045);root.userData.baseScale=root.scale.x;root.userData.cloth=cloth;root.userData.limbs=limbs;return root;
 }
 export function animatePerson(root,phase=0,waiting=false,evading=false,time=0){
  const [l,a,r,b]=root.userData.limbs;l.rotation.x=Math.sin(phase)*.48;r.rotation.x=-Math.sin(phase)*.48;a.rotation.x=-Math.sin(phase)*.42;b.rotation.x=Math.sin(phase)*.42;
- if(waiting){b.rotation.z=-2.3-Math.sin(time*5)*.18;b.rotation.x=-.2;a.rotation.x=-.12;}
+ if(waiting){const impatient=Math.floor(time/5)%4===2;b.rotation.z=impatient?-.55:-2.3-Math.sin(time*5)*.18;b.rotation.x=impatient?-.55:-.2;a.rotation.x=impatient?-.55:-.12;a.rotation.z=impatient?.35:.08;}
  else {b.rotation.z=evading?-.8:-.08;a.rotation.z=evading?.8:.08;}
 }

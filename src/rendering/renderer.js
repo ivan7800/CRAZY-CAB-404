@@ -3,12 +3,17 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {SSAOPass} from 'three/addons/postprocessing/SSAOPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {FXAAShader} from 'three/addons/shaders/FXAAShader.js';
 import {Resources,disposeTree} from './resources.js';
 import {MaterialLibrary} from '../materials/library.js';
 import {buildCity} from '../environment/city.js';
 import {atmosphere} from './atmosphere.js';
 import {buildPerson,animatePerson} from '../characters/people.js';
 import {ArcadeEffects} from '../effects/arcade.js';
+import {VisualEvents} from './state-adapter.js';
+import {customerProfile} from '../customers.js';
 import {buildTraffic} from '../vehicles/models.js';
 import {groundHeight,markerIds,markerColor,STOPS,blocked,wrap} from '../model.js';
 import {SIGNALS,signalGreen} from '../traffic.js';
@@ -27,6 +32,7 @@ export class RemasteredRenderer{
   this.contactShadows=new T.InstancedMesh(new T.PlaneGeometry(1,1),shadowMaterial,25);this.contactShadows.frustumCulled=false;this.actorRoot.add(this.contactShadows);this.shadowDummy=new T.Object3D();
   const garageShadow=new T.Mesh(this.contactShadows.geometry,shadowMaterial);garageShadow.rotation.x=-Math.PI/2;garageShadow.scale.set(3.1,5.5,1);garageShadow.position.y=.018;this.showroom.add(garageShadow);
   this.farBody=new T.InstancedMesh(new T.CapsuleGeometry(.20,.80,2,6),this.library.material(0xffffff),96);this.farHead=new T.InstancedMesh(new T.SphereGeometry(.18,7,5),this.library.material(0xffffff),96);this.farBody.frustumCulled=this.farHead.frustumCulled=false;this.actorRoot.add(this.farBody,this.farHead);this.farBody.count=this.farHead.count=0;this.actorColor=new T.Color();
+  this.events=new VisualEvents();this.transfers=[];this.transferIndex=0;this.shake=0;
  }
  async selectDriver(id){
   if(this.driver===id)return;this.driver=id;const model=await this.resources.load(id);if(this.disposed||this.driver!==id)return;
@@ -42,7 +48,7 @@ export class RemasteredRenderer{
  person(key,p,t,waiting=false){
   const distance=Math.hypot(p.x-this.detailOrigin.x,p.z-this.detailOrigin.z),threshold=this.quality.detail<.5?24:this.quality.detail<.9?35:50;
   if(distance>threshold){const i=this.farBody.count;if(i>=96)return;const y=groundHeight(p.x,p.z);for(const [mesh,height] of [[this.farBody,.92],[this.farHead,1.58]]){this.shadowDummy.position.set(p.x,y+height,p.z);this.shadowDummy.rotation.set(0,0,0);this.shadowDummy.scale.setScalar(1);this.shadowDummy.updateMatrix();mesh.setMatrixAt(i,this.shadowDummy.matrix);this.actorColor.set(mesh===this.farBody?'#'+(p.shirt||'df8b60'):['#b27b55','#ebbb93','#89583e','#d99770'][(p.id||0)%4]);mesh.setColorAt(i,this.actorColor);mesh.count=i+1;}return;}
-  let person=this.people.get(key);if(!person){person=buildPerson(p.id||0,parseInt(p.shirt||'df8b60',16));this.people.set(key,person);this.actorRoot.add(person);}person.visible=true;person.position.set(p.x,groundHeight(p.x,p.z)+.15,p.z);person.rotation.y=p.dir===-1?-Math.PI/2:Math.PI/2;animatePerson(person,p.walk||0,waiting,p.alert>0,t);return person;
+  let person=this.people.get(key);if(!person){person=buildPerson(p.id||0,parseInt(p.shirt||'df8b60',16));this.people.set(key,person);this.actorRoot.add(person);}person.visible=true;if(p.shirt)person.userData.cloth.color.set('#'+p.shirt);person.scale.setScalar(person.userData.baseScale);person.position.set(p.x,groundHeight(p.x,p.z)+.15,p.z);person.rotation.y=p.dir===-1?-Math.PI/2:Math.PI/2;animatePerson(person,p.walk||0,waiting,p.alert>0,t);return person;
  }
  actors(s){
   const c=s.car;this.detailOrigin=c;this.farBody.count=this.farHead.count=0;for(const p of this.people.values())p.visible=false;
@@ -56,33 +62,57 @@ export class RemasteredRenderer{
    group.visible=true;group.position.set(p.x,groundHeight(p.x,p.z),p.z);group.children[1].position.y=3.7+Math.sin(s.elapsed*3)*.18;for(const mesh of group.children)mesh.material.color.set('#'+markerColor(s,id));
    if(!s.job&&!s.challenge)this.person('fare:'+id,{...p,shirt:markerColor(s,id),walk:0,dir:1},s.elapsed,true);
   }
+  this.transfers=this.transfers.filter(p=>s.elapsed-p.start<p.duration);
+  for(const transfer of this.transfers){
+   const t=Math.max(0,Math.min(1,(s.elapsed-transfer.start)/transfer.duration)),pick=transfer.type==='pickup',door={x:c.x+Math.cos(c.yaw)*1.1,z:c.z+Math.sin(c.yaw)*1.1};
+   const start=pick?STOPS[transfer.from]:transfer.door,end=pick?door:transfer.end;
+   const x=start.x+(end.x-start.x)*t,z=start.z+(end.z-start.z)*t,person=this.person('transfer:'+transfer.slot,{id:transfer.from,shirt:customerProfile(transfer.profile).color,x,z,walk:t*14,dir:end.x<start.x?-1:1},s.elapsed);
+   if(person){if(pick)person.scale.setScalar(person.userData.baseScale*(1-Math.max(0,(t-.73)/.27)));else if(t>.18&&t<.62){person.userData.limbs[1].rotation.z=2.3;person.userData.limbs[3].rotation.z=-2.3;}}
+  }
   for(const mesh of [this.farBody,this.farHead]){mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;}
+ }
+ visualEvents(s,reduced){
+  const events=this.events.read(s),c=s.car;
+  for(const e of events){if(e.type==='pickup'||e.type==='delivery'){
+   const door={x:c.x+Math.cos(c.yaw)*1.1,z:c.z+Math.sin(c.yaw)*1.1},stop=STOPS[e.to],vertical=Math.abs(stop.x/58-Math.round(stop.x/58))<.01;
+   this.transfers.push({...e,slot:this.transferIndex++%4,start:s.elapsed,duration:e.type==='pickup'?.8:2.2,door,end:{x:door.x+(vertical?7:0),z:door.z+(vertical?0:7)}});if(this.transfers.length>4)this.transfers.shift();
+  }
+  if((e.type==='collision'||e.type==='landing')&&!reduced)this.shake=.075;
+  }
+  this.effects.events(events,s,reduced);
  }
  resize(){const w=this.canvas.clientWidth,h=this.canvas.clientHeight,ratio=Math.min(devicePixelRatio||1,this.quality.ratio||1)*this.scale;if(w!==this._resize[0]||h!==this._resize[1]||Math.abs(ratio-this._resize[2])>.01){this._resize=[w,h,ratio];this.gpu.setPixelRatio(ratio);this.gpu.setSize(w,h,false);this.camera.aspect=w/Math.max(1,h);this.camera.updateProjectionMatrix();}}
  frame(s,{eye,at,fov=59,dt=.016,garage=false,reduced=false,reduceFlashes=false}={}){
   if(this.disposed)return;this.selectDriver(s.driver.id).catch(e=>{this.loadError=e.message;});this.resize();this.time+=Math.min(.1,dt);this.atmosphere.update(this.time);this.actorRoot.visible=!garage;this.city.visible=!garage;this.showroom.visible=garage;
-  const shadow=this.quality.shadows??1024;this.gpu.shadowMap.enabled=shadow>0;const sun=this.atmosphere.light;if(shadow&&sun.shadow.mapSize.x!==shadow){sun.shadow.mapSize.set(shadow,shadow);sun.shadow.map?.dispose();sun.shadow.map=null;}
+  const shadow=this.quality.shadows??1024;if(this.shadowEnabled!==(shadow>0)){this.shadowEnabled=shadow>0;this.gpu.shadowMap.enabled=this.shadowEnabled;const materials=new Set(this.library.materials.values());for(const model of this.resources.models.values())model.traverse(o=>{for(const m of [o.material].flat().filter(Boolean))materials.add(m);});this.scene.traverse(o=>{for(const m of [o.material].flat().filter(Boolean))materials.add(m);});for(const material of materials)material.needsUpdate=true;}const sun=this.atmosphere.light;if(shadow&&sun.shadow.mapSize.x!==shadow){sun.shadow.mapSize.set(shadow,shadow);sun.shadow.map?.dispose();sun.shadow.map=null;}
   if(garage){
    const portrait=this.camera.aspect<1.1,t=this.time*.13;if(this.garageCar)this.garageCar.rotation.y=-.58+(reduced?0:Math.sin(t)*.12);
    const e=portrait?[10.5,5.8,280.5]:[6.1,3.6,277.0],look=portrait?[0,-2.3,270]:[-2.8,.65,270];this.camera.position.fromArray(e);this.camera.lookAt(...look);this.camera.fov=portrait?48:44;this.camera.updateProjectionMatrix();sun.position.set(-40,65,240);sun.target.position.set(0,0,270);
   }else{
-   this.vehicle(s,dt);this.actors(s);this.effects.update(s,dt,reduced||reduceFlashes);
+   this.visualEvents(s,reduced||reduceFlashes);this.vehicle(s,dt);this.actors(s);this.effects.update(s,dt,reduced||reduceFlashes);
    const c=s.car,anchor=new T.Vector3(c.x,c.y+2,c.z),desired=new T.Vector3(...eye);let safe=desired.clone();
    // Conservative sweep against the original solid-block predicate, from the car.
    for(let i=1;i<=24;i++){let p=anchor.clone().lerp(desired,i/24);if(blocked(p.x,p.z,.12)){safe=anchor.clone().lerp(desired,Math.max(0,i-2)/24);safe.y=Math.max(safe.y,c.y+2.7);break;}}
-   this.camera.position.copy(safe);this.camera.lookAt(...at);if(!reduced)this.camera.rotateZ(-c.roll*.12);this.camera.fov=reduced?59:fov;this.camera.updateProjectionMatrix();sun.position.set(c.x-45,c.y+65,c.z-30);sun.target.position.set(c.x,c.y,c.z);
+   this.shake*=Math.exp(-dt*12);if(!reduced)safe.y+=Math.sin(s.elapsed*43)*this.shake;this.camera.position.copy(safe);this.camera.lookAt(...at);if(!reduced)this.camera.rotateZ(-c.roll*.12);this.camera.fov=reduced?59:fov;this.camera.updateProjectionMatrix();sun.position.set(c.x-45,c.y+65,c.z-30);sun.target.position.set(c.x,c.y,c.z);
   }
   if(!garage&&(this.frameCount-this.lastCull>3)){this.lastCull=this.frameCount;this.camera.updateMatrixWorld();this.viewMatrix.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse);this.frustum.setFromProjectionMatrix(this.viewMatrix);for(const batch of this.city.userData.batches){let n=0;for(let i=0;i<batch.list.length;i++){const bound=batch.bounds[i],d=bound.center.distanceTo(this.camera.position);if(d>this.quality.range+bound.radius||bound.radius<.25&&d>55)continue;this.bound.center.copy(bound.center);this.bound.radius=bound.radius;if(!this.frustum.intersectsSphere(this.bound))continue;batch.mesh.setMatrixAt(n++,batch.list[i]);}batch.mesh.count=n;batch.mesh.instanceMatrix.needsUpdate=true;}}
   this.atmosphere.sky.position.copy(this.camera.position);this.gpu.info.reset();const before=performance.now();
-  if(this.quality.shadows===2048&&!reduceFlashes){
-   if(!this.composer){this.composer=new EffectComposer(this.gpu);this.composer.addPass(new RenderPass(this.scene,this.camera));this.bloom=new UnrealBloomPass(new T.Vector2(1,1),.16,.22,1.35);this.composer.addPass(this.bloom);this.composer.addPass(new OutputPass());}
-   this.composer.setPixelRatio(this._resize[2]);this.composer.setSize(this._resize[0],this._resize[1]);this.composer.render(dt);
+  if(this.quality.shadows>=1024){
+   if(!this.composer){
+    this.composer=new EffectComposer(this.gpu);this.composer.addPass(new RenderPass(this.scene,this.camera));
+    this.ao=new SSAOPass(this.scene,this.camera,1,1,16);this.ao.kernelRadius=1.15;this.ao.minDistance=.00008;this.ao.maxDistance=.0025;
+    const renderAO=this.ao.render.bind(this.ao);this.ao.render=(renderer,...args)=>{const update=renderer.shadowMap.autoUpdate;renderer.shadowMap.autoUpdate=false;try{return renderAO(renderer,...args);}finally{renderer.shadowMap.autoUpdate=update;}};
+    this.composer.addPass(this.ao);this.bloom=new UnrealBloomPass(new T.Vector2(1,1),.16,.22,1.35);this.composer.addPass(this.bloom);this.fxaa=new ShaderPass(FXAAShader);this.composer.addPass(this.fxaa);this.composer.addPass(new OutputPass());
+   }
+   this.bloom.enabled=this.quality.shadows===2048&&!reduceFlashes;
+   const size=this._resize.join(':');if(this.composerSize!==size){this.composerSize=size;this.composer.setPixelRatio(this._resize[2]);this.composer.setSize(this._resize[0],this._resize[1]);this.ao.setSize(Math.max(1,Math.floor(this._resize[0]*this._resize[2]*.5)),Math.max(1,Math.floor(this._resize[1]*this._resize[2]*.5)));this.fxaa.material.uniforms.resolution.value.set(1/(this._resize[0]*this._resize[2]),1/(this._resize[1]*this._resize[2]));}
+   this.composer.render(dt);
   }else this.gpu.render(this.scene,this.camera);
   const ms=performance.now()-before;this.frameCount++;
   // Bounded resolution adaptation only; simulation and game time are untouched.
   if(!garage){this.slow=ms>30?this.slow+1:Math.max(0,this.slow-1);this.good=ms<12?this.good+1:0;if(this.slow>45&&this.scale>.65){this.scale=Math.max(.65,this.scale-.1);this.slow=0;}if(this.good>240&&this.scale<1){this.scale=Math.min(1,this.scale+.05);this.good=0;}}
-  this.stats={engine:'Three.js r180',calls:this.gpu.info.render.calls,triangles:this.gpu.info.render.triangles,geometries:this.gpu.info.memory.geometries,textures:this.gpu.info.memory.textures,scale:this.scale,submitMs:ms,frames:this.frameCount,loadError:this.loadError||null,readyDriver:this.readyDriver};
+  this.stats={engine:'Three.js r180',calls:this.gpu.info.render.calls,triangles:this.gpu.info.render.triangles,geometries:this.gpu.info.memory.geometries,textures:this.gpu.info.memory.textures,scale:this.scale,submitMs:ms,frames:this.frameCount,loadError:this.loadError||null,readyDriver:this.readyDriver,shadowsEnabled:this.shadowEnabled};
  }
- reset(){this.lastCull=-100;this.effects.reset();this.previousYaw=null;}
+ reset(){this.lastCull=-100;this.effects.reset();this.events.reset();this.transfers=[];this.shake=0;this.previousYaw=null;}
  dispose(){if(this.disposed)return;this.disposed=true;if(this.composer){for(const pass of this.composer.passes)pass.dispose?.();this.composer.dispose();}this.effects.dispose();this.resources.dispose();this.atmosphere.dispose();disposeTree(this.scene);this.library.dispose();this.gpu.dispose();}
 }

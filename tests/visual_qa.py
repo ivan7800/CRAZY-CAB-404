@@ -4,7 +4,7 @@ CAB_QA_FAST=1 limits captures to the six districts, four taxis, title and mobile
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
 from pathlib import Path
-import os,json,shutil,time
+import os,json,shutil,time,base64
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1];os.chdir(root)
 class Quiet(SimpleHTTPRequestHandler):
@@ -22,6 +22,9 @@ try:
   page.on('console',lambda m: report['errors'].append(m.text) if m.type=='error' else None)
   page.goto(f'http://127.0.0.1:{server.server_port}/?qa=1',timeout=120000)
   page.wait_for_function("window.__cabQA?.snapshot().renderer?.readyDriver==='mara'")
+  texture_dir=root/'assets/textures';texture_dir.mkdir(parents=True,exist_ok=True)
+  for texture in page.evaluate('__cabQA.textures()'):
+   (texture_dir/(texture['name']+'.png')).write_bytes(base64.b64decode(texture['data'].split(',',1)[1]))
   def shot(name,setup=None,keep=False,advance=None):
    if setup is not None:page.evaluate('(s)=>__cabQA.scene(s)',setup)
    start=page.evaluate('__cabQA.snapshot().renderer.frames')
