@@ -11,3 +11,21 @@
 #garage{display:grid;gap:6px;margin:12px 0;padding:10px;border:1px solid #7694a455;background:#0d2435b0}#garage>strong{font-size:11px;color:#ffda69;letter-spacing:.1em}#drivers{display:grid;grid-template-columns:1fr 1fr;gap:5px}.driverChoice{font-size:11px;line-height:1.25;padding:7px;border-radius:4px;border-left:4px solid var(--cab)}.driverChoice[aria-pressed=true]{background:#e5c25b;color:#142332;outline:1px solid #ffe2a1}.driverChoice:disabled{opacity:.55;cursor:not-allowed}#driverDetails,#progressText,#unlockText,#recordsText{font-size:10px;line-height:1.4;color:#c5d5df}#progressText{color:#ffdc6b}#challengeInfo{font-size:10px;color:#9be7f2;line-height:1.25;margin:3px 0}#modes{grid-template-columns:1fr 1fr}#modes .primary{grid-column:1/-1}#modes button{font-size:11px;padding:10px 12px}#overlay main{width:min(510px,100%)}@media(max-height:700px){#overlay main{padding:14px}#overlay h1{font-size:54px;margin:16px 0}#overlay .foot{font-size:10px;margin:7px 0}#overlay #garage{margin:8px 0}}
 
 #performanceSettings{display:grid;grid-template-columns:1fr auto;gap:6px;margin:9px 0;padding:8px;border:1px solid #7694a455;font-size:11px}#performanceSettings label{display:flex;align-items:center;gap:6px}#performanceSettings select{max-width:145px;background:#102231;color:#fff;border:1px solid #718393;border-radius:4px;padding:5px;font:inherit}#performanceSettings small{font-size:9px;letter-spacing:0}#offlineStatus{grid-column:1/-1}#fps{color:#ffdc6b}#game{touch-action:none}
+
+/* Ultra: warm coastal arcade, strong contrast and compact race instruments. */
+#overlay{background:linear-gradient(105deg,#071d32ed 0%,#102d44b5 44%,#0a375a24 100%);place-items:safe center}
+#overlay main{border-left:6px solid #ffc52b;border-radius:4px 20px 4px 4px;background:linear-gradient(150deg,#123c55f5,#061b30f2);box-shadow:0 12px 55px #03101a99}
+h1{color:#fff7d9;text-shadow:3px 4px #0e3046,7px 8px #e26b38;letter-spacing:-.08em}
+#garage{background:#09243db8;border-color:#76cfdb55;border-radius:9px}
+#modes button{border:1px solid #8fc5d277;background:linear-gradient(115deg,#244c65,#0b314b);border-radius:8px;min-height:36px}
+#modes .primary{background:linear-gradient(115deg,#fff1a7,#ffbf2f);border-color:#ffdc63;color:#192539;font-size:13px;box-shadow:0 3px #d48727}
+.stats{border:1px solid #a3d8e855;border-top:3px solid #ffd05a;background:linear-gradient(155deg,#123e55e8,#081c2eec);gap:18px;border-radius:8px 8px 18px 8px;box-shadow:0 4px 14px #0005}
+.stats b{font-size:clamp(23px,3vw,37px);font-weight:1000;color:#ffe27c}
+.brand{font-weight:1000;color:#fff4da;text-shadow:2px 3px #163650,4px 5px #0e2031}
+#stuntHud,#notice,#destination{border-radius:7px;background:linear-gradient(115deg,#143c55ed,#0a2035dc)}
+#map{border:2px solid #a5e0dc;border-radius:12px;box-shadow:0 3px 13px #001c2e77}
+.speed{--velocity:0;position:relative;width:114px;height:114px;display:grid;align-content:center;border-radius:50%;background:radial-gradient(circle,#0c253bea 0 57%,transparent 58%),conic-gradient(from 220deg,#ffdc6b 0deg calc(var(--velocity)*280deg),#456576 0deg 280deg,transparent 280deg);border:2px solid #b1e6e3aa;box-shadow:0 5px 18px #041e3280}.speed b{font-size:43px;line-height:1}.speed small{letter-spacing:.13em;color:#d4f0e9}
+#arrow{filter:drop-shadow(0 3px 2px #071a2a) drop-shadow(0 0 5px #fff4bd77)}
+#hudRadio,#pause{border-radius:10px;background:#0b2942e8;border-color:#92ccdb88}
+@media(max-width:640px){.speed{width:77px;height:77px}.speed b{font-size:27px}.stats{gap:8px}.speed small{font-size:8px}}
+@media(max-height:500px) and (pointer:coarse){#stuntHud{top:72px}#nav{top:12%}.bottom{bottom:65px}.speed{width:72px;height:72px}.speed b{font-size:25px}#map{width:75px;height:75px}}

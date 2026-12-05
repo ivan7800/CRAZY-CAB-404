@@ -1,3 +1,7 @@
+# Ultra Edition 2.0.0-rc.1 QA
+
+Baseline RC.1 run 47508557131 completed successfully (including Pages). Candidate: 86/86 source tests via synchronous V8 adapter, groups 47 and 39; all three Ultra tests repeated after sign-centering fix. 686781 static vertices (budget 750000); initial dynamic 19638 low, 50064 medium, 74634 high. No FPS measured. Portable script parsed, DOM IDs checked. CI now asserts WebGL rather than silently accepting 2D, tests all quality selections, forced fallback and offline, and uploads a real browser screenshot. Shader compilation and real browser visual acceptance pending CI. No hardware FPS, physical controller or mobile validation; no true shadow maps, skeletal animation or imported textures. Original procedural rendering with no runtime dependency. Simulation files unchanged. REA not executed.
+
 # RC.1 CI infrastructure correction — 2026-12-05
 
 GitHub Actions run 47507067772: Node.js 83/83 passed, PNG generation and portable build passed. Playwright package installation passed, but browser setup failed because ubuntu-latest resolved to Ubuntu 26.04, unsupported by the pinned Playwright release. The three browser tests and deployment were skipped, not passed. Pin build/deploy runners to ubuntu-24.04, use Playwright-managed Chromium in CI and wait for roster initialization. All three browser gates remain mandatory. No gameplay changes. Re-run acceptance required.

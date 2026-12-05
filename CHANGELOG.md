@@ -1,5 +1,11 @@
 # Changelog
 
+## Ultra Edition 2.0.0-rc.1
+- Atmospheric sky and per-pixel material lighting, procedural road/glass/sea effects.
+- Refined taxis, original storefront signs, balconies, foliage, street furniture, pedestrians and arcade effects.
+- Restyled HUD, speed dial, chase camera, quality-dependent detail, versioned offline cache and stricter WebGL CI.
+
+
 ## R10 — Complete Edition (1.0.0-rc.1)
 - Proportional analog acceleration/braking; finite input guard.
 - Incremental free-mode record persistence without duplicate ride counts.

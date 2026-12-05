@@ -22,10 +22,14 @@ try:
         else: page.goto(url)
         page.locator('#drivers button').first.wait_for(state='visible')
         if os.environ.get('CAB_FORCE_2D'): assert '2D' in page.locator('#renderStatus').inner_text()
+        elif os.environ.get('CAB_REQUIRE_GL'): assert 'WebGL 3D' in page.locator('#renderStatus').inner_text()
         assert page.locator('#drivers button').count()==4
         assert page.locator('#drivers button:disabled').count()==2
         page.locator('#drivers button').nth(1).click()
-        page.locator('#quality').select_option('low')
+        for preset in ('low','medium','high'):
+            page.locator('#quality').select_option(preset)
+            assert page.locator('#quality').input_value()==preset
+        page.wait_for_timeout(250)
         page.locator('[data-mode=easy]').click()
         page.wait_for_function("document.querySelector('#time').textContent !== '180'")
         assert page.locator('#hud').is_visible()

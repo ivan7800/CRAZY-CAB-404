@@ -1,4 +1,4 @@
-# CRAZY CAB 404 — Complete Edition 1.0.0-rc.1
+# CRAZY CAB 404 — Ultra Edition 2.0.0-rc.1
 
 Prototipo independiente de conducción arcade de taxis, código y recursos geométricos originales. Sin assets, música, código ni marcas del juego de referencia. No afiliado a SEGA.
 
@@ -51,3 +51,6 @@ Calidad Baja/Media/Alta con objetivos 30/60/60 FPS y resolución escalada; no ga
 Cierre funcional de las diez fases. Gatillos analógicos proporcionales, guardado incremental de paseo libre sin duplicar carreras al salir, iconos PWA PNG de 192/512 generados con `python tools/build_icons.py`, desconexión de filtros de audio y nueva puerta de calidad Chromium modular/offline y HTML autónomo. Para servir localmente, genera los iconos y ejecuta `python -m http.server 8080`. El workflow genera iconos y HTML y ejecuta las pruebas antes de desplegar. La versión es candidata, no GOLD certificado: requiere validar rendimiento, controles físicos, calidad audiovisual y equilibrio de desafíos. No se usa un binario de terceros ni se ejecuta REA.
 
 CI uses Ubuntu 24.04 explicitly for compatibility with the pinned Playwright version and its bundled Chromium. All three browser checks must pass before Pages deployment; no gate is bypassed.
+
+## Ultra Edition — visual overhaul
+WebGL 1 retained: atmospheric sky/clouds, sun and fog, per-pixel lighting, procedural asphalt/glass/sea shading, four detailed taxi silhouettes, original geometric storefront lettering, balconies, palms and street furniture, richer animated people and effects, redesigned HUD and chase camera. Geometry format and simulation unchanged. Quality controls shader detail and actor range; no external assets, runtime packages or CDN. Still stylized procedural geometry, not photorealistic; no shadow maps or skeletal animation. Physical GPU performance and visual acceptance pending. CI requires real WebGL context (software Chromium acceptable), forced 2D and offline checks, and exports a screenshot.

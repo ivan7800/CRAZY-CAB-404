@@ -1,4 +1,4 @@
-export const CAB_QUALITY={low:{ratio:.8,fps:30,range:105,label:'Baja · 30 FPS'},medium:{ratio:1,fps:60,range:155,label:'Media · 60 FPS'},high:{ratio:1.5,fps:60,range:240,label:'Alta · 60 FPS'}};
+export const CAB_QUALITY={low:{ratio:.8,fps:30,range:105,detail:.35,label:'Baja · 30 FPS'},medium:{ratio:1,fps:60,range:155,detail:.7,label:'Media · 60 FPS'},high:{ratio:1.5,fps:60,range:240,detail:1,label:'Alta · 60 FPS'}};
 export function qualityKey(key){return Object.hasOwn(CAB_QUALITY,key)?key:'medium';}
 export function splitMesh(mesh,size=58){
  const groups=new Map(),a=mesh.a;
