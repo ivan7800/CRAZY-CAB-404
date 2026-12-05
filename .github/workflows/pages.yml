@@ -22,7 +22,7 @@ jobs:
       - run: |
           python3 tools/build_portable.py
           mkdir -p site
-          cp index.html style.css CRAZY-CAB-404.html site/
+          cp index.html style.css CRAZY-CAB-404.html manifest.webmanifest icon.svg sw.js site/
           cp -r src site/
           touch site/.nojekyll
       - uses: actions/configure-pages@v5

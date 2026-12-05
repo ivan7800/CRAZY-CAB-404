@@ -1,4 +1,4 @@
-# CRAZY CAB 404 — R08 Taxi Legends
+# CRAZY CAB 404 — R09 Performance Edition
 
 Prototipo independiente de conducción arcade de taxis, código y recursos geométricos originales. Sin assets, música, código ni marcas del juego de referencia. No afiliado a SEGA.
 
@@ -9,7 +9,7 @@ Prototipo independiente de conducción arcade de taxis, código y recursos geom�
 - Detente en el círculo de color de un cliente, sigue flecha/minimapa y detente en el verde. Consigue propinas por esquivas cercanas y derrapes mientras progresas hacia el destino; los golpes reducen la comodidad. Arcade 180 s, relajado 300 s, paseo libre sin límite global. Los clientes sí tienen límite individual.
 
 ## Publicación
-Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R07 completado correctamente; R08 pendiente de ejecución).
+Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R08 completado correctamente; R09 pendiente de ejecución).
 
 ## Arquitectura
 `src/legends.js` conductores, desafíos y progresión; `src/music.js` composiciones y eventos; `src/audio.js` síntesis Web Audio; `src/stunts.js` rampas, saltos y combos; `src/customers.js` perfiles, ofertas, economía y valoración; `src/traffic.js` tráfico, señales y peatones; `src/model.js` simulación independiente, `src/gl.js` renderizador WebGL 1 original, `src/world.js` geometría y objetos, `src/fallback.js` vista superior 2D, `src/main.js` controles/interfaz/audio, `tools/build_portable.py` compilación HTML sin dependencias externas.
@@ -43,3 +43,6 @@ Cuatro composiciones instrumentales originales de 32 compases (Redline Avenue, C
 
 ## R08 Taxi Legends
 Mara Cruz (Golden Classic) y Nico Vega (Blue Rocket) disponibles desde el principio; Lola Santos (Coral Cruiser) tras 3 carreras; Kai Romero (Mint Phantom) tras 8 carreras o un desafío ganado. Cuatro carrocerías/colores, aceleración, velocidad, giro y frenada diferenciados. Contrarreloj: ocho controles en orden, 150 segundos. Acrobacias: 450 puntos, al menos un salto limpio y un derrape, 120 segundos. Sin pasajeros en desafíos. Récords por conductor y modo, progresión guardada en localStorage; los turnos cronometrados deben terminar, paseo libre se guarda al volver al menú. No requiere cuenta ni servidor. Modelos y dificultad pendientes de aceptación visual y manual.
+
+## R09 Performance Edition
+Calidad Baja/Media/Alta con objetivos 30/60/60 FPS y resolución escalada; no garantiza esos FPS. Malla estática agrupada por celdas, descarte conservador de frustum, actores por distancia, buffer dinámico reutilizable, simulación fija 60 Hz y HUD a ~12 Hz. En menú/pausa objetivo 12 FPS; pestaña oculta no dibuja. Mando estándar RT/LT, stick o cruceta, A turbo, X derrape, Y radio, Start pausa; Fallback 2D al perder WebGL. Pantalla completa si el navegador la admite. PWA: visita HTTPS online primero y espera «Sin conexión: preparado», después usa instalar/añadir a inicio del navegador si está disponible. Cache versionada del juego, actualizaciones activadas al cerrar pestañas anteriores. HTML autónomo sigue funcionando sin instalar. Validación física en Windows/Linux/Steam Deck/móvil pendiente.

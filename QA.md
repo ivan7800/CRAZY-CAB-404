@@ -1,3 +1,7 @@
+# R09 QA — 2026-12-05
+
+77/77 synchronous source tests passed using V8 test/assert adapter in two groups; after frame limiter change all eight performance tests passed (78 total source tests). Standalone script parses and UI IDs resolve. Initial camera sample: 87 mesh chunks, 43 visible, 329643/567855 static vertices submitted; dynamic vertices 59826 unculled, 17706 low, 40170 medium. These are geometry counts, not measured FPS. Fixed simulation and frame deadline tested for multiple refresh rates. Offline manifest/cache asset list checked; actual service worker installation and offline/browser acceptance pending. Real Windows/Linux/Steam Deck/mobile and GPU performance still unverified. REA not executed.
+
 # R08 QA — 2026-12-05
 
 70/70 synchronous source tests passed using V8 with minimal test/assert adapter, not Node CLI. Includes 11 new roster, mode, checkpoint, unlock, record and mesh tests. Portable script parsed; all UI IDs resolved; simulated DOM/Canvas initialization, driver selection, free-mode save, unlock and challenge HUD/result checked. Trial route uses 836 m of estimated main-road distance including start. No real browser or physical controller playthrough; challenge balance remains provisional. R07 GitHub Actions completed successfully before R08. REA not executed.

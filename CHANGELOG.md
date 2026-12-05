@@ -1,5 +1,11 @@
 # Changelog
 
+## R09 — Performance Edition (0.9.0)
+- Static mesh chunks and frustum rejection, distance-limited dynamic meshes, reusable GPU buffer, fixed-step simulation, reduced HUD and idle render rates.
+- Three graphics presets, FPS display, standard gamepad pause/radio and directional pad, fullscreen and WebGL loss fallback.
+- Versioned offline service worker and installable web manifest; Pages copies PWA files.
+
+
 ## R08 — Taxi Legends (0.8.0)
 - Four original drivers and distinct taxi colors, chassis and handling; two initial and two unlockable.
 - Ordered eight-checkpoint time trial and timed stunt challenge, independent local records and progression.
