@@ -34,10 +34,15 @@ try:
    report['captures'].append({'file':name+'.png','setup':setup,'profile':page.locator('#quality').input_value(),'stats':stats})
    print(name,stats,flush=True)
   shot('title',keep=True)
+  page.locator('#garageToggle').click();shot('garage',{'menu':True},True);page.locator('#garageToggle').click()
   for driver in ['mara','nico','lola','kai']:shot('taxi-'+driver,{'driver':driver,'menu':True},True)
   # The driving road and camera face toward each district, preserving main's topology.
   for name,z in [('altos',-150),('riviera',-92),('comercial',-34),('downtown',24),('sunset',82),('puerto',150)]:shot('district-'+name,{'x':0,'z':z,'yaw':0})
   if not os.environ.get('CAB_QA_FAST'):
+   near=page.evaluate('__cabQA.snapshot().state.traffic.slice().sort((a,b)=>Math.hypot(a.x,a.z)-Math.hypot(b.x,b.z))[0]')
+   import math
+   shot('traffic',{'x':near['x']-math.sin(near['yaw'])*9,'z':near['z']+math.cos(near['yaw'])*9,'yaw':near['yaw']})
+   shot('pedestrians',{'x':-29,'z':-58,'yaw':math.pi/2})
    shot('coast',{'x':0,'z':172,'yaw':3.14159265359})
    shot('ramp',{'x':-145,'z':-81,'yaw':0,'v':18})
    shot('jump',{'x':-145,'z':-93,'yaw':0,'air':2.8,'v':20})
