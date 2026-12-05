@@ -1,4 +1,4 @@
-# CRAZY CAB 404 — R04 Crazy Customers
+# CRAZY CAB 404 — R05 Crazy Stunts
 
 Prototipo independiente de conducción arcade de taxis, código y recursos geométricos originales. Sin assets, música, código ni marcas del juego de referencia. No afiliado a SEGA.
 
@@ -9,10 +9,10 @@ Prototipo independiente de conducción arcade de taxis, código y recursos geom�
 - Detente en el círculo de color de un cliente, sigue flecha/minimapa y detente en el verde. Consigue propinas por esquivas cercanas y derrapes mientras progresas hacia el destino; los golpes reducen la comodidad. Arcade 180 s, relajado 300 s, paseo libre sin límite global. Los clientes sí tienen límite individual.
 
 ## Publicación
-Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R03 completado correctamente; R04 pendiente de ejecución).
+Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R04 completado correctamente; R05 pendiente de ejecución).
 
 ## Arquitectura
-`src/customers.js` perfiles, ofertas, economía y valoración; `src/traffic.js` tráfico, señales y peatones; `src/model.js` simulación independiente, `src/gl.js` renderizador WebGL 1 original, `src/world.js` geometría y objetos, `src/fallback.js` vista superior 2D, `src/main.js` controles/interfaz/audio, `tools/build_portable.py` compilación HTML sin dependencias externas.
+`src/stunts.js` rampas, saltos y combos; `src/customers.js` perfiles, ofertas, economía y valoración; `src/traffic.js` tráfico, señales y peatones; `src/model.js` simulación independiente, `src/gl.js` renderizador WebGL 1 original, `src/world.js` geometría y objetos, `src/fallback.js` vista superior 2D, `src/main.js` controles/interfaz/audio, `tools/build_portable.py` compilación HTML sin dependencias externas.
 
 ## QA
 `npm test` con Node 22. Prueba Chromium opcional: instalar Playwright (`python -m pip install playwright`), instalar navegador (`python -m playwright install chromium`), ejecutar `python tests/browser.py`. Para documento autónomo sin servidor: `CAB_INLINE=1 python tests/browser.py` (PowerShell: `$env:CAB_INLINE='1'; python tests/browser.py`).
@@ -23,7 +23,7 @@ Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and 
 ## QA y limitaciones
 - `npm test`: 16/16 pruebas correctas (Node). Incluye conectividad de todos los destinos mediante flood-fill de 1 m, conducción simulada por cada atajo, límites, pendientes, malla finita y regresión de carreras.
 - `CAB_INLINE=1 python tests/browser.py`: Chromium en vista 2D, inicio, aceleración, pausa, reanudación, menú y paseo libre sin errores JS.
-- No se ha comprobado renderizado 3D real, rendimiento FPS, mando físico, móvil ni campaña manual completa. El entorno no habilita WebGL. El coche se eleva con el terreno pero no tiene suspensión física ni inclinación de carrocería; los saltos y rampas de lanzamiento quedan para R05. Sin banda sonora musical final. Los peatones patrullan aceras sin cruzar calles. Los vehículos siguen seis circuitos fijos, sin adelantamiento autónomo ni rutas calculadas en tiempo real. Los recursos geométricos requieren pulido artístico adicional.
+- No se ha comprobado renderizado 3D real, rendimiento FPS, mando físico, móvil ni campaña manual completa. El entorno no habilita WebGL. R05 añade saltos balísticos, inclinación amortiguada de carrocería y rampas; no es una simulación independiente de cuatro ruedas. Sin banda sonora musical final. Los peatones patrullan aceras sin cruzar calles. Los vehículos siguen seis circuitos fijos, sin adelantamiento autónomo ni rutas calculadas en tiempo real. Los recursos geométricos requieren pulido artístico adicional.
 - Se mantiene JS/WebGL sin dependencias externas. No se ejecutó REA ni se analizó el binario comercial original; se consultaron las pautas de REA como referencia para verificación y separación de evidencias.
 
 ## R03 Living City
@@ -31,3 +31,6 @@ Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and 
 
 ## R04 Crazy Customers
 Seis perfiles (habitual, con prisa, turista, aventurero, VIP y mensajero), ofertas estables identificadas por color, destinos especiales VIP dentro de los 24 existentes, plazos y tarifas diferenciados, comodidad, propinas por progreso, límite del 65% de tarifa para propinas, valoración por carrera y clase final S–D. Las colisiones a velocidad alta penalizan comodidad con intervalo de protección. El sistema es determinista; no usa cuentas, dinero real ni servidor. Las animaciones individuales y el ajuste manual de dificultad quedan pendientes.
+
+## R05 Crazy Stunts
+Cuatro rampas naranjas en atajos. Para saltar, circula a 12 m/s (43,2 km/h) o más en el sentido de subida. E o A activa Dash con nueva pulsación y recarga de cuatro segundos; Espacio o X y giro activan derrape con deslizamiento. Puntos de estilo separados de la caja, combos de cinco segundos con multiplicador máximo x2, giros aéreos y propinas de salto sujetas al límite R04. El coche mantiene colisiones de edificios aun en el aire; puede superar tráfico si tiene suficiente altura. Sin recogidas ni entregas en vuelo. No hay suspensión por rueda ni volteretas completas. El uso del turbo en una rampa puede acabar en aterrizaje duro. Validación manual de sensación, gráficos y rendimiento pendiente.

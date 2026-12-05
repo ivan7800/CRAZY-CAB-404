@@ -1,5 +1,12 @@
 # Changelog
 
+## R05 — Crazy Stunts (0.5.0)
+- Four authored ramp surfaces, ballistic jump and landing logic, air steering, damped pitch/roll and drift slip.
+- Fresh-press dash, independent stunt score, timed combo multiplier, HUD and jump tips.
+- Shared ramp markers in 2D and minimap; airborne pickup/delivery prevented.
+- 43/43 V8 source tests passed; browser and CI pending.
+
+
 ## R04 — Crazy Customers (0.4.0)
 - Six passenger profiles, persistent colored offers and VIP landmark preference.
 - Variable fares, deadlines, comfort, damage cooldown, capped progress-based stunt tips, itemized receipt and class S–D.

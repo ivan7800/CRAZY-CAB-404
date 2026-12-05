@@ -33,7 +33,7 @@ export function rideImpact(j){
 export function awardTip(j,kind){
  // Require forward route progress between stunts, and bound total ride tips.
  if(j.progress-j.lastTipProgress<8)return 0;
- const base=kind==='drift'?9:5;
+ const base=kind==='jump'?12:kind==='drift'?9:5;
  const amount=Math.max(0,Math.min(j.tipLimit-j.tips,Math.round(base*customerProfile(j.profile).tip)));
  if(amount){j.tips+=amount;j.events++;j.lastTipProgress=j.progress;}
  return amount;
