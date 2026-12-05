@@ -1,5 +1,12 @@
 # Changelog
 
+## R03 — Living City (0.3.0)
+- 24 vehicles, six continuous loops, 25 phased intersections, obstacle yielding and three body styles.
+- 72 animated sidewalk pedestrians with taxi avoidance.
+- Shared 3D/2D signals and actors; fixed passenger head elevation on hills.
+- 23/23 synchronous source tests passed via V8 adapter; physical GPU/browser validation pending.
+
+
 ## R02 — Palm Bay Premium (0.2.0)
 - Hand-authored 36-block layout, six named districts and eight drive-through shortcuts.
 - 24 destinations (nine added); rotating passenger replacements and fares/time budgets based on main-road route lengths.

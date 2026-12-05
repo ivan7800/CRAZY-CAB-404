@@ -1,3 +1,4 @@
+import {SIGNALS,signalGreen} from './traffic.js';
 import {Mesh} from './gl.js';import {GRID,ROAD,LIMIT,STOPS,BLOCKS,SHORTCUT_WIDTH,groundHeight} from './model.js';
 const styles={villa:['e8ba91','c47852'],market:['e9bd73','df6c45'],tower:['a4cbd2','397d95'],hotel:['f1d8b0','57a7aa'],garage:['b9b4a1','9a6145'],port:['c6a887','477a91']};
 function platform(m,x,z,w,d,c,lift=.04){m.surface(x,z,w,d,(a,b)=>groundHeight(a,b)+lift,c,3);}
@@ -11,5 +12,22 @@ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){let X=i*GRID,Z=j*GRID;for(let k=-3;
 // Sea-facing piers and cranes, outside playable boundaries.
 for(let x of [-130,-66,66,130]){m.box(x,-.2,194,16,.6,30,'a88d6c');for(let q of [-6,6])m.box(x+q,-.8,203,.8,1.6,.8,'75614d');m.box(x,0,188,1.2,15,1.2,'c89043').box(x+6,14.4,188,13,.8,.8,'c89043').box(x+12,9.5,188,.12,5,.12,'525b5b');}m.box(151,0,202,5,14,5,'e9e0ca').box(151,14,202,6,2,6,'d16c50').box(151,16,202,4,2,4,'fff0ad');return m;}
 function roadDistanceLocal(t){return Math.abs(t-Math.round(t/GRID)*GRID);}
-export function vehicle(m,x,z,yaw,c,taxi=false){let base=groundHeight(x,z),co=Math.cos(yaw),si=Math.sin(yaw);let box=(dx,y,dz,w,h,d,col)=>m.box(x+dx*co+dz*si,y+base,z-dx*si+dz*co,w,h,d,col,yaw);box(0,.025,0,2.7,.025,4.9,'323e43');box(0,.46,0,2.05,.65,4.25,c);box(0,1.1,.25,1.7,.73,1.95,'314d60');box(0,1.8,.25,1.75,.12,1.8,c);box(0,.9,-1.45,1.98,.2,1.05,c);for(let a of [-1,1]){for(let b of [-1.4,1.35])box(a*.99,.16,b,.4,.7,.79,'202830');box(a*.67,.65,-2.14,.42,.25,.07,'fff2c6');box(a*.67,.66,2.14,.42,.2,.08,'eb4f41');}box(0,.42,-2.2,1.8,.18,.12,'d0d5d5');box(0,.42,2.2,1.8,.18,.12,'d0d5d5');if(taxi){box(0,1.95,.25,.85,.3,.43,'fff4bd');for(let i=-3;i<=3;i++)for(let a of [-1,1])box(a*1.038,.78,i*.27,.035,.16,.22,i%2?'202830':'fff0bf');}}
-export function actors(s){let m=new Mesh();for(let [i,t] of s.traffic.entries())vehicle(m,t.x,t.z,-t.yaw,['cd695a','6196b9','d5d8d4','6ea98c','b79ac9'][i%5]);vehicle(m,s.car.x,s.car.z,-s.car.yaw,'ffca28',true);let ids=s.job?[s.job.to]:s.available;for(let id of ids){let p=STOPS[id],base=groundHeight(p.x,p.z),c=s.job?'39e9a1':'ffcf32';for(let i=0;i<16;i++){let a=i*Math.PI/8;m.box(p.x+Math.sin(a)*4.3,groundHeight(p.x+Math.sin(a)*4.3,p.z+Math.cos(a)*4.3)+.045,p.z+Math.cos(a)*4.3,1.45,.08,.23,c,a+Math.PI/2);}let y=base+3.0+Math.sin(s.elapsed*3)*.25;m.box(p.x,y,p.z,.8,.8,.8,c,Math.PI/4+s.elapsed);if(!s.job){m.box(p.x,base+.15,p.z,.48,1.1,.43,'337d9c').box(p.x,1.27,p.z,.45,.45,.45,'d8a277');for(let a of [-1,1])m.box(p.x+a*.14,base,p.z,.18,.54,.2,'363e4b');}}return m;}
+export function vehicle(m,x,z,yaw,c,taxi=false,kind='sedan'){let base=groundHeight(x,z),scale=kind==='compact'?.84:1,co=Math.cos(yaw),si=Math.sin(yaw);let box=(dx,y,dz,w,h,d,col)=>m.box(x+dx*co+dz*scale*si,y+base,z-dx*si+dz*scale*co,w,h,d*scale,col,yaw);box(0,.025,0,2.7,.025,4.9,'323e43');box(0,.46,0,2.05,.65,4.25,c);box(0,1.1,.25,1.7,.73,1.95,'314d60');box(0,1.8,.25,1.75,.12,1.8,c);box(0,.9,-1.45,1.98,.2,1.05,c);for(let a of [-1,1]){for(let b of [-1.4,1.35])box(a*.99,.16,b,.4,.7,.79,'202830');box(a*.67,.65,-2.14,.42,.25,.07,'fff2c6');box(a*.67,.66,2.14,.42,.2,.08,'eb4f41');}box(0,.42,-2.2,1.8,.18,.12,'d0d5d5');box(0,.42,2.2,1.8,.18,.12,'d0d5d5');if(kind==='van'){box(0,1.1,.55,1.96,1.15,2.7,c);box(0,2.25,.55,1.97,.1,2.7,c);}if(taxi){box(0,1.95,.25,.85,.3,.43,'fff4bd');for(let i=-3;i<=3;i++)for(let a of [-1,1])box(a*1.038,.78,i*.27,.035,.16,.22,i%2?'202830':'fff0bf');}}
+export function actors(s){let m=new Mesh();for(let t of s.traffic)vehicle(m,t.x,t.z,-t.yaw,t.color,false,t.kind);for(let p of s.pedestrians)walkingPerson(m,p);for(let p of SIGNALS)signalMesh(m,p,s.elapsed);vehicle(m,s.car.x,s.car.z,-s.car.yaw,'ffca28',true);let ids=s.job?[s.job.to]:s.available;for(let id of ids){let p=STOPS[id],base=groundHeight(p.x,p.z),c=s.job?'39e9a1':'ffcf32';for(let i=0;i<16;i++){let a=i*Math.PI/8;m.box(p.x+Math.sin(a)*4.3,groundHeight(p.x+Math.sin(a)*4.3,p.z+Math.cos(a)*4.3)+.045,p.z+Math.cos(a)*4.3,1.45,.08,.23,c,a+Math.PI/2);}let y=base+3.0+Math.sin(s.elapsed*3)*.25;m.box(p.x,y,p.z,.8,.8,.8,c,Math.PI/4+s.elapsed);if(!s.job){m.box(p.x,base+.15,p.z,.48,1.1,.43,'337d9c').box(p.x,base+1.27,p.z,.45,.45,.45,'d8a277');for(let a of [-1,1])m.box(p.x+a*.14,base,p.z,.18,.54,.2,'363e4b');}}return m;}
+
+function walkingPerson(m,p){
+  const y=groundHeight(p.x,p.z),s=Math.sin(p.walk)*.20;
+  m.box(p.x,y+.55,p.z,.38,.72,.40,p.shirt).box(p.x,y+1.28,p.z,.34,.36,.34,'d8a277').box(p.x,y+1.58,p.z,.36,.13,.35,'49382e');
+  for(const side of [-1,1]){
+    m.box(p.x+side*s,y+.04,p.z+side*.12,.21,.56,.17,'394756');
+    m.box(p.x-side*s,y+.58,p.z+side*.27,.17,.48,.15,'d8a277');
+  }
+}
+function signalMesh(m,p,time){
+  for(const axis of ['x','z']){
+    const x=p.x+(axis==='z'?7.8:-7.8),z=p.z+(axis==='z'?-7.8:7.8),y=groundHeight(x,z);
+    m.box(x,y,z,.22,3.8,.22,'48545b').box(x,y+3.7,z,.65,1.1,.65,'24303a');
+    m.box(x,y+4.35,z,.45,.37,.45,signalGreen(p.x,p.z,axis,time)?'593c3c':'ff5148');
+    m.box(x,y+3.79,z,.45,.37,.45,signalGreen(p.x,p.z,axis,time)?'42f19a':'294b3b');
+  }
+}
