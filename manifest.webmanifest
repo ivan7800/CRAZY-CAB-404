@@ -1,13 +1,13 @@
 {
-  "name": "Crazy Cab 404",
+  "name": "Crazy Cab 404 — Remastered 3.0",
   "short_name": "Crazy Cab",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#101c2a",
-  "theme_color": "#101c2a",
+  "background_color": "#12313c",
+  "theme_color": "#12313c",
   "lang": "es",
   "icons": [
     {

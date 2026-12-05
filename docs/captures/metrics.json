@@ -1,0 +1,595 @@
+{
+  "build": "8efea938bfe8c12b",
+  "renderer": "Chromium / SwiftShader (software WebGL2)",
+  "captures": [
+    {
+      "file": "title.png",
+      "setup": null,
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 33,
+        "triangles": 31340,
+        "geometries": 32,
+        "textures": 7,
+        "scale": 1,
+        "submitMs": 1.8000000000174623,
+        "frames": 9,
+        "loadError": null,
+        "readyDriver": "mara",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "garage.png",
+      "setup": {
+        "menu": true
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 33,
+        "triangles": 31340,
+        "geometries": 32,
+        "textures": 7,
+        "scale": 1,
+        "submitMs": 1,
+        "frames": 11,
+        "loadError": null,
+        "readyDriver": "mara",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "taxi-mara.png",
+      "setup": {
+        "driver": "mara",
+        "menu": true
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 33,
+        "triangles": 31340,
+        "geometries": 32,
+        "textures": 7,
+        "scale": 1,
+        "submitMs": 1.1999999999825377,
+        "frames": 13,
+        "loadError": null,
+        "readyDriver": "mara",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "taxi-nico.png",
+      "setup": {
+        "driver": "nico",
+        "menu": true
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 33,
+        "triangles": 31752,
+        "geometries": 57,
+        "textures": 7,
+        "scale": 1,
+        "submitMs": 0.8999999999941792,
+        "frames": 16,
+        "loadError": null,
+        "readyDriver": "nico",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "taxi-lola.png",
+      "setup": {
+        "driver": "lola",
+        "menu": true
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 33,
+        "triangles": 31004,
+        "geometries": 82,
+        "textures": 7,
+        "scale": 1,
+        "submitMs": 1.900000000023283,
+        "frames": 18,
+        "loadError": null,
+        "readyDriver": "lola",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "taxi-kai.png",
+      "setup": {
+        "driver": "kai",
+        "menu": true
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 33,
+        "triangles": 31428,
+        "geometries": 107,
+        "textures": 7,
+        "scale": 1,
+        "submitMs": 2.1999999999825377,
+        "frames": 20,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "district-altos.png",
+      "setup": {
+        "x": 0,
+        "z": -150,
+        "yaw": 0
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 69,
+        "triangles": 82534,
+        "geometries": 123,
+        "textures": 15,
+        "scale": 1,
+        "submitMs": 3.8999999999941792,
+        "frames": 22,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "district-riviera.png",
+      "setup": {
+        "x": 0,
+        "z": -92,
+        "yaw": 0
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 128,
+        "triangles": 124622,
+        "geometries": 163,
+        "textures": 15,
+        "scale": 1,
+        "submitMs": 6.399999999994179,
+        "frames": 24,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "district-comercial.png",
+      "setup": {
+        "x": 0,
+        "z": -34,
+        "yaw": 0
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 171,
+        "triangles": 140858,
+        "geometries": 221,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 3.6000000000058208,
+        "frames": 26,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "district-downtown.png",
+      "setup": {
+        "x": 0,
+        "z": 24,
+        "yaw": 0
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 157,
+        "triangles": 129202,
+        "geometries": 263,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 6.899999999994179,
+        "frames": 28,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "district-sunset.png",
+      "setup": {
+        "x": 0,
+        "z": 82,
+        "yaw": 0
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 216,
+        "triangles": 146874,
+        "geometries": 339,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 5.900000000023283,
+        "frames": 30,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "district-puerto.png",
+      "setup": {
+        "x": 0,
+        "z": 150,
+        "yaw": 0
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 220,
+        "triangles": 140610,
+        "geometries": 387,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 6,
+        "frames": 32,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "traffic.png",
+      "setup": {
+        "x": 19.347166666666574,
+        "z": 55.0,
+        "yaw": -1.5707963267948966
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 183,
+        "triangles": 130043,
+        "geometries": 404,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 2.400000000023283,
+        "frames": 34,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "pedestrians.png",
+      "setup": {
+        "x": -29,
+        "z": -58,
+        "yaw": 1.5707963267948966
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 198,
+        "triangles": 142322,
+        "geometries": 418,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 5.899999999994179,
+        "frames": 36,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "coast.png",
+      "setup": {
+        "x": 0,
+        "z": 172,
+        "yaw": 3.14159265359
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 49,
+        "triangles": 75063,
+        "geometries": 423,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 1.7999999999883585,
+        "frames": 38,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "ramp.png",
+      "setup": {
+        "x": -145,
+        "z": -81,
+        "yaw": 0,
+        "v": 18
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 112,
+        "triangles": 123034,
+        "geometries": 434,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 5.400000000023283,
+        "frames": 40,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "jump.png",
+      "setup": {
+        "x": -145,
+        "z": -93,
+        "yaw": 0,
+        "air": 2.8,
+        "v": 20
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 123,
+        "triangles": 116298,
+        "geometries": 447,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 1.7000000000116415,
+        "frames": 42,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "drift.png",
+      "setup": {
+        "x": 0,
+        "z": -5,
+        "v": 23
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 172,
+        "triangles": 143030,
+        "geometries": 459,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 8.200000000011642,
+        "frames": 46,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "turbo.png",
+      "setup": {
+        "x": 0,
+        "z": -5,
+        "v": 22
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 158,
+        "triangles": 142734,
+        "geometries": 459,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 6.2999999999883585,
+        "frames": 49,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "pickup.png",
+      "setup": {
+        "x": 0,
+        "z": -29
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 169,
+        "triangles": 141542,
+        "geometries": 459,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 3.599999999976717,
+        "frames": 52,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "results.png",
+      "setup": {
+        "mode": "arcade"
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 33,
+        "triangles": 31428,
+        "geometries": 459,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 0.8999999999941792,
+        "frames": 56,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "profile-medium.png",
+      "setup": {
+        "x": 0,
+        "z": -5
+      },
+      "profile": "medium",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 324,
+        "triangles": 384170,
+        "geometries": 479,
+        "textures": 20,
+        "scale": 1,
+        "submitMs": 11.299999999988358,
+        "frames": 59,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": true
+      }
+    },
+    {
+      "file": "profile-high.png",
+      "setup": {
+        "x": 0,
+        "z": -5
+      },
+      "profile": "high",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 637,
+        "triangles": 799833,
+        "geometries": 500,
+        "textures": 27,
+        "scale": 1,
+        "submitMs": 9.5,
+        "frames": 62,
+        "loadError": null,
+        "readyDriver": "kai",
+        "shadowsEnabled": true
+      }
+    },
+    {
+      "file": "comparison-high-nico.png",
+      "setup": {
+        "driver": "nico",
+        "x": 0,
+        "z": -5
+      },
+      "profile": "high",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 637,
+        "triangles": 800805,
+        "geometries": 500,
+        "textures": 27,
+        "scale": 1,
+        "submitMs": 7.600000000005821,
+        "frames": 64,
+        "loadError": null,
+        "readyDriver": "nico",
+        "shadowsEnabled": true
+      }
+    },
+    {
+      "file": "profile-ultra.png",
+      "setup": {
+        "x": 0,
+        "z": -5
+      },
+      "profile": "ultra",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 676,
+        "triangles": 803962,
+        "geometries": 513,
+        "textures": 38,
+        "scale": 1,
+        "submitMs": 6.099999999976717,
+        "frames": 67,
+        "loadError": null,
+        "readyDriver": "nico",
+        "shadowsEnabled": true
+      }
+    },
+    {
+      "file": "mobile-menu.png",
+      "setup": {
+        "menu": true
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 33,
+        "triangles": 31340,
+        "geometries": 32,
+        "textures": 7,
+        "scale": 1,
+        "submitMs": 1.2000000000116415,
+        "frames": 6,
+        "loadError": null,
+        "readyDriver": "mara",
+        "shadowsEnabled": false
+      }
+    },
+    {
+      "file": "mobile-hud.png",
+      "setup": {
+        "x": 0,
+        "z": -5
+      },
+      "profile": "low",
+      "stats": {
+        "engine": "Three.js r180",
+        "calls": 121,
+        "triangles": 97558,
+        "geometries": 75,
+        "textures": 19,
+        "scale": 1,
+        "submitMs": 7.2999999999883585,
+        "frames": 9,
+        "loadError": null,
+        "readyDriver": "mara",
+        "shadowsEnabled": false
+      }
+    }
+  ],
+  "errors": [],
+  "notes": [
+    "Scene setup uses the explicit ?qa=1 route and the real renderer. Posed drift/turbo frames are not playthrough acceptance.",
+    "No physical GPU FPS inferred from CPU submission times."
+  ],
+  "provenance": {
+    "commit": "4e19a0ce7730e928f2b89623c9f1249465bc3249",
+    "workflow_run": "https://github.com/ivan7800/CRAZY-CAB-404/actions/runs/47524317203",
+    "runtime_hash": "8efea938bfe8c12b",
+    "host": "GitHub Actions ubuntu-24.04; pinned Playwright 1.51.0 bundled Chromium / SwiftShader"
+  }
+}
