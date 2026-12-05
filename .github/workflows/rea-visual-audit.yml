@@ -1,0 +1,37 @@
+name: REA visual architecture audit
+on:
+  push:
+    branches: [rea/visual-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Static JavaScript investigation (REA 7.0.0)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cab-target" rea-report
+          cp -r src "$RUNNER_TEMP/cab-target/"
+          cp index.html style.css package.json "$RUNNER_TEMP/cab-target/"
+          node --version
+          npm exec --yes --package=rea-agents@7.0.0 -- rea --version
+          npm exec --yes --package=rea-agents@7.0.0 -- rea analyze-javascript-application "$RUNNER_TEMP/cab-target" --json > rea-report/evidence.json
+          node -e 'const fs=require("fs");const evidence=JSON.parse(fs.readFileSync("rea-report/evidence.json","utf8"));fs.writeFileSync("rea-report/view-request.json",JSON.stringify({source:{kind:"inline",evidence},view:{kind:"summary"}}));console.log("Evidence bytes:",fs.statSync("rea-report/evidence.json").size);console.log("Evidence keys:",Object.keys(evidence))'
+          npm exec --yes --package=rea-agents@7.0.0 -- rea inspect-analysis-view rea-report/view-request.json > rea-report/summary.json
+          head -c 16000 rea-report/summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rea-visual-evidence
+          path: rea-report/
+          retention-days: 7
