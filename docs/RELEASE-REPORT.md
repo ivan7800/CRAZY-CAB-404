@@ -24,10 +24,10 @@ No se han modificado model.js, traffic.js, customers.js, stunts.js, legends.js, 
 - Línea base: 86/86 Node y Chromium WebGL/offline.
 - Candidata: 96/96 Node, validador de recursos/licencias/distribución, npm audit sin vulnerabilidades.
 - Chromium modular WebGL + recarga offline: PASS.
-- HTML autónomo con red desactivada: PASS. file:// bloqueado por política administrativa del Chromium local, no por una excepción JavaScript del juego; CI tiene un gate separado para file://.
+- HTML autónomo con red desactivada: PASS. file:// bloqueado por política administrativa del Chromium local, no por una excepción JavaScript del juego; el gate separado de CI para file:// ha pasado.
 - Fallback forzado: PASS.
 - Pérdida de contexto, continuación 2D, reconstrucción 3D y partida v1 previa: PASS.
-- Matriz de capturas reales: ver VISUAL-QA.md y captures/metrics.json. Los resultados se actualizan con la revisión final.
+- Matriz de 27 capturas reales sin errores de página/consola: ver VISUAL-QA.md y captures/metrics.json. Ejecución completa [47524317203](https://github.com/ivan7800/CRAZY-CAB-404/actions/runs/47524317203), commit 4e19a0c, runtime 8efea938bfe8c12b.
 
 ## Aceptación aún pendiente
 

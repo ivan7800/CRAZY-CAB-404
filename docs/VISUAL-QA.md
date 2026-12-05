@@ -2,6 +2,8 @@
 
 Capturas **reales**, producidas por Playwright/Chromium/WebGL2 (SwiftShader), sin imágenes conceptuales ni sustitución del frame por una ilustración. `tests/visual_qa.py` registra errores JavaScript y errores de consola/shaders, prepara escenas mediante `?qa=1`, espera dibujos reales y detiene únicamente la presentación para capturar. Las escenas preparadas de turbo, salto y derrape no se anuncian como un playthrough manual. El reloj de FPS mostrado corresponde a renderizado por software, no a hardware de consumo.
 
+Matriz final de 27 capturas: Actions [47524317203](https://github.com/ivan7800/CRAZY-CAB-404/actions/runs/47524317203), commit 4e19a0c, runtime `8efea938bfe8c12b`. Todos los controles de navegador de esa revisión pasaron.
+
 ## Comparación
 
 | Ultra Edition 2.0 | Remastered 3.0 RC.1 |
