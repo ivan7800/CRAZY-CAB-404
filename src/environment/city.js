@@ -34,8 +34,8 @@ function palm(b,x,z,variant=0){
  b.put('sphere',0x70834a,px,y+h-.08,z,.55,.42,.55,0,0,0,'leaf');
 }
 function building(b,lib,x,z,w,d,h,art,k,row){
- const base=groundHeight(x,z),floor=base+.25,wall=art.walls[Math.abs(k)%3],trim=art.trim,ac=art.accent;
- b.put('round',0xc2b39a,x,base-.12,z,w+.3,.7,d+.3);
+ const base=groundHeight(x,z),lowest=Math.min(groundHeight(x,z-d/2),groundHeight(x,z+d/2)),floor=Math.max(groundHeight(x,z-d/2),groundHeight(x,z+d/2))+.18,wall=art.walls[Math.abs(k)%3],trim=art.trim,ac=art.accent;
+ b.put('round',0xc2b39a,x,(lowest-.12+floor)/2,z,w+.3,floor-lowest+.12,d+.3);
  b.put('round',wall,x,floor+h/2,z,w,h,d);
  b.put('box',trim,x,floor+.45,z,w+.20,.60,d+.20);
  b.put('round',trim,x,floor+h+.10,z,w+.6,.30,d+.6);
@@ -47,6 +47,7 @@ function building(b,lib,x,z,w,d,h,art,k,row){
  for(const side of [-1,1])for(const axis of [0,1]){
   const length=axis?d:w,count=Math.max(2,Math.floor(length/3.2)),front=(axis?x:z)+side*((axis?w:d)/2+.035);
   const P=(u,y,v)=>axis?[front+side*v,y,z+u]:[x+u,y,front+side*v];
+  const entranceGround=groundHeight(axis?front:x,axis?z:front),rise=floor-entranceGround;for(let step=0;step<Math.ceil(rise/.18);step++){const yy=entranceGround+(step+1)*.18,projection=(Math.ceil(rise/.18)-step)*.20+.12;b.put('box',trim,...P(0,yy-.09,projection/2),axis?projection:2.4,.18,axis?2.4:projection);}
   const box=(col,u,y,v,ww,hh,dd,kind='stone')=>b.put('box',col,...P(u,y,v),axis?dd:ww,hh,axis?ww:dd,0,0,0,kind);
   for(let level=0;level<Math.floor((h-2)/3.2);level++){
    let yy=floor+3.1+level*3.2;
@@ -121,6 +122,13 @@ export function buildCity(lib){
  for(let i=0;i<10;i++){let x=-150+i*31,z=221+(i%3)*8;b.put('round',0xf5e4bd,x,.25,z,3.4,1.1,9);b.put('round',0x216779,x,.85,z+.4,2.8,.23,7);b.put('round',0xf3eddf,x,1.37,z+.7,2.1,1,2.8);b.put('cylinder',0xd6e0d1,x,5.5,z,.08,10,.08,0,0,0,'metal');const sail=new T.Shape();sail.moveTo(0,0);sail.lineTo(0,8);sail.lineTo(3.2,0);const g=new T.ShapeGeometry(sail),m=new T.Mesh(g,lib.material(0xffedcd));m.position.set(x,1.1,z);m.material.side=T.DoubleSide;root.add(m);}
  for(let i=0;i<8;i++){const x=-162+i*7,z=185;for(let level=0;level<1+i%2;level++){b.put('box',[0xd47454,0x397d89,0xe8c576][i%3],x,1.2+level*2.5,z,6,2.4,3);for(let q=-2;q<=2;q++)b.put('box',0x536d6c,x+q,1.2+level*2.5,z+1.52,.045,2.2,.05);}}
  b.put('cylinder',0xf2e5c6,155,8,203,5.6,16,5.6);b.put('cylinder',0xd97659,155,12,203,5.65,2.5,5.65);b.put('cylinder',0x3c6b7b,155,17,203,6.4,2.5,6.4,0,0,0,'glass');b.put('cone',0x41696d,155,19,203,7.8,2,7.8);
- for(let i=0;i<14;i++){const x=-300+i*45,z=-245-(i%3)*12;b.put('cone',0x8eafb0,x,6,z,70,42+i%4*10,65);}
+ // Broad continuous coastal ridges, rather than a row of cone primitives.
+ for(let layer=0;layer<3;layer++){
+  const geo=new T.PlaneGeometry(1400,170,100,14);geo.rotateX(-Math.PI/2);const pos=geo.attributes.position;
+  for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i),t=(z+85)/170,peak=32+Math.sin(x*.012+layer)*11+Math.sin(x*.027+layer*2)*7;pos.setY(i,-3+Math.pow(Math.sin(Math.PI*t),.8)*peak*(1+layer*.28));}
+  geo.computeVertexNormals();const ridge=new T.Mesh(geo,lib.material([0x83a59b,0x92b0a7,0xa0bbb1][layer]));ridge.position.set(0,0,-280-layer*125);root.add(ridge);
+ }
+ // City edge retaining walls and rails make the original playable limit legible.
+ for(let x=-174;x<=174;x+=6){let y=groundHeight(x,-178);b.put('box',0xaaa78c,x,y/2-.5,-179,6,y+1,1);b.put('box',0xc6cebc,x,y+.55,-179,5.95,.11,.14,0,0,0,'metal');b.put('cylinder',0x72918a,x,y+.22,-179,.11,.8,.11,0,0,0,'metal');}
  b.finish(root);root.userData.batchCount=b.groups.size;return root;
 }

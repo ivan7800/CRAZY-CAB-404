@@ -11,7 +11,7 @@ class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),Quiet);Thread(target=server.serve_forever,daemon=True).start()
 out=root/'docs/captures';out.mkdir(parents=True,exist_ok=True)
-report={'renderer':'Chromium / SwiftShader (software WebGL2)','captures':[],'errors':[],'notes':['Scene setup uses the explicit ?qa=1 route and the real renderer. Posed drift/turbo frames are not playthrough acceptance.','No physical GPU FPS inferred from CPU submission times.']}
+report={'build':json.loads((root/'dist/build.json').read_text())['hash'],'renderer':'Chromium / SwiftShader (software WebGL2)','captures':[],'errors':[],'notes':['Scene setup uses the explicit ?qa=1 route and the real renderer. Posed drift/turbo frames are not playthrough acceptance.','No physical GPU FPS inferred from CPU submission times.']}
 try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=None if os.environ.get('CAB_BUNDLED_CHROMIUM') else shutil.which('chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader'])

@@ -15,7 +15,7 @@ import {SIGNALS,signalGreen} from '../traffic.js';
 
 export class RemasteredRenderer{
  constructor(canvas){
-  this.canvas=canvas;this.gpu=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});this.gpu.setClearColor(0xa6cfd1);this.gpu.outputColorSpace=T.SRGBColorSpace;this.gpu.toneMapping=T.ACESFilmicToneMapping;this.gpu.toneMappingExposure=1.05;this.gpu.shadowMap.enabled=true;this.gpu.shadowMap.type=T.PCFSoftShadowMap;
+  this.canvas=canvas;this.gpu=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});this.gpu.info.autoReset=false;this.gpu.setClearColor(0xa6cfd1);this.gpu.outputColorSpace=T.SRGBColorSpace;this.gpu.toneMapping=T.ACESFilmicToneMapping;this.gpu.toneMappingExposure=1.05;this.gpu.shadowMap.enabled=true;this.gpu.shadowMap.type=T.PCFSoftShadowMap;
   this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(59,1,.15,1600);this.library=new MaterialLibrary();this.resources=new Resources();this.atmosphere=atmosphere(this.scene,this.gpu);this.city=buildCity(this.library);this.scene.add(this.city);this.actorRoot=new T.Group();this.scene.add(this.actorRoot);this.effects=new ArcadeEffects(this.actorRoot);this.player=null;this.driver=null;this.carPool=new Map();this.people=new Map();this.markerPool=new Map();this.signalPool=[];this.quality={ratio:1,range:155,detail:.7,shadows:1024};this.scale=1;this.slow=0;this.good=0;this.frameCount=0;this.disposed=false;this.frustum=new T.Frustum();this.viewMatrix=new T.Matrix4();this.bound=new T.Sphere();this.lastCull=-100;
   this.showroom=new T.Group();this.scene.add(this.showroom);this.showroom.visible=false;
   const stage=new T.Mesh(new T.CylinderGeometry(5.2,5.5,.4,64),this.library.material(0xede0c4));stage.position.y=-.2;stage.receiveShadow=true;this.showroom.add(stage);
@@ -23,6 +23,10 @@ export class RemasteredRenderer{
   const label=new T.Mesh(new T.PlaneGeometry(3.2,.72),this.library.sign('PALM BAY / 404'));label.rotation.x=-Math.PI/2;label.position.set(0,.015,3.8);this.showroom.add(label);
   this.showroom.position.set(0,0,270);
   this.garageCar=null;this.time=0;this._resize=[0,0,0];this.buildSignals();
+  const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=64;const sc=shadowCanvas.getContext('2d'),sg=sc.createRadialGradient(32,32,5,32,32,31);sg.addColorStop(0,'#102b3d77');sg.addColorStop(.55,'#102b3d44');sg.addColorStop(1,'#102b3d00');sc.fillStyle=sg;sc.fillRect(0,0,64,64);const shadowTexture=new T.CanvasTexture(shadowCanvas),shadowMaterial=new T.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
+  this.contactShadows=new T.InstancedMesh(new T.PlaneGeometry(1,1),shadowMaterial,25);this.contactShadows.frustumCulled=false;this.actorRoot.add(this.contactShadows);this.shadowDummy=new T.Object3D();
+  const garageShadow=new T.Mesh(this.contactShadows.geometry,shadowMaterial);garageShadow.rotation.x=-Math.PI/2;garageShadow.scale.set(3.1,5.5,1);garageShadow.position.y=.018;this.showroom.add(garageShadow);
+  this.farBody=new T.InstancedMesh(new T.CapsuleGeometry(.20,.80,2,6),this.library.material(0xffffff),96);this.farHead=new T.InstancedMesh(new T.SphereGeometry(.18,7,5),this.library.material(0xffffff),96);this.farBody.frustumCulled=this.farHead.frustumCulled=false;this.actorRoot.add(this.farBody,this.farHead);this.farBody.count=this.farHead.count=0;this.actorColor=new T.Color();
  }
  async selectDriver(id){
   if(this.driver===id)return;this.driver=id;const model=await this.resources.load(id);if(this.disposed||this.driver!==id)return;
@@ -31,12 +35,17 @@ export class RemasteredRenderer{
  buildSignals(){const poleMat=this.library.material(0x315563,'metal'),red=this.library.material(0xe95947,'light'),green=this.library.material(0x4fe0a2,'light'),dark=this.library.material(0x264651);for(const p of SIGNALS)for(const axis of ['x','z']){const group=new T.Group(),x=p.x+(axis==='z'?8:-8),z=p.z+(axis==='z'?-8:8);group.position.set(x,groundHeight(x,z),z);const pole=new T.Mesh(new T.CylinderGeometry(.075,.10,3.8,7),poleMat);pole.position.y=1.9;group.add(pole);const box=new T.Mesh(new T.BoxGeometry(.37,.95,.32),dark);box.position.y=3.7;group.add(box);const lamps=[];for(let i=0;i<2;i++){const lamp=new T.Mesh(new T.SphereGeometry(.12,7,5),i?green:red);lamp.position.set(0,3.97-i*.45,-.18);group.add(lamp);lamps.push(lamp);}this.actorRoot.add(group);this.signalPool.push({group,lamps,p,axis,red,green,dark});}}
  vehicle(s,dt){
   const c=s.car;if(this.player){this.player.position.set(c.x,c.y+.03,c.z);this.player.rotation.set(c.pitch,-c.yaw,c.roll);let steer=wrap(c.yaw-c.travelYaw);this.player.traverse(o=>{if(o.name.startsWith('wheel'))o.rotation.x-=c.v*dt/.405;if(o.name.startsWith('front_'))o.rotation.y=steer*.6+wrap(c.yaw-(this.previousYaw??c.yaw))*10;});this.previousYaw=c.yaw;}
+  const shadow=(i,x,z,yaw,visible=true)=>{this.shadowDummy.position.set(x,groundHeight(x,z)+.026,z);this.shadowDummy.rotation.set(-Math.PI/2,0,yaw);this.shadowDummy.scale.set(visible?3:0,visible?5.4:0,1);this.shadowDummy.updateMatrix();this.contactShadows.setMatrixAt(i,this.shadowDummy.matrix);};shadow(0,c.x,c.z,c.yaw);
   const radius=this.quality.range*.65;
-  for(const t of s.traffic){let car=this.carPool.get(t.id);if(!car){car=buildTraffic(t.kind,parseInt(t.color,16),this.library);car.scale.setScalar(t.kind==='van'?.98:.92);this.carPool.set(t.id,car);this.actorRoot.add(car);}car.visible=Math.hypot(t.x-c.x,t.z-c.z)<radius;if(car.visible){car.position.set(t.x,groundHeight(t.x,t.z),t.z);car.rotation.y=-t.yaw;car.traverse(o=>{if(o.name.startsWith('wheel'))o.rotation.x-=t.speed*dt/.405;});}}
+  for(const t of s.traffic){let car=this.carPool.get(t.id);if(!car){car=buildTraffic(t.kind,parseInt(t.color,16),this.library);car.scale.setScalar(t.kind==='van'?.98:.92);this.carPool.set(t.id,car);this.actorRoot.add(car);}car.visible=Math.hypot(t.x-c.x,t.z-c.z)<radius;shadow(t.id+1,t.x,t.z,t.yaw,car.visible);if(car.visible){car.position.set(t.x,groundHeight(t.x,t.z),t.z);car.rotation.y=-t.yaw;car.traverse(o=>{if(o.name.startsWith('wheel'))o.rotation.x-=t.speed*dt/.405;});}}this.contactShadows.instanceMatrix.needsUpdate=true;
  }
- person(key,p,t,waiting=false){let person=this.people.get(key);if(!person){person=buildPerson(p.id||0,parseInt(p.shirt||'df8b60',16));this.people.set(key,person);this.actorRoot.add(person);}person.visible=true;person.position.set(p.x,groundHeight(p.x,p.z)+.15,p.z);person.rotation.y=p.dir===-1?-Math.PI/2:Math.PI/2;animatePerson(person,p.walk||0,waiting,!!p.evade,t);return person;}
+ person(key,p,t,waiting=false){
+  const distance=Math.hypot(p.x-this.detailOrigin.x,p.z-this.detailOrigin.z),threshold=this.quality.detail<.5?24:this.quality.detail<.9?35:50;
+  if(distance>threshold){const i=this.farBody.count;if(i>=96)return;const y=groundHeight(p.x,p.z);for(const [mesh,height] of [[this.farBody,.92],[this.farHead,1.58]]){this.shadowDummy.position.set(p.x,y+height,p.z);this.shadowDummy.rotation.set(0,0,0);this.shadowDummy.scale.setScalar(1);this.shadowDummy.updateMatrix();mesh.setMatrixAt(i,this.shadowDummy.matrix);this.actorColor.set(mesh===this.farBody?'#'+(p.shirt||'df8b60'):['#b27b55','#ebbb93','#89583e','#d99770'][(p.id||0)%4]);mesh.setColorAt(i,this.actorColor);mesh.count=i+1;}return;}
+  let person=this.people.get(key);if(!person){person=buildPerson(p.id||0,parseInt(p.shirt||'df8b60',16));this.people.set(key,person);this.actorRoot.add(person);}person.visible=true;person.position.set(p.x,groundHeight(p.x,p.z)+.15,p.z);person.rotation.y=p.dir===-1?-Math.PI/2:Math.PI/2;animatePerson(person,p.walk||0,waiting,p.alert>0,t);return person;
+ }
  actors(s){
-  const c=s.car;for(const p of this.people.values())p.visible=false;
+  const c=s.car;this.detailOrigin=c;this.farBody.count=this.farHead.count=0;for(const p of this.people.values())p.visible=false;
   const range=Math.min(this.quality.range*.40,this.quality.detail>.8?65:45);
   for(const p of s.pedestrians)if(Math.hypot(p.x-c.x,p.z-c.z)<range)this.person('ped:'+p.id,p,s.elapsed);
   for(const {group,lamps,p,axis,red,green,dark} of this.signalPool){group.visible=Math.hypot(p.x-c.x,p.z-c.z)<this.quality.range;if(group.visible){const g=signalGreen(p.x,p.z,axis,s.elapsed);lamps[0].material=g?dark:red;lamps[1].material=g?green:dark;}}
@@ -47,6 +56,7 @@ export class RemasteredRenderer{
    group.visible=true;group.position.set(p.x,groundHeight(p.x,p.z),p.z);group.children[1].position.y=3.7+Math.sin(s.elapsed*3)*.18;for(const mesh of group.children)mesh.material.color.set('#'+markerColor(s,id));
    if(!s.job&&!s.challenge)this.person('fare:'+id,{...p,shirt:markerColor(s,id),walk:0,dir:1},s.elapsed,true);
   }
+  for(const mesh of [this.farBody,this.farHead]){mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;}
  }
  resize(){const w=this.canvas.clientWidth,h=this.canvas.clientHeight,ratio=Math.min(devicePixelRatio||1,this.quality.ratio||1)*this.scale;if(w!==this._resize[0]||h!==this._resize[1]||Math.abs(ratio-this._resize[2])>.01){this._resize=[w,h,ratio];this.gpu.setPixelRatio(ratio);this.gpu.setSize(w,h,false);this.camera.aspect=w/Math.max(1,h);this.camera.updateProjectionMatrix();}}
  frame(s,{eye,at,fov=59,dt=.016,garage=false,reduced=false,reduceFlashes=false}={}){
@@ -63,7 +73,7 @@ export class RemasteredRenderer{
    this.camera.position.copy(safe);this.camera.lookAt(...at);if(!reduced)this.camera.rotateZ(-c.roll*.12);this.camera.fov=reduced?59:fov;this.camera.updateProjectionMatrix();sun.position.set(c.x-45,c.y+65,c.z-30);sun.target.position.set(c.x,c.y,c.z);
   }
   if(!garage&&(this.frameCount-this.lastCull>3)){this.lastCull=this.frameCount;this.camera.updateMatrixWorld();this.viewMatrix.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse);this.frustum.setFromProjectionMatrix(this.viewMatrix);for(const batch of this.city.userData.batches){let n=0;for(let i=0;i<batch.list.length;i++){const bound=batch.bounds[i],d=bound.center.distanceTo(this.camera.position);if(d>this.quality.range+bound.radius||bound.radius<.25&&d>55)continue;this.bound.center.copy(bound.center);this.bound.radius=bound.radius;if(!this.frustum.intersectsSphere(this.bound))continue;batch.mesh.setMatrixAt(n++,batch.list[i]);}batch.mesh.count=n;batch.mesh.instanceMatrix.needsUpdate=true;}}
-  this.atmosphere.sky.position.copy(this.camera.position);const before=performance.now();
+  this.atmosphere.sky.position.copy(this.camera.position);this.gpu.info.reset();const before=performance.now();
   if(this.quality.shadows===2048&&!reduceFlashes){
    if(!this.composer){this.composer=new EffectComposer(this.gpu);this.composer.addPass(new RenderPass(this.scene,this.camera));this.bloom=new UnrealBloomPass(new T.Vector2(1,1),.16,.22,1.35);this.composer.addPass(this.bloom);this.composer.addPass(new OutputPass());}
    this.composer.setPixelRatio(this._resize[2]);this.composer.setSize(this._resize[0],this._resize[1]);this.composer.render(dt);
