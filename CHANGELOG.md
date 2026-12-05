@@ -1,5 +1,11 @@
 # Changelog
 
+## R04 — Crazy Customers (0.4.0)
+- Six passenger profiles, persistent colored offers and VIP landmark preference.
+- Variable fares, deadlines, comfort, damage cooldown, capped progress-based stunt tips, itemized receipt and class S–D.
+- HUD and both renderers share customer state. 33/33 V8 source tests passed; browser and CI pending.
+
+
 ## R03 — Living City (0.3.0)
 - 24 vehicles, six continuous loops, 25 phased intersections, obstacle yielding and three body styles.
 - 72 animated sidewalk pedestrians with taxi avoidance.

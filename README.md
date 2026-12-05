@@ -1,4 +1,4 @@
-# CRAZY CAB 404 — R03 Living City
+# CRAZY CAB 404 — R04 Crazy Customers
 
 Prototipo independiente de conducción arcade de taxis, código y recursos geométricos originales. Sin assets, música, código ni marcas del juego de referencia. No afiliado a SEGA.
 
@@ -6,13 +6,13 @@ Prototipo independiente de conducción arcade de taxis, código y recursos geom�
 - Abrir `CRAZY-CAB-404.html` directamente en Edge, Chrome o Firefox. No necesita instalar nada. WebGL para 3D; vista superior 2D si WebGL no está disponible. Si el navegador bloquea funciones de archivos locales, utilizar un servidor HTTP.
 - Para desarrollo: `python -m http.server 8080` (Windows/Linux) y abrir `http://localhost:8080`.
 - Teclado: WASD/flechas; E turbo, Espacio derrape, P/Escape pausa. Mando estándar RT/LT, stick izquierdo, A/X; botones táctiles.
-- Detente en el círculo amarillo de un cliente, sigue flecha/minimapa y detente en el verde. Consigue propinas por adelantamientos cercanos. Arcade 180 s, relajado 300 s, paseo libre sin límite global. Los clientes sí tienen límite individual.
+- Detente en el círculo de color de un cliente, sigue flecha/minimapa y detente en el verde. Consigue propinas por esquivas cercanas y derrapes mientras progresas hacia el destino; los golpes reducen la comodidad. Arcade 180 s, relajado 300 s, paseo libre sin límite global. Los clientes sí tienen límite individual.
 
 ## Publicación
-Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (despliegue pendiente de comprobar).
+Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R03 completado correctamente; R04 pendiente de ejecución).
 
 ## Arquitectura
-`src/traffic.js` tráfico, señales y peatones; `src/model.js` simulación independiente, `src/gl.js` renderizador WebGL 1 original, `src/world.js` geometría y objetos, `src/fallback.js` vista superior 2D, `src/main.js` controles/interfaz/audio, `tools/build_portable.py` compilación HTML sin dependencias externas.
+`src/customers.js` perfiles, ofertas, economía y valoración; `src/traffic.js` tráfico, señales y peatones; `src/model.js` simulación independiente, `src/gl.js` renderizador WebGL 1 original, `src/world.js` geometría y objetos, `src/fallback.js` vista superior 2D, `src/main.js` controles/interfaz/audio, `tools/build_portable.py` compilación HTML sin dependencias externas.
 
 ## QA
 `npm test` con Node 22. Prueba Chromium opcional: instalar Playwright (`python -m pip install playwright`), instalar navegador (`python -m playwright install chromium`), ejecutar `python tests/browser.py`. Para documento autónomo sin servidor: `CAB_INLINE=1 python tests/browser.py` (PowerShell: `$env:CAB_INLINE='1'; python tests/browser.py`).
@@ -28,3 +28,6 @@ Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and 
 
 ## R03 Living City
 24 vehículos en seis circuitos cerrados de carril derecho, tres carrocerías, 25 cruces con fases alternas y 72 peatones animados con reacción de evasión. La simulación y las vistas 3D/2D comparten estado. Los semáforos regulan el tráfico IA; el jugador conserva libertad arcade. Las pruebas nuevas cubren separación, continuidad, semáforos, seguimiento, aceras y pausa.
+
+## R04 Crazy Customers
+Seis perfiles (habitual, con prisa, turista, aventurero, VIP y mensajero), ofertas estables identificadas por color, destinos especiales VIP dentro de los 24 existentes, plazos y tarifas diferenciados, comodidad, propinas por progreso, límite del 65% de tarifa para propinas, valoración por carrera y clase final S–D. Las colisiones a velocidad alta penalizan comodidad con intervalo de protección. El sistema es determinista; no usa cuentas, dinero real ni servidor. Las animaciones individuales y el ajuste manual de dificultad quedan pendientes.

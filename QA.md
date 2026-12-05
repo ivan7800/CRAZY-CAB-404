@@ -1,3 +1,7 @@
+# R04 QA — 2026-12-05
+
+33/33 synchronous source tests passed using V8 with a minimal test/assert adapter (not Node CLI); portable script parsed. Includes 23 previous tests and 10 new passenger economy tests, 48 simulated ride completions and all profile/destination combinations. R03 GitHub Actions completed successfully before R04. R04 browser/GPU/manual tuning and CI pending. No new destinations or dialogue voice acting; VIP destinations are existing landmarks. REA not executed.
+
 # R03 QA — 2026-12-05
 
 Executed source tests using V8 with a minimal synchronous test/assert adapter, not Node CLI: 23/23 passed, including 180 simulated seconds of traffic and all R02 regressions. Portable JavaScript parsed successfully. Browser, physical GPU, FPS, controller, touch and full gameplay testing remain outstanding for R03. Traffic follows fixed circuits and yields; no autonomous overtaking or pedestrian street crossing. REA not executed.
