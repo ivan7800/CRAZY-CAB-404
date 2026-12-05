@@ -43,7 +43,9 @@ try:
         page.locator('#reduceFlashes').check()
         page.locator('#settingsToggle').click()
         page.wait_for_timeout(250)
-        page.locator('[data-mode=easy]').click()
+        page.evaluate("""document.querySelector('[data-mode=easy]').focus();window.__testPad={connected:true,axes:[0,0],buttons:Array.from({length:16},()=>({value:0}))};window.__testPad.buttons[0].value=1;Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[window.__testPad]});""")
+        page.wait_for_function("!document.querySelector('#hud').hidden")
+        page.evaluate('window.__testPad.buttons[0].value=0')
         page.wait_for_function("document.querySelector('#time').textContent !== '180'")
         assert page.locator('#hud').is_visible()
         assert int(page.locator('#time').inner_text())>290

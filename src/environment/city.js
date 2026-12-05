@@ -11,9 +11,9 @@ export const DISTRICT_ART=[
  {walls:[0xf1beae,0xeccf91,0xbeded3],trim:0xf7e5c4,accent:0xd67855,label:'SUNSET SURF'},
  {walls:[0xccbfa6,0xc1cbd0,0xe1ccac],trim:0xe9dfc5,accent:0x377c8d,label:'PALM BAY MARINA'}
 ];
-function frondGeometry(){
+export function frondGeometry(){
  const positions=[],indices=[];for(let i=0;i<=10;i++){let t=i/10,w=Math.pow(Math.sin(Math.PI*t),.8)*.46,zz=t*3.35,yy=Math.sin(t*Math.PI)*.52-t*t*.85;for(const side of [-1,0,1])positions.push(side*w,yy-(side? .13*Math.sin(Math.PI*t):0),zz-(i%2&&side?.08:0));}
- for(let i=0;i<10;i++)for(let side=0;side<2;side++){let a=i*3+side,b=a+1,c=a+4,d=a+3;indices.push(a,b,c,a,c,d,c,b,a,d,c,a);}
+ for(let i=0;i<10;i++)for(let side=0;side<2;side++){let a=i*3+side,b=a+1,c=a+4,d=a+3;indices.push(a,c,b,a,d,c);}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();return g;
 }
 class Batches{
@@ -36,7 +36,7 @@ function palm(b,x,z,variant=0){
 function building(b,lib,x,z,w,d,h,art,k,row){
  const base=groundHeight(x,z),lowest=Math.min(groundHeight(x,z-d/2),groundHeight(x,z+d/2)),floor=Math.max(groundHeight(x,z-d/2),groundHeight(x,z+d/2))+.18,wall=art.walls[Math.abs(k)%3],trim=art.trim,ac=art.accent;
  b.put('round',0xc2b39a,x,(lowest-.12+floor)/2,z,w+.3,floor-lowest+.12,d+.3);
- b.put('round',wall,x,floor+h/2,z,w,h,d);
+ b.put('round',wall,x,floor+h/2,z,w,h,d,0,0,0,row===5?'brick':'stone');
  b.put('box',trim,x,floor+.45,z,w+.20,.60,d+.20);
  b.put('round',trim,x,floor+h+.10,z,w+.6,.30,d+.6);
  b.put('box',wall,x,floor+h+.55,z,w*.94,.8,d*.94);

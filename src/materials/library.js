@@ -5,11 +5,12 @@ export class MaterialLibrary{
   const key=color+':'+kind;if(this.materials.has(key))return this.materials.get(key);
   const settings={stone:[.82,0],glass:[.19,.45],metal:[.3,.75],leaf:[.88,0],road:[.96,0],wood:[.9,0],water:[.22,.35],light:[.3,.1]}[kind]||[.8,0];
   const m=new T.MeshStandardMaterial({color,roughness:settings[0],metalness:settings[1]});
+  if(kind==='leaf')m.side=T.DoubleSide;
   if(kind==='light'){m.emissive=new T.Color(color);m.emissiveIntensity=.3;}
-  if(kind==='road'||kind==='stone'){m.map=this.grain(kind);const maps=this.surfaceMaps(kind);m.normalMap=maps.normal;m.normalScale.setScalar(kind==='road'?.28:.15);m.roughnessMap=maps.roughness;m.aoMap=maps.ao;m.aoMapIntensity=.25;}
+  if(['road','stone','wood','brick'].includes(kind)){m.map=this.grain(kind);const maps=this.surfaceMaps(kind);m.normalMap=maps.normal;m.normalScale.setScalar(kind==='road'?.28:.15);m.roughnessMap=maps.roughness;m.aoMap=maps.ao;m.aoMapIntensity=.25;}
   this.materials.set(key,m);return m;
  }
- grain(kind){if(this.textures.has(kind))return this.textures.get(kind);const canvas=document.createElement('canvas');canvas.width=canvas.height=128;const ctx=canvas.getContext('2d'),im=ctx.createImageData(128,128);let seed=1493;for(let i=0;i<im.data.length;i+=4){seed=(seed*1664525+1013904223)>>>0;let v=kind==='road'?206+(seed%40):237+(seed%18);im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}ctx.putImageData(im,0,0);const t=new T.CanvasTexture(canvas);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(kind==='road'?4:2,kind==='road'?4:2);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;this.textures.set(kind,t);return t;}
+ grain(kind){if(this.textures.has(kind))return this.textures.get(kind);const canvas=document.createElement('canvas');canvas.width=canvas.height=128;const ctx=canvas.getContext('2d'),im=ctx.createImageData(128,128);let seed=1493;for(let i=0;i<im.data.length;i+=4){seed=(seed*1664525+1013904223)>>>0;const index=i/4,x=index%128,y=Math.floor(index/128);let v=kind==='road'?206+(seed%40):kind==='wood'?204+Math.sin(x*.31+Math.sin(y*.08)*1.3)*18+(seed%9):kind==='brick'?((y%24<2||(x+(Math.floor(y/24)%2)*16)%32<2)?244:189+(seed%18)):237+(seed%18);im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}ctx.putImageData(im,0,0);const t=new T.CanvasTexture(canvas);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(kind==='road'?4:kind==='brick'?6:2,kind==='road'?4:kind==='brick'?6:2);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;this.textures.set(kind,t);return t;}
  surfaceMaps(kind){
   if(this.textures.has(kind+'-normal'))return Object.fromEntries(['normal','roughness','ao'].map(key=>[key,this.textures.get(kind+'-'+key)]));
   const source=this.grain(kind),a=source.image.getContext('2d').getImageData(0,0,128,128).data,result={};

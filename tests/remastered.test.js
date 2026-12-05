@@ -4,9 +4,10 @@ import {readFile} from 'node:fs/promises';
 import {buildCab,TAXI_STYLES} from '../src/vehicles/models.js';
 import {Resources} from '../src/rendering/resources.js';
 import {buildPerson,animatePerson} from '../src/characters/people.js';
-import {CAB_QUALITY,fixedSteps,drawDeadline} from '../src/performance.js';
+import {CAB_QUALITY,fixedSteps,drawDeadline,readPad} from '../src/performance.js';
 import {create} from '../src/model.js';
 import {Box3} from 'three';
+import {frondGeometry} from '../src/environment/city.js';
 
 test('four original GLB models load asynchronously, share cached geometry and retain articulations',async()=>{
  const resources=new Resources();
@@ -34,3 +35,9 @@ test('bundled distribution contains Three.js locally, original GLBs and no legac
  const html=await readFile('CRAZY-CAB-404.html','utf8');assert.ok(!html.includes('src="dist/game.js"'));assert.ok(!html.includes('type="module"'));assert.ok(html.includes('Three.js authors'));
  for(const id of Object.keys(TAXI_STYLES)){const b=await readFile(`assets/models/${id}.glb`);assert.equal(b.readUInt32LE(0),0x46546c67);assert.equal(b.readUInt32LE(4),2);assert.equal(b.readUInt32LE(8),b.byteLength);}
 });
+
+test('menu navigation reads vertical stick, d-pad and back without changing throttle',()=>{
+ const buttons=Array.from({length:16},()=>({value:0}));buttons[1].value=1;buttons[7].value=.4;let p=readPad([{connected:true,axes:[0,.9],buttons}]);assert.equal(p.nav,1);assert.equal(p.throttle,.4);assert.ok(p.back);buttons[12].value=1;p=readPad([{connected:true,axes:[0,0],buttons}]);assert.equal(p.nav,-1);
+});
+
+test('curved palm leaves have finite outward lighting normals',()=>{const g=frondGeometry(),n=g.attributes.normal;assert.ok(Array.from(n.array).every(Number.isFinite));assert.ok(n.getY(15)>.6);assert.ok(Math.hypot(n.getX(15),n.getY(15),n.getZ(15))>.99);g.dispose();});

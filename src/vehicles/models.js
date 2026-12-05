@@ -92,12 +92,12 @@ export function buildCab(id='mara',taxi=true,overrideColor){
 }
 
 // Reusable traffic templates use the same visual language with a much smaller budget.
-export function buildTraffic(kind,color,library){
- const root=new T.Group(),van=kind==='van',sport=kind==='compact',length=van?4.6:sport?3.7:4.3,width=1.85,paint=library.material(color,'metal'),glass=library.material(0x3c6c7d,'glass'),dark=library.material(0x25363d,'metal'),trim=library.material(0xc9d9cf,'metal'),lamp=library.material(0xffdf9f,'light');
+export function buildTraffic(kind,color,library,variant=0){
+ const root=new T.Group(),van=kind==='van',bus=van&&variant%2===0,sport=kind==='compact',length=van?4.6:sport?3.7:4.3,width=1.85,paint=library.material(color,'metal'),glass=library.material(0x3c6c7d,'glass'),dark=library.material(0x25363d,'metal'),trim=library.material(0xc9d9cf,'metal'),lamp=library.material(0xffdf9f,'light');
  add(root,coachwork(width,length,.35,.92),paint);
  const g=new T.BoxGeometry(1,1,1);const box=(mat,x,y,z,w,h,d)=>{let o=add(root,g,mat,x,y,z);o.scale.set(w,h,d);return o;};
  box(glass,0,van?1.38:1.19,.15,1.52,van?.96:.63,van?2.75:1.65);
- box(paint,0,van?1.89:1.54,.18,1.56,.10,van?2.83:1.71);
+ box(paint,0,van?1.89:1.54,.18,1.56,.10,van?2.83:1.71);if(bus){box(paint,0,1.06,.15,1.76,.18,2.9);for(const side of [-1,1]){for(let j=0;j<4;j++)box(paint,side*.78,1.49,-.91+j*.65,.06,.65,.065);box(trim,side*.92,.66,.3,.04,.055,2.8);}box(trim,0,1.93,.2,1.3,.035,2.2);}
  for(const side of [-1,1]){
   box(paint,side*.77,van?1.39:1.2,.23,.09,van?1:.64,.11);box(lamp,side*.61,.68,-length*.49,.35,.17,.07);box(library.material(0xd96857),side*.67,.70,length*.49,.22,.21,.08);
   for(const z of [-length*.31,length*.31]){const wheel=new T.Group();wheel.name='wheel';wheel.position.set(side*.94,.39,z);root.add(wheel);const tire=add(wheel,new T.CylinderGeometry(.37,.37,.22,10),dark);tire.rotation.z=Math.PI/2;const rim=add(wheel,new T.CylinderGeometry(.22,.22,.23,8),trim);rim.rotation.z=Math.PI/2;}
