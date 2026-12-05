@@ -1,58 +1,78 @@
-name: Quality and Pages
+name: Remastered quality and Pages
 on:
   push:
-    branches: [main]
+    branches: [main, remastered/3.0]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: remastered-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       CAB_BUNDLED_CHROMIUM: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
+          cache: npm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: npm ci
+      - run: npm run build
       - run: npm test
-      - run: python3 tools/build_icons.py
-      - run: python3 tools/build_portable.py
+      - run: npm run validate
+      - run: npm audit --audit-level=high
       - run: python3 -m pip install playwright==1.51.0
       - run: python3 -m playwright install --with-deps chromium
-      - run: CAB_REQUIRE_GL=1 CAB_SCREENSHOT=ultra-game.png python3 tests/browser.py
-      - run: CAB_INLINE=1 CAB_REQUIRE_GL=1 python3 tests/browser.py
-      - run: CAB_FORCE_2D=1 python3 tests/browser.py
-      - run: |
-          python3 tools/build_portable.py
-          mkdir -p site
-          cp index.html style.css CRAZY-CAB-404.html manifest.webmanifest icon.svg icon-192.png icon-512.png sw.js site/
-          cp -r src site/
+      - name: WebGL game and offline PWA
+        run: CAB_REQUIRE_GL=1 python3 tests/browser.py
+      - name: Actual standalone file
+        run: CAB_INLINE=1 CAB_FILE=1 CAB_REQUIRE_GL=1 python3 tests/browser.py
+      - name: Forced 2D fallback
+        run: CAB_FORCE_2D=1 python3 tests/browser.py
+      - name: Context recovery and previous saves
+        run: python3 tests/recovery.py
+      - name: Real WebGL visual matrix
+        run: python3 tests/visual_qa.py
+      - name: Package distributable site
+        run: |
+          mkdir -p site/vendor site/dist
+          cp index.html style.css CRAZY-CAB-404.html manifest.webmanifest icon.svg icon-192.png icon-512.png sw.js THIRD_PARTY_ASSETS.md site/
+          cp dist/game.js dist/build.json site/dist/
+          cp vendor/THREE-LICENSE.txt site/vendor/
           touch site/.nojekyll
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: ultra-visual-smoke
-          path: ultra-game.png
-      - uses: actions/configure-pages@v5
+          name: remastered-real-captures
+          path: docs/captures/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remastered-3.0-rc-distribution
+          path: site/
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           path: site
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy
+      - uses: actions/configure-pages@v5
+      - name: Deploy validated main
         id: deployment
         uses: actions/deploy-pages@v4
