@@ -30,8 +30,16 @@ export function driverUnlocked(p,d){return p.rides>=d.rides||(d.wins>0&&p.wins>=
 export function driverRequirement(d){return d.rides===0?'Disponible':d.wins>0?d.rides+' carreras o '+d.wins+' desafío ganado':d.rides+' carreras completadas';}
 export function recordTurn(p,s){
  if(s.recorded||!(s.phase==='ended'||s.mode==='free'))return false;
- s.recorded=true;p.turns++;p.rides+=s.rides;const won=!!s.challenge?.won;if(won)p.wins++;
+ s.recorded=true;p.turns++;p.rides+=Math.max(0,s.rides-(s.savedRides||0));s.savedRides=s.rides;const won=!!s.challenge?.won;if(won)p.wins++;
  const k=s.driver.id+':'+s.mode,r=p.records[k]||{cash:0,style:0,rides:0,time:0,wins:0},elapsed=Math.max(1,Math.round(s.elapsed*1000));
  r.cash=Math.max(r.cash,s.cash);r.style=Math.max(r.style,s.stunts.score);r.rides=Math.max(r.rides,s.rides);
  if(won){r.wins++;r.time=r.time?Math.min(r.time,elapsed):elapsed;}p.records[k]=r;return true;
+}
+
+export function checkpointFree(p,s){
+ if(s.mode!=='free'||s.recorded)return false;
+ const delta=Math.max(0,s.rides-(s.savedRides||0)),k=s.driver.id+':free',r=p.records[k]||{cash:0,style:0,rides:0,time:0,wins:0};
+ const changed=delta>0||s.cash>r.cash||s.stunts.score>r.style||s.rides>r.rides;
+ if(!changed)return false;
+ p.rides+=delta;s.savedRides=s.rides;r.cash=Math.max(r.cash,s.cash);r.style=Math.max(r.style,s.stunts.score);r.rides=Math.max(r.rides,s.rides);p.records[k]=r;return true;
 }

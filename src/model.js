@@ -34,12 +34,12 @@ export function target(s){if(s.challenge)return challengeTarget(s,STOPS);if(s.jo
 export function markerIds(s){if(s.challenge)return s.challenge.type==='trial'&&!s.challenge.won?[TRIAL_ROUTE[s.challenge.index]]:[];return s.job?[s.job.to]:s.available;}
 export function markerColor(s,id){return s.challenge?'69dfff':s.job?'39e9a1':passengerProfile(s,id).color;}
 export function notify(s,msg){s.notice=msg;s.messageTime=3;}
-export function step(s,input,dt){if(s.phase!=='playing')return;dt=clamp(dt,0,.05);s.elapsed+=dt;s.time=Math.max(0,s.time-dt);if(s.time===0){if(s.job){s.stats.failed++;s.job=null;s.combo=0;}s.phase='ended';return;}s.messageTime=Math.max(0,s.messageTime-dt);s.cooldown=Math.max(0,s.cooldown-dt);s.boost=Math.max(0,s.boost-dt);let c=s.car,st=s.stunts;tickStunts(st,dt);const prev={x:c.x,z:c.z,yaw:c.yaw};
+export function step(s,input,dt){if(s.phase!=='playing')return;dt=clamp(Number.isFinite(dt)?dt:0,0,.05);if(!dt)return;s.elapsed+=dt;s.time=Math.max(0,s.time-dt);if(s.time===0){if(s.job){s.stats.failed++;s.job=null;s.combo=0;}s.phase='ended';return;}s.messageTime=Math.max(0,s.messageTime-dt);s.cooldown=Math.max(0,s.cooldown-dt);s.boost=Math.max(0,s.boost-dt);let c=s.car,st=s.stunts;tickStunts(st,dt);const prev={x:c.x,z:c.z,yaw:c.yaw};
 if(input.boost&&!st.boostHeld&&s.cooldown===0&&c.v>5&&!c.airborne){s.boost=1.2;s.cooldown=4;st.dashes++;stuntEvent(st,'CRAZY DASH',35);notify(s,'¡CRAZY DASH!');}st.boostHeld=!!input.boost;
-let throttle=clamp(input.throttle||0,-1,1),top=(s.boost>0?47:32)*s.driver.speed,accel=throttle>0?(s.boost>0?32:16)*s.driver.accel:throttle<0?(c.v>0?-29:-9)*s.driver.brake:0;
+let throttle=clamp(Number.isFinite(input.throttle)?input.throttle:0,-1,1),top=(s.boost>0?47:32)*s.driver.speed,accel=throttle>0?(s.boost>0?32:16)*s.driver.accel*throttle:throttle<0?(c.v>0?-29:-9)*s.driver.brake*(-throttle):0;
 c.v=clamp(c.v+accel*dt,-10,top);c.v*=Math.exp(-dt*(throttle===0?1.9:.24));
 const drifting=!!input.drift&&!c.airborne&&Math.abs(c.v)>9;if(drifting)c.v*=Math.exp(-dt*.36);
-let steer=clamp(input.steer||0,-1,1);c.yaw=wrap(c.yaw+steer*dt*s.driver.steer*(c.airborne?1.15:drifting?2.25:1.65)*clamp(Math.abs(c.v)/7,0,1)*Math.sign(c.v));
+let steer=clamp(Number.isFinite(input.steer)?input.steer:0,-1,1);c.yaw=wrap(c.yaw+steer*dt*s.driver.steer*(c.airborne?1.15:drifting?2.25:1.65)*clamp(Math.abs(c.v)/7,0,1)*Math.sign(c.v));
 let slope=(groundHeight(c.x,c.z-Math.cos(c.yaw)*2)-groundHeight(c.x,c.z+Math.cos(c.yaw)*2))/4;
 if(!c.airborne)c.v=clamp(c.v-7*slope*dt*Math.min(1,Math.abs(c.v)),-10,top);
 if(!drifting&&!c.airborne)c.travelYaw=c.yaw;else c.travelYaw=wrap(c.travelYaw+wrap(c.yaw-c.travelYaw)*(1-Math.exp(-dt*(c.airborne?1.3:3.1))));

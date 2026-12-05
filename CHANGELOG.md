@@ -1,5 +1,12 @@
 # Changelog
 
+## R10 — Complete Edition (1.0.0-rc.1)
+- Proportional analog acceleration/braking; finite input guard.
+- Incremental free-mode record persistence without duplicate ride counts.
+- Explicit raster PWA icons, updated cache, audio filter cleanup, reduced traffic allocations.
+- Browser release gate for modular/offline and standalone modes; RC pending acceptance.
+
+
 ## R09 — Performance Edition (0.9.0)
 - Static mesh chunks and frustum rejection, distance-limited dynamic meshes, reusable GPU buffer, fixed-step simulation, reduced HUD and idle render rates.
 - Three graphics presets, FPS display, standard gamepad pause/radio and directional pad, fullscreen and WebGL loss fallback.

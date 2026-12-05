@@ -46,13 +46,14 @@ function stopDistance(t,dx,dz,time){
   return gap;
 }
 export function advanceTraffic(cars,taxi,time,dt){
+  const obstacles=[...cars,taxi];
   for(const t of cars){
     const goal=t.path[t.next],d=distance(t,goal);
     if(d<1e-6){t.next=(t.next+1)%4;continue;}
     const dx=Math.abs(goal.x-t.x)>1e-6?Math.sign(goal.x-t.x):0,dz=dx?0:Math.sign(goal.z-t.z);
     const stop=stopDistance(t,dx,dz,time);
     let allowed=Math.min(t.cruise,Math.sqrt(2*5*stop));
-    for(const o of [...cars,taxi]){
+    for(const o of obstacles){
       if(o===t)continue;
       const along=(o.x-t.x)*dx+(o.z-t.z)*dz,side=Math.abs((o.x-t.x)*dz-(o.z-t.z)*dx);
       if(along>0&&along<26&&side<2.8)allowed=Math.min(allowed,Math.sqrt(2*5*Math.max(0,along-5.8)));
@@ -61,7 +62,7 @@ export function advanceTraffic(cars,taxi,time,dt){
     const move=Math.min(d,t.speed*dt,stop);
     const p={x:t.x+dx*move,z:t.z+dz*move};
     // Yield to occupied space, including perpendicular lanes at junctions.
-    if([...cars,taxi].some(o=>o!==t&&distance(p,o)<separation&&distance(p,o)<distance(t,o)-1e-8)){t.speed=0;continue;}
+    if(obstacles.some(o=>o!==t&&distance(p,o)<separation&&distance(p,o)<distance(t,o)-1e-8)){t.speed=0;continue;}
     t.x=p.x;t.z=p.z;t.travel+=move;t.yaw=Math.atan2(dx,-dz);
     if(d-move<1e-6)t.next=(t.next+1)%4;
   }

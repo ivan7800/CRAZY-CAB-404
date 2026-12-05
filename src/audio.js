@@ -12,7 +12,7 @@ export class CabAudio{
   if(type==='noise'){source.buffer=this.noise;}else{source.type=type;source.frequency.setValueAtTime(Math.max(20,hz),t);if(endHz)source.frequency.exponentialRampToValueAtTime(Math.max(20,endHz),t+dur);}
   let last=source;if(filterHz){const filter=c.createBiquadFilter();filter.type=type==='noise'?'highpass':'lowpass';filter.frequency.value=filterHz;source.connect(filter);last=filter;}
   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,amp),t+Math.min(.012,dur*.3));gain.gain.exponentialRampToValueAtTime(.0001,t+dur);last.connect(gain).connect(bus);
-  const entry={source,group};this.voices.add(entry);source.onended=()=>{this.voices.delete(entry);try{source.disconnect();gain.disconnect();}catch{}};source.start(t);source.stop(t+dur+.01);
+  const entry={source,group};this.voices.add(entry);source.onended=()=>{this.voices.delete(entry);try{source.disconnect();if(last!==source)last.disconnect();gain.disconnect();}catch{}};source.start(t);source.stop(t+dur+.01);
  }
  beat(t){const track=CAB_TRACKS[this.track],unit=60/track.bpm/4;for(const e of cabBeat(track,this.step)){const d=e.dur*unit,h=cabNoteHz(e.note),a=e.level,b=this.musicBus;
   if(e.voice==='kick')this.voice('sine',125,t,.12,.19*a,b,'music',0,42);
