@@ -77,6 +77,23 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install playwright==1.51.0
+      - run: python3 -m playwright install --with-deps chromium
       - name: Deploy validated main
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the public deployment and offline reload
+        env:
+          CAB_BUNDLED_CHROMIUM: '1'
+        run: python3 tests/deployed.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pages-live-verification
+          path: |
+            docs/captures/live-pages.png
+            docs/captures/live-pages-verification.json
