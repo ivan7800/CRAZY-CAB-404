@@ -1,0 +1,71 @@
+name: Publish verified RC.1 assets
+on:
+  push:
+    branches: [remastered/3.0]
+    paths: [.github/workflows/release-assets.yml]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: release-assets-3.0.0-rc.1
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Require the successful public deployment
+        run: |
+          gh api "repos/$GH_REPO/actions/runs/47532672792" > run.json
+          python3 - <<'PY'
+          import json
+          r = json.load(open('run.json'))
+          assert r['conclusion'] == 'success', r['conclusion']
+          assert r['head_sha'] == 'c52e80ad364b9fca4cd7521067f57938692b4cdc'
+          PY
+      - name: Download the exact validated distribution and live proof
+        run: |
+          gh api "repos/$GH_REPO/actions/artifacts/15938192765/zip" > CRAZY-CAB-404-Remastered-3.0-RC.1.zip
+          gh api "repos/$GH_REPO/actions/artifacts/15938237903/zip" > live-proof.zip
+      - name: Check archive integrity, runtime identity and live verification
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, zipfile
+          archive = pathlib.Path('CRAZY-CAB-404-Remastered-3.0-RC.1.zip')
+          checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
+          assert checksum == 'c4a83703638c0671f1fcd7bcd71b8835759b927284ca99c1be88a3d5e5627a18', checksum
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              build = json.loads(z.read('dist/build.json'))
+              assert build['hash'] == '8efea938bfe8c12b', build
+              assert 'CRAZY-CAB-404.html' in z.namelist()
+              assert 'docs/visual-comparison.html' in z.namelist()
+          with zipfile.ZipFile('live-proof.zip') as z:
+              assert z.testzip() is None
+              for name in ('live-pages.png', 'live-pages-verification.json'):
+                  entry = next(n for n in z.namelist() if n.endswith(name))
+                  pathlib.Path(name).write_bytes(z.read(entry))
+          proof = json.loads(pathlib.Path('live-pages-verification.json').read_text())
+          assert proof['build'] == '8efea938bfe8c12b'
+          assert proof['http_status'] == 200 and proof['offline_reload']
+          assert proof['errors'] == []
+          pathlib.Path('SHA256SUMS.txt').write_text(checksum + '  ' + archive.name + '\n')
+          print('Validated ZIP SHA256:', checksum)
+          print(json.dumps(proof, indent=2))
+          PY
+      - name: Attach verified files to the prerelease
+        run: |
+          gh release upload v3.0.0-rc.1 CRAZY-CAB-404-Remastered-3.0-RC.1.zip SHA256SUMS.txt live-pages-verification.json live-pages.png --clobber
+          gh release view v3.0.0-rc.1 --json body --jq .body > release-notes.md
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('release-notes.md')
+          checksum = pathlib.Path('SHA256SUMS.txt').read_text().split()[0]
+          p.write_text(re.sub(r'SHA-256 del ZIP: [0-9a-f]{64}', 'SHA-256 del ZIP: ' + checksum, p.read_text()))
+          PY
+          gh release edit v3.0.0-rc.1 --notes-file release-notes.md
+          gh release view v3.0.0-rc.1 --json url,assets,isPrerelease
