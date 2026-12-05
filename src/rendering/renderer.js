@@ -64,7 +64,7 @@ export class RemasteredRenderer{
   const shadow=this.quality.shadows??1024;this.gpu.shadowMap.enabled=shadow>0;const sun=this.atmosphere.light;if(shadow&&sun.shadow.mapSize.x!==shadow){sun.shadow.mapSize.set(shadow,shadow);sun.shadow.map?.dispose();sun.shadow.map=null;}
   if(garage){
    const portrait=this.camera.aspect<1.1,t=this.time*.13;if(this.garageCar)this.garageCar.rotation.y=-.58+(reduced?0:Math.sin(t)*.12);
-   const e=portrait?[7.2,4.6,277.2]:[6.1,3.6,277.0],look=portrait?[0,.65,270]:[-2.8,.65,270];this.camera.position.fromArray(e);this.camera.lookAt(...look);this.camera.fov=portrait?48:44;this.camera.updateProjectionMatrix();sun.position.set(-40,65,240);sun.target.position.set(0,0,270);
+   const e=portrait?[7.2,4.6,277.2]:[6.1,3.6,277.0],look=portrait?[0,-1.7,270]:[-2.8,.65,270];this.camera.position.fromArray(e);this.camera.lookAt(...look);this.camera.fov=portrait?48:44;this.camera.updateProjectionMatrix();sun.position.set(-40,65,240);sun.target.position.set(0,0,270);
   }else{
    this.vehicle(s,dt);this.actors(s);this.effects.update(s,dt,reduced||reduceFlashes);
    const c=s.car,anchor=new T.Vector3(c.x,c.y+2,c.z),desired=new T.Vector3(...eye);let safe=desired.clone();

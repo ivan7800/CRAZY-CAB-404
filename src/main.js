@@ -70,6 +70,7 @@ document.body.classList.toggle('reduced-motion',reduced);document.body.classList
 $('settingsToggle').onclick=()=>{const open=$('settingsPanel').hidden;$('settingsPanel').hidden=!open;$('settingsToggle').setAttribute('aria-expanded',String(open));};
 $('previewPrevious').onclick=()=>previewTaxi(-1);$('previewNext').onclick=()=>previewTaxi(1);function previewTaxi(delta){const index=CAB_DRIVERS.findIndex(d=>d.id===(previewId||selected));previewId=CAB_DRIVERS[(index+delta+4)%4].id;roster();}
 $('garageToggle').onclick=()=>{previewId=null;document.body.classList.toggle('garage-view');$('garageToggle').textContent=document.body.classList.contains('garage-view')?'VOLVER A JUGAR':'VER GARAJE';roster();};
+$('recordsOpen').onclick=()=>{document.body.classList.add('garage-view');$('garageToggle').textContent='VOLVER A JUGAR';roster();$('recordsText').scrollIntoView({block:'nearest'});};
 $('creditsOpen').onclick=()=>$('credits').showModal();$('creditsClose').onclick=()=>$('credits').close();
 initRenderer();requestAnimationFrame(frame);
 // Explicit QA route: deterministic camera/state setup for real renderer captures.
