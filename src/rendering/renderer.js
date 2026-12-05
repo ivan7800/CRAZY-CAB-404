@@ -115,5 +115,12 @@ export class RemasteredRenderer{
   this.stats={engine:'Three.js r180',calls:this.gpu.info.render.calls,triangles:this.gpu.info.render.triangles,geometries:this.gpu.info.memory.geometries,textures:this.gpu.info.memory.textures,scale:this.scale,submitMs:ms,frames:this.frameCount,loadError:this.loadError||null,readyDriver:this.readyDriver,shadowsEnabled:this.shadowEnabled};
  }
  reset(){this.lastCull=-100;this.effects.reset();this.events.reset();this.transfers=[];this.shake=0;this.previousYaw=null;}
+ // QA-only caller: reproduce the observed cold-shader/context-loss race with real WebGL.
+ loseDuringCompile(){
+  const gpu=this.gpu,original=gpu.render.bind(gpu);gpu.render=(...args)=>{
+   gpu.render=original;const scene=new T.Scene(),geometry=new T.PlaneGeometry(1,1),material=new T.ShaderMaterial({vertexShader:'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(.123,.456,.789,1.);}'});scene.add(new T.Mesh(geometry,material));
+   gpu.getContext().getExtension('WEBGL_lose_context')?.loseContext();try{gpu.compile(scene,this.camera);}finally{geometry.dispose();material.dispose();}return original(...args);
+  };
+ }
  dispose(){if(this.disposed)return;this.disposed=true;if(this.composer){for(const pass of this.composer.passes)pass.dispose?.();this.composer.dispose();}this.effects.dispose();this.resources.dispose();this.atmosphere.dispose();disposeTree(this.scene);this.library.dispose();this.gpu.dispose();}
 }

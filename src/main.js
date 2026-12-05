@@ -81,6 +81,7 @@ if(new URLSearchParams(location.search).has('qa'))globalThis.__cabQA={
  snapshot:()=>({state:structuredClone(s),renderer:renderer.stats,overhead,active,paused}),
  scene:({driver=selected,mode='free',x=0,z=-5,yaw=0,v=0,boost=0,air=0,menu:showMenu=false}={})=>{qaFrozen=false;previewId=null;selected=getDriver(driver).id;s=create(mode,selected);Object.assign(s.car,{x,z,yaw,travelYaw:yaw,v,y:groundHeight(x,z)+air,airborne:air>0});s.boost=boost;active=!showMenu;paused=false;eye=null;accumulator=0;renderer.reset?.();$('overlay').hidden=!showMenu;$('hud').hidden=showMenu;roster();hud();},
  advance:(count=1,controls={})=>{for(let i=0;i<Math.min(count,12000);i++)step(s,controls,1/60);hud();if(s.phase==='ended')finish();},
+ loseDuringCompile:()=>renderer.loseDuringCompile?.(),
  loseContext:()=>renderer.gpu?.getContext().getExtension('WEBGL_lose_context')?.loseContext(),
  freeze:(keepOverlay=false)=>{paused=true;qaFrozen=true;if(!keepOverlay)$('overlay').hidden=true;renderer.gpu?.getContext().finish();}
 };

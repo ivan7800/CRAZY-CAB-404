@@ -17,7 +17,7 @@ try:
   assert page.locator('#drivers button:disabled').count()==0
   assert '900' in page.locator('#recordsText').inner_text()
   page.locator('[data-mode=free]').click();page.wait_for_function("document.querySelector('#time').textContent==='∞'")
-  page.evaluate('__cabQA.loseContext()');page.wait_for_function("document.querySelector('#renderStatus').textContent.includes('2D')")
+  page.evaluate('__cabQA.loseDuringCompile()');page.wait_for_function("document.querySelector('#renderStatus').textContent.includes('2D')")
   assert page.evaluate('__cabQA.snapshot().overhead')
   assert page.evaluate('__cabQA.snapshot().paused')
   page.locator('#resume').click();page.keyboard.down('ArrowUp')
@@ -31,6 +31,8 @@ try:
   page.locator('#settingsToggle').click();page.locator('#retry3d').click();page.wait_for_function("!__cabQA.snapshot().overhead && __cabQA.snapshot().renderer?.readyDriver==='lola'")
   assert page.evaluate('__cabQA.snapshot().state.driver.id')=='lola'
   assert page.evaluate("JSON.parse(localStorage.getItem('cab-progress-v1')).rides")>=8
+  page.evaluate('__cabQA.loseContext()');page.wait_for_function("__cabQA.snapshot().overhead")
+  page.locator('#retry3d').click();page.wait_for_function("!__cabQA.snapshot().overhead && __cabQA.snapshot().renderer?.readyDriver==='lola'")
   assert not errors,errors
   browser.close()
 finally:server.shutdown()
