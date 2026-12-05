@@ -2,7 +2,7 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
 from pathlib import Path
-import os,shutil
+import os,shutil,json
 from playwright.sync_api import sync_playwright
 os.chdir(Path(__file__).resolve().parents[1])
 class Quiet(SimpleHTTPRequestHandler):
@@ -20,7 +20,14 @@ try:
   page.evaluate('__cabQA.loseContext()');page.wait_for_function("document.querySelector('#renderStatus').textContent.includes('2D')")
   assert page.evaluate('__cabQA.snapshot().overhead')
   assert page.evaluate('__cabQA.snapshot().paused')
-  page.locator('#resume').click();page.keyboard.down('ArrowUp');page.wait_for_function("Number(document.querySelector('#speed').textContent)>5");page.keyboard.up('ArrowUp');page.keyboard.press('p')
+  page.locator('#resume').click();page.keyboard.down('ArrowUp')
+  try:page.wait_for_function("Number(document.querySelector('#speed').textContent)>5")
+  except Exception:
+   state=page.evaluate("({paused:__cabQA.snapshot().paused,active:__cabQA.snapshot().active,overhead:__cabQA.snapshot().overhead,elapsed:__cabQA.snapshot().state.elapsed,car:__cabQA.snapshot().state.car,hidden:document.hidden,focused:document.hasFocus()})")
+   print('Recovery failure state:',json.dumps(state),'JavaScript errors:',errors,flush=True)
+   page.screenshot(path='docs/captures/recovery-failure.png',timeout=120000)
+   raise
+  page.keyboard.up('ArrowUp');page.keyboard.press('p')
   page.locator('#settingsToggle').click();page.locator('#retry3d').click();page.wait_for_function("!__cabQA.snapshot().overhead && __cabQA.snapshot().renderer?.readyDriver==='lola'")
   assert page.evaluate('__cabQA.snapshot().state.driver.id')=='lola'
   assert page.evaluate("JSON.parse(localStorage.getItem('cab-progress-v1')).rides")>=8
