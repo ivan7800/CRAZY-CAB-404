@@ -3,8 +3,8 @@ import {CAB_DRIVERS,CAB_MODES,TRIAL_ROUTE,STUNT_GOAL,getDriver,loadProgress,driv
 import {CAB_TRACKS,normalizeCabVolume} from './music.js';import {CabAudio} from './audio.js';
 import {RAMPS} from './stunts.js';
 import {customerProfile,passengerProfile,driverGrade} from './customers.js';
-import {Renderer} from './gl.js';import {Overhead} from './fallback.js';import {city,actors} from './world.js';import {create,step,target,dist,wrap,GRID,STOPS,BLOCKS,groundHeight,district,markerIds,markerColor} from './model.js';
-const $=id=>document.getElementById(id);let renderer,world,overhead=false,s=create('free'),active=false,paused=false,keys=new Set(),last=performance.now(),eye=null,sound=true,audio=new CabAudio();const map=$('map').getContext('2d');let quality=qualityKey(stored('cab-quality','medium')),accumulator=0,lastDraw=-Infinity,deadline=-Infinity,previousLimit=0,lastHud=-Infinity,padPrev={pause:false,radio:false},frames=0,fpsStart=performance.now();
+import {RemasteredRenderer} from './rendering/renderer.js';import {Overhead} from './fallback.js';import {create,step,target,dist,wrap,GRID,STOPS,BLOCKS,groundHeight,district,markerIds,markerColor} from './model.js';
+const $=id=>document.getElementById(id);let qaFrozen=false;let renderer,overhead=false,s=create('free'),active=false,paused=false,keys=new Set(),last=performance.now(),eye=null,sound=true,audio=new CabAudio();const map=$('map').getContext('2d');let reduced=stored('cab-reduced-motion',String(matchMedia('(prefers-reduced-motion: reduce)').matches))==='true',reduceFlashes=stored('cab-reduce-flashes','false')==='true',frameCap=Number(stored('cab-frame-cap','60'))||60;let quality=qualityKey(stored('cab-quality','medium')),accumulator=0,lastDraw=-Infinity,deadline=-Infinity,previousLimit=0,lastHud=-Infinity,padPrev={pause:false,radio:false},frames=0,fpsStart=performance.now();
 function stored(key,fallback){try{return localStorage.getItem(key)??fallback;}catch{return fallback;}}function save(key,v){try{localStorage.setItem(key,v);}catch{}}
 sound=stored('cab-sound','true')==='true';audio.enabled=sound;
 audio.setLevels(normalizeCabVolume(stored('cab-music','.25'),.25),normalizeCabVolume(stored('cab-effects','.45'),.45));
@@ -18,12 +18,12 @@ $('sound').onclick=()=>{sound=!sound;audio.enabled=sound;save('cab-sound',sound)
 $('musicVolume').oninput=e=>{audio.setLevels(Number(e.target.value)/100,audio.effects);save('cab-music',audio.music);radioLabel();};
 $('effectsVolume').oninput=e=>{audio.setLevels(audio.music,Number(e.target.value)/100);save('cab-effects',audio.effects);};
 $('radioNext').onclick=nextRadio;$('hudRadio').onclick=nextRadio;soundLabel();radioLabel();
-let progress=loadProgress(stored('cab-progress-v1','{}')),selected=getDriver(stored('cab-driver','mara')).id;
+let previewId=null;let progress=loadProgress(stored('cab-progress-v1','{}')),selected=getDriver(stored('cab-driver','mara')).id;
 if(!driverUnlocked(progress,getDriver(selected)))selected='mara';
 function roster(){
- const d=getDriver(selected),list=$('drivers');list.replaceChildren();
- for(const item of CAB_DRIVERS){const button=document.createElement('button');button.type='button';button.className='driverChoice';button.disabled=!driverUnlocked(progress,item);button.setAttribute('aria-pressed',String(item.id===selected));button.style.setProperty('--cab','#'+item.color);button.textContent=item.name+' · '+item.car+(button.disabled?' 🔒':'');button.title=driverRequirement(item);button.onclick=()=>{selected=item.id;save('cab-driver',selected);roster();if(!active){s=create('free',selected);eye=null;}};list.append(button);}
- $('driverDetails').textContent=d.bio+' · Vel. '+Math.round(d.speed*100)+'% · Acel. '+Math.round(d.accel*100)+'% · Giro '+Math.round(d.steer*100)+'% · Freno '+Math.round(d.brake*100)+'%';
+ const d=getDriver(previewId||selected),list=$('drivers');list.replaceChildren();
+ for(const item of CAB_DRIVERS){const button=document.createElement('button');button.type='button';button.className='driverChoice';button.disabled=!driverUnlocked(progress,item);button.setAttribute('aria-pressed',String(item.id===selected));button.style.setProperty('--cab','#'+item.color);button.textContent=item.name+' · '+item.car+(button.disabled?' · BLOQUEADO':'');button.title=driverRequirement(item);button.onclick=()=>{selected=item.id;previewId=null;save('cab-driver',selected);roster();if(!active){s=create('free',selected);eye=null;}};list.append(button);}
+ $('heroCar').textContent=d.car;$('heroDriver').textContent=d.name;$('heroIndex').textContent='0'+(CAB_DRIVERS.indexOf(d)+1)+' / 04';$('driverDetails').textContent=d.bio+' · Vel. '+Math.round(d.speed*100)+'% · Acel. '+Math.round(d.accel*100)+'% · Giro '+Math.round(d.steer*100)+'% · Freno '+Math.round(d.brake*100)+'%';
  $('progressText').textContent=progress.rides+' carreras · '+progress.wins+' desafíos ganados · '+CAB_DRIVERS.filter(x=>driverUnlocked(progress,x)).length+'/4 taxis';
  $('unlockText').textContent=CAB_DRIVERS.filter(x=>!driverUnlocked(progress,x)).map(x=>x.name+': '+driverRequirement(x)).join(' · ');
  $('recordsText').textContent=Object.entries(CAB_MODES).map(([id,mode])=>{let r=progress.records[d.id+':'+id];return mode.label+': '+(r?(id==='trial'?(r.time?(r.time/1000).toFixed(2)+' s':'Sin completar'):id==='stunt'?r.style+' pts':'$'+r.cash):'—');}).join(' | ');
@@ -32,8 +32,8 @@ function saveFree(){if(active&&checkpointFree(progress,s))save('cab-progress-v1'
 window.addEventListener('pagehide',saveFree);
 function storeTurn(){if(recordTurn(progress,s)){save('cab-progress-v1',JSON.stringify(progress));roster();}}
 roster();s=create('free',selected);
-function start(mode){const d=getDriver(selected);if(!driverUnlocked(progress,d))return;s=create(mode,d.id);audio.reset(s);active=true;paused=false;eye=null;accumulator=0;keys.clear();$('overlay').hidden=true;$('hud').hidden=false;startAudio();}
-function menu(){if(active&&s.mode==='free')storeTurn();active=false;paused=false;keys.clear();$('overlay').hidden=false;$('hud').hidden=true;$('modes').hidden=false;$('garage').hidden=false;$('resumeGroup').hidden=true;$('result').hidden=true;$('subtitle').textContent='Ultra Edition · Elige conductor y conquista Palm Bay.';roster();}
+function start(mode){qaFrozen=false;renderer?.reset?.();const d=getDriver(selected);if(!driverUnlocked(progress,d))return;s=create(mode,d.id);audio.reset(s);active=true;paused=false;eye=null;accumulator=0;keys.clear();$('overlay').hidden=true;$('hud').hidden=false;startAudio();}
+function menu(){qaFrozen=false;if(active&&s.mode==='free')storeTurn();active=false;paused=false;keys.clear();$('overlay').hidden=false;$('hud').hidden=true;$('modes').hidden=false;$('garage').hidden=false;$('resumeGroup').hidden=true;$('result').hidden=true;$('subtitle').textContent='Tu ciudad. Tu ruta. A fondo.';roster();}
 function togglePause(){if(!active||s.phase!=='playing')return;paused=!paused;keys.clear();$('overlay').hidden=!paused;$('modes').hidden=true;$('garage').hidden=true;$('resumeGroup').hidden=false;$('result').hidden=true;$('subtitle').textContent='En pausa';if(!paused)startAudio();setAudio();}
 function finish(){active=false;storeTurn();let key='cab-best-'+s.mode,best=Math.max(s.cash,Number(stored(key,'0'))||0);save(key,best);$('overlay').hidden=false;$('hud').hidden=true;$('modes').hidden=false;$('garage').hidden=false;$('resumeGroup').hidden=true;$('subtitle').textContent=s.challenge?(s.challenge.won?'¡Desafío superado!':'Tiempo agotado'):'¡Fin de turno!';$('result').hidden=false;$('result').textContent=s.challenge?(s.challenge.type==='trial'?'Controles: '+s.challenge.index+'/'+TRIAL_ROUTE.length:'Puntos: '+s.stunts.score+' · Saltos: '+s.stunts.jumps+' · Derrapes: '+s.stunts.drifts)+' · Tiempo: '+s.elapsed.toFixed(1)+' s':'Caja: $'+s.cash+' · '+s.rides+' carreras · Récord global: $'+best+' · Clase '+driverGrade(s.stats)+' · Propinas $'+s.stats.tips+' · Perdidos '+s.stats.failed+' · Puntos '+s.stunts.score;roster();}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));$('pause').onclick=togglePause;$('resume').onclick=togglePause;$('restart').onclick=menu;
@@ -51,10 +51,32 @@ function frame(t){
  if(active&&!paused&&!document.hidden){const fixed=fixedSteps(accumulator,dt);accumulator=fixed.remainder;const controls=input(pad);for(let i=0;i<fixed.count&&s.phase==='playing';i++)step(s,controls,fixed.step);if(s.phase==='ended')finish();if(t-lastHud>=80){saveFree();hud();lastHud=t;}}
  else accumulator=0;
  setAudio();
- const limit=active&&!paused?q.fps:12;
- if(previousLimit!==limit){deadline=-Infinity;previousLimit=limit;}const due=drawDeadline(t,deadline,limit);if(!document.hidden&&due.draw){deadline=due.next;const drawDt=Math.min(.1,(t-lastDraw)/1000);lastDraw=t;let c=s.car,desired=[c.x-Math.sin(c.yaw)*(11+Math.min(2,Math.abs(c.v)*.06)),groundHeight(c.x-Math.sin(c.yaw)*12,c.z+Math.cos(c.yaw)*(11+Math.min(2,Math.abs(c.v)*.06)))+6.0+Math.max(0,c.y-groundHeight(c.x,c.z))*.65,c.z+Math.cos(c.yaw)*12];if(!eye)eye=desired;else eye=eye.map((v,i)=>v+(desired[i]-v)*(1-Math.exp(-drawDt*9)));let at=[c.x+Math.sin(c.yaw)*6,groundHeight(c.x+Math.sin(c.yaw)*6,c.z-Math.cos(c.yaw)*6)+1.8+Math.max(0,c.y-groundHeight(c.x,c.z)),c.z-Math.cos(c.yaw)*6];if(overhead)renderer.frame(s);else renderer.frame(eye,at,world,actors(s,q.range,q.detail),59+Math.min(12,Math.abs(c.v)*.15)+(s.boost>0?5:0),s.elapsed);frames++;}
+ const limit=active&&!paused?Math.min(frameCap,quality==='low'?30:120):30;
+ if(previousLimit!==limit){deadline=-Infinity;previousLimit=limit;}const due=drawDeadline(t,deadline,limit);if(!qaFrozen&&!document.hidden&&due.draw){deadline=due.next;const drawDt=Math.min(.1,(t-lastDraw)/1000);lastDraw=t;let c=s.car,desired=[c.x-Math.sin(c.yaw)*(11+Math.min(2,Math.abs(c.v)*.06)),groundHeight(c.x-Math.sin(c.yaw)*12,c.z+Math.cos(c.yaw)*(11+Math.min(2,Math.abs(c.v)*.06)))+6.0+Math.max(0,c.y-groundHeight(c.x,c.z))*.65,c.z+Math.cos(c.yaw)*12];if(!eye)eye=desired;else eye=eye.map((v,i)=>v+(desired[i]-v)*(1-Math.exp(-drawDt*9)));let at=[c.x+Math.sin(c.yaw)*6,groundHeight(c.x+Math.sin(c.yaw)*6,c.z-Math.cos(c.yaw)*6)+1.8+Math.max(0,c.y-groundHeight(c.x,c.z)),c.z-Math.cos(c.yaw)*6];if(overhead)renderer.frame(s);else renderer.frame(!active&&!paused&&previewId?{...s,driver:getDriver(previewId)}:s,{eye,at,dt:drawDt,garage:!active&&!paused,fov:59+Math.min(12,Math.abs(c.v)*.15)+(s.boost>0?5:0),reduced,reduceFlashes});frames++;}
  if(t-fpsStart>=1000){const fps=Math.round(frames*1000/(t-fpsStart));$('fps').textContent=fps+' FPS'+(overhead?' · 2D':'');$('deviceStatus').textContent=pad.connected?'Mando conectado':'Teclado / táctil';frames=0;fpsStart=t;}
  requestAnimationFrame(frame);
 }
-function fallbackRender(){const canvas=$('game'),replacement=canvas.cloneNode();canvas.replaceWith(replacement);renderer=new Overhead(replacement);overhead=true;world=null;$('renderStatus').textContent='Vista 2D · WebGL no disponible';}
-try{renderer=new Renderer($('game'));renderer.quality=CAB_QUALITY[quality];world=renderer.upload(city());$('renderStatus').textContent='WebGL 3D';$('game').addEventListener('webglcontextlost',e=>{e.preventDefault();if(active&&!paused)togglePause();fallbackRender();},{once:true});requestAnimationFrame(frame);}catch(e){try{fallbackRender();requestAnimationFrame(frame);}catch(f){$('subtitle').textContent='No se ha podido iniciar el juego: '+f.message;$('modes').hidden=true;console.error(f);}}
+function fallbackRender(){renderer?.dispose?.();const canvas=$('game'),replacement=canvas.cloneNode();canvas.replaceWith(replacement);renderer=new Overhead(replacement);overhead=true;$('renderStatus').textContent='Vista 2D · WebGL no disponible';}
+function initRenderer(){
+ try{renderer=new RemasteredRenderer($('game'));renderer.quality=CAB_QUALITY[quality];overhead=false;$('renderStatus').textContent='WebGL 3D · Three.js';$('retry3d').hidden=true;$('game').addEventListener('webglcontextlost',e=>{e.preventDefault();if(active&&!paused)togglePause();fallbackRender();$('retry3d').hidden=false;},{once:true});}
+ catch(e){fallbackRender();$('retry3d').hidden=false;console.warn('Renderizador 3D:',e.message);}
+}
+$('retry3d').onclick=()=>{const canvas=$('game'),replacement=canvas.cloneNode();canvas.replaceWith(replacement);initRenderer();};
+$('reduceMotion').checked=reduced;$('reduceFlashes').checked=reduceFlashes;$('frameCap').value=String(frameCap);
+$('reduceMotion').onchange=e=>{reduced=e.target.checked;save('cab-reduced-motion',reduced);document.body.classList.toggle('reduced-motion',reduced);};
+$('reduceFlashes').onchange=e=>{reduceFlashes=e.target.checked;save('cab-reduce-flashes',reduceFlashes);document.body.classList.toggle('reduce-flashes',reduceFlashes);};
+$('frameCap').onchange=e=>{frameCap=Number(e.target.value);save('cab-frame-cap',frameCap);};
+document.body.classList.toggle('reduced-motion',reduced);document.body.classList.toggle('reduce-flashes',reduceFlashes);
+$('settingsToggle').onclick=()=>{const open=$('settingsPanel').hidden;$('settingsPanel').hidden=!open;$('settingsToggle').setAttribute('aria-expanded',String(open));};
+$('previewPrevious').onclick=()=>previewTaxi(-1);$('previewNext').onclick=()=>previewTaxi(1);function previewTaxi(delta){const index=CAB_DRIVERS.findIndex(d=>d.id===(previewId||selected));previewId=CAB_DRIVERS[(index+delta+4)%4].id;roster();}
+$('garageToggle').onclick=()=>{previewId=null;document.body.classList.toggle('garage-view');$('garageToggle').textContent=document.body.classList.contains('garage-view')?'VOLVER A JUGAR':'VER GARAJE';roster();};
+$('creditsOpen').onclick=()=>$('credits').showModal();$('creditsClose').onclick=()=>$('credits').close();
+initRenderer();requestAnimationFrame(frame);
+// Explicit QA route: deterministic camera/state setup for real renderer captures.
+if(new URLSearchParams(location.search).has('qa'))globalThis.__cabQA={
+ snapshot:()=>({state:structuredClone(s),renderer:renderer.stats,overhead,active,paused}),
+ scene:({driver=selected,mode='free',x=0,z=-5,yaw=0,v=0,boost=0,air=0,menu:showMenu=false}={})=>{qaFrozen=false;previewId=null;selected=getDriver(driver).id;s=create(mode,selected);Object.assign(s.car,{x,z,yaw,travelYaw:yaw,v,y:groundHeight(x,z)+air,airborne:air>0});s.boost=boost;active=!showMenu;paused=false;eye=null;accumulator=0;renderer.reset?.();$('overlay').hidden=!showMenu;$('hud').hidden=showMenu;roster();hud();},
+ advance:(count=1,controls={})=>{for(let i=0;i<Math.min(count,12000);i++)step(s,controls,1/60);hud();if(s.phase==='ended')finish();},
+ loseContext:()=>renderer.gpu?.getContext().getExtension('WEBGL_lose_context')?.loseContext(),
+ freeze:(keepOverlay=false)=>{paused=true;qaFrozen=true;if(!keepOverlay)$('overlay').hidden=true;renderer.gpu?.getContext().finish();}
+};
