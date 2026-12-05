@@ -49,3 +49,5 @@ Calidad Baja/Media/Alta con objetivos 30/60/60 FPS y resolución escalada; no ga
 
 ## R10 — Complete Edition RC.1
 Cierre funcional de las diez fases. Gatillos analógicos proporcionales, guardado incremental de paseo libre sin duplicar carreras al salir, iconos PWA PNG de 192/512 generados con `python tools/build_icons.py`, desconexión de filtros de audio y nueva puerta de calidad Chromium modular/offline y HTML autónomo. Para servir localmente, genera los iconos y ejecuta `python -m http.server 8080`. El workflow genera iconos y HTML y ejecuta las pruebas antes de desplegar. La versión es candidata, no GOLD certificado: requiere validar rendimiento, controles físicos, calidad audiovisual y equilibrio de desafíos. No se usa un binario de terceros ni se ejecuta REA.
+
+CI uses Ubuntu 24.04 explicitly for compatibility with the pinned Playwright version and its bundled Chromium. All three browser checks must pass before Pages deployment; no gate is bypassed.

@@ -11,7 +11,7 @@ inline=bool(os.environ.get('CAB_INLINE'))
 url=f'http://127.0.0.1:{server.server_port}/'
 try:
     with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader'])
+        browser=p.chromium.launch(executable_path=None if os.environ.get('CAB_BUNDLED_CHROMIUM') else shutil.which('chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader'])
         context=browser.new_context(viewport={'width':1100,'height':650})
         if os.environ.get('CAB_FORCE_2D'):
             context.add_init_script("""const original=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(type,...args){if(type==='webgl'||type==='webgl2')return null;return original.call(this,type,...args);};""")
@@ -20,6 +20,7 @@ try:
         page.on('pageerror',lambda e: errors.append(str(e)))
         if inline: page.set_content(Path('CRAZY-CAB-404.html').read_text(encoding='utf-8'))
         else: page.goto(url)
+        page.locator('#drivers button').first.wait_for(state='visible')
         if os.environ.get('CAB_FORCE_2D'): assert '2D' in page.locator('#renderStatus').inner_text()
         assert page.locator('#drivers button').count()==4
         assert page.locator('#drivers button:disabled').count()==2

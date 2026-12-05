@@ -1,3 +1,7 @@
+# RC.1 CI infrastructure correction — 2026-12-05
+
+GitHub Actions run 47507067772: Node.js 83/83 passed, PNG generation and portable build passed. Playwright package installation passed, but browser setup failed because ubuntu-latest resolved to Ubuntu 26.04, unsupported by the pinned Playwright release. The three browser tests and deployment were skipped, not passed. Pin build/deploy runners to ubuntu-24.04, use Playwright-managed Chromium in CI and wait for roster initialization. All three browser gates remain mandatory. No gameplay changes. Re-run acceptance required.
+
 # R10 QA — 2026-12-05
 
 RC.1: 83/83 synchronous source tests passed using V8 test/assert adapter in two groups (47 + 36). Five new tests cover analog pressure, finite input, incremental free progression and 24,000 simulation steps across 20 vehicle/mode combinations. Portable JS and service worker syntax parsed; UI IDs resolve. R09 Quality and Pages completed successfully. Added Chromium CI gates for modular/offline, standalone and forced 2D. These new browser gates have not been executed in the current environment; CI status must be checked before release acceptance. No physical GPU/mobile/controller tests or audio listening performed. REA guidelines consulted; REA not executed. RC status intentionally retained, no GOLD claim. Traffic fixed circuits and approximate colliders, pedestrian sidewalk-only behavior, procedural graphics, synthesized music and balance remain known limitations.
