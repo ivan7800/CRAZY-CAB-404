@@ -1,5 +1,11 @@
 # Changelog
 
+## R07 — Palm Bay FM (0.7.0)
+- Four original 32-bar instrumental arrangements, automatic station rotation, manual next track, independent persisted volumes.
+- Web Audio engine, wind, drift and action effects; bounded voices and pause/mute scheduling.
+- No external audio assets, network or copied commercial songs. Audible mix validation pending.
+
+
 ## R06 — Dreamcast Premium (0.6.0)
 - Original faceted vehicle meshes, polygonal tires, refined glass and lamps, warm directional and cool ambient lighting, fog and geometric contact shadows.
 - Triangular palm fronds, architectural details, storefronts, coastal boats and distant hills.

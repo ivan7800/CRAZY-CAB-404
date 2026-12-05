@@ -1,4 +1,4 @@
-# CRAZY CAB 404 — R06 Dreamcast Premium
+# CRAZY CAB 404 — R07 Palm Bay FM
 
 Prototipo independiente de conducción arcade de taxis, código y recursos geométricos originales. Sin assets, música, código ni marcas del juego de referencia. No afiliado a SEGA.
 
@@ -9,10 +9,10 @@ Prototipo independiente de conducción arcade de taxis, código y recursos geom�
 - Detente en el círculo de color de un cliente, sigue flecha/minimapa y detente en el verde. Consigue propinas por esquivas cercanas y derrapes mientras progresas hacia el destino; los golpes reducen la comodidad. Arcade 180 s, relajado 300 s, paseo libre sin límite global. Los clientes sí tienen límite individual.
 
 ## Publicación
-Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R05 completado correctamente; R06 pendiente de ejecución).
+Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and deployment > Source > GitHub Actions. Ejecutar el workflow Quality and Pages si no arranca automáticamente. Requiere que Pages esté habilitado y acceso de escritura. URL esperada: https://ivan7800.github.io/CRAZY-CAB-404/ (workflow R06 completado correctamente; R07 pendiente de ejecución).
 
 ## Arquitectura
-`src/stunts.js` rampas, saltos y combos; `src/customers.js` perfiles, ofertas, economía y valoración; `src/traffic.js` tráfico, señales y peatones; `src/model.js` simulación independiente, `src/gl.js` renderizador WebGL 1 original, `src/world.js` geometría y objetos, `src/fallback.js` vista superior 2D, `src/main.js` controles/interfaz/audio, `tools/build_portable.py` compilación HTML sin dependencias externas.
+`src/music.js` composiciones y eventos; `src/audio.js` síntesis Web Audio; `src/stunts.js` rampas, saltos y combos; `src/customers.js` perfiles, ofertas, economía y valoración; `src/traffic.js` tráfico, señales y peatones; `src/model.js` simulación independiente, `src/gl.js` renderizador WebGL 1 original, `src/world.js` geometría y objetos, `src/fallback.js` vista superior 2D, `src/main.js` controles/interfaz/audio, `tools/build_portable.py` compilación HTML sin dependencias externas.
 
 ## QA
 `npm test` con Node 22. Prueba Chromium opcional: instalar Playwright (`python -m pip install playwright`), instalar navegador (`python -m playwright install chromium`), ejecutar `python tests/browser.py`. Para documento autónomo sin servidor: `CAB_INLINE=1 python tests/browser.py` (PowerShell: `$env:CAB_INLINE='1'; python tests/browser.py`).
@@ -23,7 +23,7 @@ Repositorio `ivan7800/CRAZY-CAB-404`, rama `main`. Settings > Pages > Build and 
 ## QA y limitaciones
 - `npm test`: 16/16 pruebas correctas (Node). Incluye conectividad de todos los destinos mediante flood-fill de 1 m, conducción simulada por cada atajo, límites, pendientes, malla finita y regresión de carreras.
 - `CAB_INLINE=1 python tests/browser.py`: Chromium en vista 2D, inicio, aceleración, pausa, reanudación, menú y paseo libre sin errores JS.
-- No se ha comprobado renderizado 3D real, rendimiento FPS, mando físico, móvil ni campaña manual completa. El entorno no habilita WebGL. R05 añade saltos balísticos, inclinación amortiguada de carrocería y rampas; no es una simulación independiente de cuatro ruedas. Sin banda sonora musical final. Los peatones patrullan aceras sin cruzar calles. Los vehículos siguen seis circuitos fijos, sin adelantamiento autónomo ni rutas calculadas en tiempo real. Los recursos geométricos requieren pulido artístico adicional.
+- No se ha comprobado renderizado 3D real, rendimiento FPS, mando físico, móvil ni campaña manual completa. El entorno no habilita WebGL. R05 añade saltos balísticos, inclinación amortiguada de carrocería y rampas; no es una simulación independiente de cuatro ruedas. R07 añade una banda sonora instrumental sintetizada; pendiente escucha y mezcla en hardware real. Los peatones patrullan aceras sin cruzar calles. Los vehículos siguen seis circuitos fijos, sin adelantamiento autónomo ni rutas calculadas en tiempo real. Los recursos geométricos requieren pulido artístico adicional.
 - Se mantiene JS/WebGL sin dependencias externas. No se ejecutó REA ni se analizó el binario comercial original; se consultaron las pautas de REA como referencia para verificación y separación de evidencias.
 
 ## R03 Living City
@@ -37,3 +37,6 @@ Cuatro rampas naranjas en atajos. Para saltar, circula a 12 m/s (43,2 km/h) o m�
 
 ## R06 Dreamcast Premium
 Dirección low-poly arcade original: carrocerías facetadas, parabrisas inclinados, ruedas poligonales, palmeras con hojas triangulares, escaparates, detalles de fachadas, barcos y horizonte costero. Iluminación direccional cálida y ambiente frío, niebla atmosférica, sombras de contacto geométricas (sin mapas de sombras), efectos geométricos de turbo y derrape, FOV dinámico e interfaz arcade. No requiere recursos externos. Se conserva la física y el trazado; fallback 2D funcional anterior. Validación visual física y rendimiento pendientes; no es una certificación de calidad comercial.
+
+## R07 Palm Bay FM
+Cuatro composiciones instrumentales originales de 32 compases (Redline Avenue, Concrete & Sunshine, Pacific Switchback, Last Fare at Sunset), con arreglos de bajo, guitarra sintetizada, melodía y percusión. Rotación automática; R o botón FM cambia de tema. Música 25% y efectos 45% por defecto, ajustes locales independientes y silencio general. Motor, viento y derrape continuos, señales de turbo, salto, aterrizaje, impacto y pasajeros. Web Audio local, sin descargas ni muestras externas. La síntesis se parece a instrumentos eléctricos pero no es una grabación de guitarras reales. Escucha y ajuste de mezcla pendientes.
