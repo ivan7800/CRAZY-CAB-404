@@ -1,8 +1,8 @@
 {
   "version": "4.0.0-rc.1",
   "three": "0.180.0",
-  "hash": "a7a5e5713454a93e",
-  "bytes": 5207806,
+  "hash": "0aba791a81f1c330",
+  "bytes": 5210931,
   "inputs": [
     "src/performance.js",
     "src/legends.js",
@@ -31,6 +31,7 @@
     "node_modules/three/examples/jsm/loaders/GLTFLoader.js",
     "assets/models/catalog.js",
     "src/rendering/resources.js",
+    "src/materials/shopfronts.js",
     "src/materials/library.js",
     "src/environment/pavilion.js",
     "node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js",

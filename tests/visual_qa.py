@@ -42,9 +42,9 @@ try:
   # A second angle for each body, using the same orbit control as the garage.
   page.locator('#garageToggle').click()
   for driver in ['mara','nico','lola','kai']:
-   page.locator('#orbitNext').evaluate('(b)=>{b.click();b.click();b.click()}')
+   page.locator('#orbitNext').evaluate('(b)=>{for(let i=0;i<4;i++)b.click()}')
    shot('rear-'+driver,{'driver':driver,'menu':True},True)
-   page.locator('#orbitBack').evaluate('(b)=>{b.click();b.click();b.click()}')
+   page.locator('#orbitBack').evaluate('(b)=>{for(let i=0;i<4;i++)b.click()}')
   page.locator('#garageToggle').click()
   # The driving road and camera face toward each district, preserving main's topology.
   for name,z in [('altos',-150),('riviera',-92),('comercial',-34),('downtown',24),('sunset',82),('puerto',150)]:shot('district-'+name,{'x':0,'z':z,'yaw':0})

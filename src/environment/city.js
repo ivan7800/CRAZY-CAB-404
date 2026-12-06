@@ -80,7 +80,7 @@ function building(b,lib,x,z,w,d,h,art,k,row){
    for(let q of [-1,1]){box(ac,q*length*.24,floor+1.5,.25,length*.34,2.85,.19);for(let n=0;n<4;n++)box(trim,q*length*.24,floor+.5+n*.58,.365,length*.32,.055,.07);}
   }
   // Street-facing shops, doors, signs and awnings.
-  box(0x2b5260,0,floor+1.36,.06,length*.72,2.48,.10,'glass');box(trim,0,floor+1.36,.15,.13,2.66,.14);
+  box(lib.shopfront(row),0,floor+1.36,.06,length*.72,2.48,.10,'glass');box(trim,0,floor+1.36,.15,.13,2.66,.14);
   for(let q of [-1,1])box(trim,q*length*.38,floor+1.4,.15,.21,2.8,.24);
   if(row!==0&&row!==3){
    const names=row===5?['MARINA','HARBOR CO.','DOCK 04']:row===4?['SUNSET SURF','LAST WAVE','CORAL MOTEL']:row===1?['RIVIERA','HOTEL AZUL','PACIFIC CLUB']:['PALM RECORDS','CAFE SOL','MANGO MARKET','CINEMA 404'];

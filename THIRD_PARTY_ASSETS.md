@@ -6,7 +6,7 @@ No se han extraído recursos de Crazy Taxi ni de otros videojuegos comerciales.
 | --- | --- | --- |
 | Three.js 0.180.0, GLTFLoader, GLTFExporter, RoundedBoxGeometry, BufferGeometryUtils, SSAOPass, FXAA y postprocesado | Three.js authors, paquete npm fijado y package-lock.json | MIT; texto íntegro en vendor/THREE-LICENSE.txt y HTML autónomo |
 | Modelos mara.glb, nico.glb, lola.glb y kai.glb | Originales del proyecto, generados por src/vehicles/models.js y tools/build_models.mjs | Misma titularidad que el código del proyecto; sin fuentes de terceros |
-| Mural panorámico del pabellón, tipografía de matrículas y rótulos TAXI | Ilustración Canvas en src/environment/pavilion.js y matrices de glifos en src/vehicles/models.js | Fuentes editables del proyecto, sin ficheros de terceros |
+| Seis escaparates (src/materials/shopfronts.js), mural panorámico del pabellón, tipografía de matrículas y rótulos TAXI | Ilustración Canvas en src/environment/pavilion.js y matrices de glifos en src/vehicles/models.js | Fuentes editables del proyecto, sin ficheros de terceros |
 | Módulos arquitectónicos y superficies de chapa | src/environment/architecture.js y src/vehicles/surfaces.js | Geometría original del proyecto |
 | Ciudad, objetos, personajes y animaciones | Originales del proyecto; src/environment, src/characters y src/effects | Sin recursos gráficos externos |
 | Mapas de color/normal/rugosidad/AO, cielo, reflejos y atlas de rótulos | Generación determinista local mediante Canvas y shaders del proyecto | Mapas calculados en ejecución, sin imágenes externas |

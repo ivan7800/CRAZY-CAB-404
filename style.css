@@ -23,3 +23,6 @@ h1{font-family:Impact,'Arial Black',system-ui,sans-serif;letter-spacing:-.055em;
 .turntable{display:none;align-items:center;gap:12px;color:var(--mint);font-size:10px;letter-spacing:.1em}.garage-view .turntable{display:flex}.turntable button{font-size:21px;padding:3px 14px}
 #map{border:3px double #f0dfb8}.speed{box-shadow:0 0 0 3px #173641,0 0 0 4px #dcb987}
 @media(max-width:600px){#overlay{background:linear-gradient(180deg,#102f3925 0%,#102f391c 27%,#102f39f2 44%,#102f39 68%)}.heroLabel{padding:5px 9px;top:66px}.heroLabel h2{font-size:19px}}
+
+.brand{align-self:flex-start;background:#153642eb;border-left:3px solid var(--coral);padding:5px 10px}
+@media(min-width:601px){.heroLabel{top:18%}.heroLabel>span{margin-top:7px}.heroLabel p{margin-bottom:2px}}
