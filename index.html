@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102e38">
-<title>Crazy Cab 404 — Remastered 3.0 RC</title>
+<title>Crazy Cab 404 — Premium Arcade 4.0 RC</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,20 +16,20 @@
  <button id="hudRadio" aria-label="Cambiar canción"><span id="nowPlaying">FM</span> ▷</button><button id="pause" aria-label="Pausa">Ⅱ</button>
 </div>
 <div id="overlay">
- <header class="masthead"><span class="miniLogo">CC<span>404</span></span><span>PALM BAY, CA &nbsp; / &nbsp; SUMMER NEVER ENDS</span><span class="edition">REMASTERED 3.0 <i>RC.1</i></span></header>
- <aside class="heroLabel"><small>THE PALM BAY COLLECTION</small><span id="heroIndex">01 / 04</span><h2 id="heroCar">Golden Classic</h2><p id="heroDriver">Mara Cruz</p><div class="heroRule"></div><small>ORIGINAL RIDES. ENDLESS SUMMER.</small></aside>
+ <header class="masthead"><span class="miniLogo">CC<span>404</span></span><span>PALM BAY &nbsp; / &nbsp; COSTA MEDITERRÁNEA</span><span class="edition">PREMIUM ARCADE 4.0 <i>RC.1</i></span></header>
+ <aside class="heroLabel"><small>GARAJE DE PALM BAY</small><span id="heroIndex">01 / 04</span><h2 id="heroCar">Golden Classic</h2><p id="heroDriver">Mara Cruz</p></aside>
  <main>
-  <div class="eyebrow"><span></span> INSERT SOME SUNSHINE</div>
+  
   <h1>CRAZY<br><span>CAB</span><em>404</em></h1>
   <p id="subtitle">Tu ciudad. Tu ruta. A fondo.</p>
   <section id="garage" aria-label="Garaje">
    <div class="sectionLabel"><strong>01 — ELIGE TU LEYENDA</strong><button id="garageToggle" class="textButton">VER GARAJE +</button></div>
-   <div id="drivers"></div><div class="previewControls"><button id="previewPrevious" aria-label="Ver taxi anterior">&lt;</button><span>EXPLORA LOS CUATRO TAXIS<br><small>Los bloqueados se muestran en vista previa.</small></span><button id="previewNext" aria-label="Ver siguiente taxi">&gt;</button></div><div id="driverDetails"></div><div id="progressText"></div><div id="unlockText"></div><div id="recordsText"></div>
+   <div id="drivers"></div><div class="previewControls"><button id="previewPrevious" aria-label="Ver taxi anterior">&lt;</button><span>EXPLORA LOS CUATRO TAXIS<br><small>Los bloqueados se muestran en vista previa.</small></span><button id="previewNext" aria-label="Ver siguiente taxi">&gt;</button></div><div class="turntable"><button id="orbitBack" aria-label="Girar el taxi a la izquierda">↶</button><span>GIRAR TAXI</span><button id="orbitNext" aria-label="Girar el taxi a la derecha">↷</button></div><div id="driverDetails"></div><div id="progressText"></div><div id="unlockText"></div><div id="recordsText"></div>
   </section>
   <div id="modes"><button class="primary" data-mode="arcade"><span>A R C A D E</span><small>180 segundos. Haz que cuenten.</small><b class="goArrow" aria-hidden="true"></b></button><button data-mode="easy">RELAX <small>5 MIN</small></button><button data-mode="free">PASEO LIBRE <small>SIN RELOJ</small></button><button data-mode="trial">CONTRARRELOJ <small>8 CONTROLES</small></button><button data-mode="stunt">ACROBACIAS <small>450 PTS</small></button></div>
   <div id="resumeGroup" hidden><button class="primary" id="resume">CONTINUAR ></button><button id="restart">VOLVER AL MENÚ</button></div>
   <div id="result" hidden role="status"></div>
-  <div class="menuFooter"><button id="settingsToggle" class="textButton" aria-expanded="false" aria-controls="settingsPanel">AJUSTES +</button><button id="recordsOpen" class="textButton">RÉCORDS</button><button id="creditsOpen" class="textButton">CRÉDITOS</button><span>CONDUCE CON ESTILO.</span></div>
+  <div class="menuFooter"><button id="settingsToggle" class="textButton" aria-expanded="false" aria-controls="settingsPanel">AJUSTES +</button><button id="recordsOpen" class="textButton">RÉCORDS</button><button id="creditsOpen" class="textButton">CRÉDITOS</button></div>
   <div id="settingsPanel" hidden>
    <section id="performanceSettings" aria-label="Gráficos y dispositivo">
     <label>Calidad <select id="quality"><option value="low">LOW</option><option value="medium">MEDIUM</option><option value="high">HIGH</option><option value="ultra">ULTRA</option></select></label>
@@ -39,11 +39,12 @@
     <small id="renderStatus"></small><small id="deviceStatus"></small><small id="offlineStatus">Sin conexión: comprobando</small>
    </section>
    <section id="radioSettings" aria-label="Configuración de audio"><div class="radioHead"><strong>PALM BAY FM</strong><button id="radioNext" class="quiet">SIGUIENTE ▷</button></div><div id="radioTrack"></div><label>Música <input id="musicVolume" type="range" min="0" max="100" value="25"></label><label>Efectos <input id="effectsVolume" type="range" min="0" max="100" value="45"></label><button id="sound" class="quiet">SONIDO: ACTIVADO</button></section>
-   <p class="foot">WASD / flechas · E turbo · Espacio derrape · R radio · P pausa<br>Mando: RT / LT, stick izquierdo, A turbo, X derrape.<br>Detente junto a un cliente y llévalo al círculo verde. Rampas naranjas: acelera en el sentido de subida.</p>
+   <section id="controlSettings" aria-label="Controles"><label>Turbo y derrape <select id="actions"><option value="classic">E / Espacio · A / X</option><option value="swapped">Espacio / E · X / A</option></select></label></section>
+   <p class="foot">WASD / flechas · R radio · P pausa<br>Mando: RT / LT y stick izquierdo.<br>Detente junto a un cliente y llévalo al círculo verde. Rampas naranjas: acelera en el sentido de subida.</p>
   </div>
  </main>
- <footer class="screenFooter"><span>6 DISTRITOS &nbsp; / &nbsp; 24 DESTINOS &nbsp; / &nbsp; CERO FRENOS A TU ESTILO</span><a href="CRAZY-CAB-404.html" download>DESCARGAR PARA JUGAR OFFLINE ↓</a></footer>
+ <footer class="screenFooter"><span>6 DISTRITOS &nbsp; / &nbsp; 24 DESTINOS</span><a href="CRAZY-CAB-404.html" download>DESCARGAR PARA JUGAR OFFLINE ↓</a></footer>
 </div>
-<dialog id="credits"><button id="creditsClose" class="quiet">CERRAR ×</button><h2>HECHO PARA PALM BAY.</h2><p>CRAZY CAB 404 — REMASTERED 3.0 RC.1</p><p>Código, ciudad, vehículos, personajes y composiciones musicales originales del proyecto CRAZY CAB 404. Recreativa independiente, sin afiliación a SEGA.</p><p>Motor: Three.js r180, licencia MIT, © 2010–2025 Three.js authors. El texto completo se distribuye en <a href="vendor/THREE-LICENSE.txt">THREE-LICENSE.txt</a>.</p><p>Sin recursos extraídos de juegos comerciales. Consulta <a href="THIRD_PARTY_ASSETS.md">autoría y licencias</a>.</p><small>Candidata de desarrollo. Validación física y aceptación artística pendientes.</small></dialog>
+<dialog id="credits"><button id="creditsClose" class="quiet">CERRAR ×</button><h2>HECHO PARA PALM BAY.</h2><p>CRAZY CAB 404 — PREMIUM ARCADE 4.0 RC.1</p><p>Código, ciudad, vehículos, personajes y composiciones musicales originales del proyecto CRAZY CAB 404. Recreativa independiente, sin afiliación a SEGA.</p><p>Motor: Three.js r180, licencia MIT, © 2010–2025 Three.js authors. El texto completo se distribuye en <a href="vendor/THREE-LICENSE.txt">THREE-LICENSE.txt</a>.</p><p>Sin recursos extraídos de juegos comerciales. Consulta <a href="THIRD_PARTY_ASSETS.md">autoría y licencias</a>.</p><small>Candidata de desarrollo. Validación física y aceptación artística pendientes.</small></dialog>
 <script src="dist/game.js" defer></script>
 </body></html>

@@ -8,4 +8,4 @@
 - `python3 tests/browser.py`: modular y offline; `CAB_INLINE=1` prueba el documento autónomo sin red; `CAB_FILE=1 CAB_INLINE=1` añade navegación file:// si el navegador del entorno la permite; `CAB_FORCE_2D=1` fuerza fallback.
 - `python3 tests/visual_qa.py` produce capturas reales en docs/captures. No reemplazarlas por imágenes conceptuales.
 - ?qa=1 habilita únicamente utilidades explícitas de pruebas; no se activa en la URL de juego normal.
-- Trabajar en remastered/3.0; no force push. No integrar main ni desplegar una candidata con gates pendientes. No declarar GOLD ni certificar hardware sin evidencia.
+- Trabajar en premium/4.0 para la edición 4.0; no force push. No integrar main ni desplegar una candidata con gates pendientes. No declarar GOLD ni certificar hardware sin evidencia.

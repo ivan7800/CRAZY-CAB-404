@@ -18,5 +18,5 @@ self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);u.search='';u.hash='';if(r.method!=='GET'||!allowed.has(u.href))return;event.respondWith(caches.open(CACHE).then(async c=>{const saved=await c.match(u.href);if(saved)return saved;return fetch(r);}));});
 `;
-await writeFile('sw.js',sw);await writeFile('dist/build.json',JSON.stringify({version:'3.0.0-rc.1',three:'0.180.0',hash,bytes:Buffer.byteLength(code),inputs:Object.keys(result.metafile.inputs)},null,2));
+await writeFile('sw.js',sw);await writeFile('dist/build.json',JSON.stringify({version:JSON.parse(await readFile('package.json')).version,three:'0.180.0',hash,bytes:Buffer.byteLength(code),inputs:Object.keys(result.metafile.inputs)},null,2));
 console.log(`Remastered: ${Buffer.byteLength(code)} byte local bundle; ${Buffer.byteLength(html)} byte portable HTML; ${hash}`);
