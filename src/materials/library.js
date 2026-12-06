@@ -5,6 +5,7 @@ export class MaterialLibrary{
   const key=color+':'+kind;if(this.materials.has(key))return this.materials.get(key);
   const settings={stone:[.82,0],glass:[.19,.45],metal:[.3,.75],leaf:[.88,0],road:[.96,0],wood:[.9,0],water:[.22,.35],light:[.3,.1]}[kind]||[.8,0];
   const m=new T.MeshStandardMaterial({color,roughness:settings[0],metalness:settings[1]});
+  m.userData.surface=kind;
   if(kind==='leaf')m.side=T.DoubleSide;
   if(kind==='light'){m.emissive=new T.Color(color);m.emissiveIntensity=.3;}
   if(['road','stone','wood','brick'].includes(kind)){m.map=this.grain(kind);const maps=this.surfaceMaps(kind);m.normalMap=maps.normal;m.normalScale.setScalar(kind==='road'?.28:.15);m.roughnessMap=maps.roughness;m.aoMap=maps.ao;m.aoMapIntensity=.25;}

@@ -10,3 +10,16 @@
 .goArrow{width:24px;height:24px;border-top:3px solid currentColor;border-right:3px solid currentColor;margin-top:8px}.goArrow:after{content:'';position:absolute;right:9px;top:-3px;width:3px;height:30px;background:currentColor;transform:rotate(45deg);transform-origin:top}.driverChoice:disabled{font-size:9px}#modes .primary b.goArrow{top:12px;right:22px}
 
 .previewControls{display:none;align-items:center;justify-content:space-between;margin:16px 0;font-size:10px;text-align:center}.previewControls small{letter-spacing:0;font-size:9px;color:var(--mint);margin-top:5px}.garage-view .previewControls{display:flex}
+
+/* Enamel fascia, ivory lettering and the vermilion sweep of the Palm Bay livery. */
+:root{--ink:#122e39;--paper:#fff1d2;--gold:#ffbf46;--coral:#f27754;--mint:#b6dfcd}
+#overlay{background:linear-gradient(90deg,#0d2833fa 0%,#153842fa 27%,#193b46a8 40%,transparent 61%)}
+.masthead{border-bottom:1px solid #e8cb9870;padding-bottom:10px}
+h1{font-family:Impact,'Arial Black',system-ui,sans-serif;letter-spacing:-.055em;transform:skew(-4deg);text-shadow:2px 3px #a84a30,4px 6px #0e2732}
+.heroLabel{background:#102e36df;border-right:4px solid var(--coral);padding:11px 15px;color:var(--paper);text-shadow:none}.heroLabel small,.heroLabel p,.heroLabel>span{color:var(--mint)}
+#modes .primary,#resume{background:linear-gradient(115deg,#ffd371 0%,#ffb83c 76%,#e99728 76%);border:0;border-bottom:3px solid #b47029}
+#modes button:not(.primary),.driverChoice,.stats,#notice,#result,.touch button{background:linear-gradient(125deg,#224955f7,#112d39f5);border-color:#86aba6a0}
+.driverChoice[aria-pressed=true]{background:var(--paper);color:var(--ink)}#modes button:hover:not(.primary){background:#386262}
+.turntable{display:none;align-items:center;gap:12px;color:var(--mint);font-size:10px;letter-spacing:.1em}.garage-view .turntable{display:flex}.turntable button{font-size:21px;padding:3px 14px}
+#map{border:3px double #f0dfb8}.speed{box-shadow:0 0 0 3px #173641,0 0 0 4px #dcb987}
+@media(max-width:600px){#overlay{background:linear-gradient(180deg,#102f3925 0%,#102f391c 27%,#102f39f2 44%,#102f39 68%)}.heroLabel{padding:5px 9px;top:66px}.heroLabel h2{font-size:19px}}
