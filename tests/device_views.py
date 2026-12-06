@@ -1,4 +1,5 @@
 """Render target viewports and exercise the mobile touch buttons in Chromium."""
+import base64
 import json
 import shutil
 import threading
@@ -15,7 +16,7 @@ results=[]
 try:
  with sync_playwright() as pw:
   browser=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader'])
-  for tag,width,height,quality,touch in [('1080p',1920,1080,'medium',False),('1440p',2560,1440,'high',False),('deck-size',1280,800,'low',False),('touch',390,844,'low',True)]:
+  for tag,width,height,quality,touch in [('1080p',1920,1080,'medium',False),('deck-size',1280,800,'low',False),('touch',390,844,'low',True),('1440p',2560,1440,'high',False)]:
    context=browser.new_context(viewport={'width':width,'height':height},has_touch=touch,is_mobile=touch)
    context.add_init_script(f"localStorage.setItem('cab-quality','{quality}');localStorage.setItem('cab-sound','false')")
    page=context.new_page();page.set_default_timeout(120000);errors=[]
@@ -41,7 +42,11 @@ try:
    assert stats['loadError'] is None and not errors,(stats,errors)
    image=page.locator('#game').evaluate('(c)=>[c.width,c.height]')
    results.append(dict(viewport=[width,height],buffer=image,profile=quality,touchInput=touch,stats=stats))
-   page.screenshot(path=str(out/f'screen-{tag}.jpg'),type='jpeg',quality=84,timeout=120000)
+   (out/'device-views.json').write_text(json.dumps(results,indent=2))
+   # Capture the frozen compositor surface directly at the target viewport.
+   capture=context.new_cdp_session(page).send('Page.captureScreenshot',{'format':'jpeg','quality':84,'captureBeyondViewport':False})
+   (out/f'screen-{tag}.jpg').write_bytes(base64.b64decode(capture['data']))
+   print(tag,image,flush=True)
    context.close()
   browser.close()
 finally:

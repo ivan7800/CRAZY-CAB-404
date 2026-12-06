@@ -1,0 +1,31 @@
+{
+  "builds": [
+    "8efea938bfe8c12b",
+    "d9f469281bbe0fbf"
+  ],
+  "viewport": [
+    1100,
+    650
+  ],
+  "profile": "low",
+  "reducedMotion": true,
+  "garageRotationY": -0.58,
+  "scenes": {
+    "taxi": {
+      "driver": "mara",
+      "menu": true
+    },
+    "riviera": {
+      "driver": "mara",
+      "x": 0,
+      "z": -92,
+      "yaw": 0
+    },
+    "downtown": {
+      "driver": "nico",
+      "x": 0,
+      "z": 24,
+      "yaw": 0
+    }
+  }
+}

@@ -1,3 +1,10 @@
+# 4.0.0-rc.1 — Premium Arcade (2026-12-06)
+
+- Cuatro carrocerías por secciones de chapa, huecos de rueda, cabinas y puertas articuladas, lunas, llantas por vehículo, inscripciones geométricas y conductores sentados. Los cuatro GLB incluyen UV.
+- Nueve variantes visuales de tráfico con dos niveles de detalle. Peatones con perfiles faciales, vestuario y articulación en rodillas y codos.
+- Pabellón visitable en el garaje, mural marítimo original, giro manual, fachadas de arcos abiertos, nuevos remates de cubierta y seis hitos situados dentro de las manzanas.
+- Perfiles de rendimiento con consulta GPU asíncrona cuando está disponible. Ajuste de controles, referencias de comparación entre versiones y captura cercana de un peatón del juego.
+
 # 3.0.0-rc.1 — Remastered (2026-12-05)
 
 - Three.js r180 local sustituye al renderizador del ejecutable completo, conservando simulación, IA, audio, progresión e IDs anteriores.

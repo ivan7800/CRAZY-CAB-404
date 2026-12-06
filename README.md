@@ -1,6 +1,10 @@
-# CRAZY CAB 404 — REMASTERED 3.0 RC.1
+# CRAZY CAB 404 — PREMIUM ARCADE 4.0 RC.1
 
 Recreativa de taxis independiente en Palm Bay, con motor Three.js local, cuatro vehículos originales, cinco modos, seis distritos y música sintetizada original. Candidata de desarrollo: [estado y límites de aceptación](docs/RELEASE-REPORT.md). Sin afiliación a SEGA ni recursos extraídos de videojuegos comerciales.
+
+![Comparación del juego en el garaje, Riviera y Downtown](docs/comparison/palm-bay.jpg)
+
+En el garaje, las flechas de selección cambian de taxi y los botones de giro muestran la carrocería desde ocho ángulos. En Ajustes puedes intercambiar turbo y derrape para teclado y mando. Los botones táctiles conservan su función indicada.
 
 ## Instalar y jugar
 
@@ -44,4 +48,4 @@ Visitar por HTTPS o localhost, esperar «Sin conexión: preparado» en Ajustes y
 
 [Arquitectura](docs/ARCHITECTURE.md) · [dirección artística](docs/ART-DIRECTION.md) · [REA real](docs/REA-INVESTIGATION.md) · [rendimiento](docs/PERFORMANCE.md) · [QA visual](docs/VISUAL-QA.md) · [licencias](THIRD_PARTY_ASSETS.md) · [QA](QA.md).
 
-Desarrollo en `remastered/3.0`. Actions compila, prueba WebGL/2D/offline/file://, recupera contexto, genera capturas y empaqueta. Solo main tiene despliegue Pages. Sitio oficial esperado: https://ivan7800.github.io/CRAZY-CAB-404/. Una candidata con aceptación pendiente no se integra ni se publica como 3.0 final. Ver RELEASE-REPORT.md para distinguir la versión desplegada de la rama de desarrollo.
+Desarrollo en `premium/4.0`. Actions compila, prueba WebGL/2D/offline/file://, recupera contexto, genera capturas y empaqueta. Solo main tiene despliegue Pages. Sitio oficial esperado: https://ivan7800.github.io/CRAZY-CAB-404/. Una candidata con aceptación pendiente no se integra ni se publica como 4.0 final. Ver RELEASE-REPORT.md para distinguir la versión desplegada de la rama de desarrollo.
