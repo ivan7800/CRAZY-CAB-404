@@ -43,7 +43,39 @@ export class RemasteredRenderer{
   this.axles=[];this.steering=[];this.stopLenses=new Set();this.door=null;
   model.traverse(o=>{if(/^wheel(?:_?\d+)?$/.test(o.name))this.axles.push(o);if(o.name.startsWith('front_'))this.steering.push(o);if(o.material?.name==='stop_lens')this.stopLenses.add(o.material);if(o.name==='door_right')this.door=o;});this.garageCar.position.y=.03;this.showroom.add(this.garageCar);
  }
- buildSignals(){const poleMat=this.library.material(0x315563,'metal'),red=this.library.material(0xe95947,'light'),green=this.library.material(0x4fe0a2,'light'),dark=this.library.material(0x264651);for(const p of SIGNALS)for(const axis of ['x','z']){const group=new T.Group(),x=p.x+(axis==='z'?8:-8),z=p.z+(axis==='z'?-8:8);group.position.set(x,groundHeight(x,z),z);const pole=new T.Mesh(new T.CylinderGeometry(.075,.10,3.8,7),poleMat);pole.position.y=1.9;group.add(pole);const box=new T.Mesh(new T.BoxGeometry(.37,.95,.32),dark);box.position.y=3.7;group.add(box);const lamps=[];for(let i=0;i<2;i++){const lamp=new T.Mesh(new T.SphereGeometry(.12,7,5),i?green:red);lamp.position.set(0,3.97-i*.45,-.18);group.add(lamp);lamps.push(lamp);}this.actorRoot.add(group);this.signalPool.push({group,lamps,p,axis,red,green,dark});}}
+ buildSignals(){
+  const posts=[],housing=[],lamps=[];
+  this.signalPool=[];
+  for(const p of SIGNALS)for(const axis of ['x','z']){
+   const x=p.x+(axis==='z'?8:-8),z=p.z+(axis==='z'?-8:8),ground=groundHeight(x,z);
+   const mount=(height,dz=0)=>new T.Matrix4().makeTranslation(x,ground+height,z+dz);
+   posts.push(mount(1.9));housing.push(mount(3.7));lamps.push(mount(3.97,-.18),mount(3.52,-.18));
+   this.signalPool.push({p,axis,x,z});
+  }
+  const install=(geometry,material,matrices)=>{
+   const mesh=new T.InstancedMesh(geometry,material,matrices.length);
+   matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.computeBoundingSphere();
+   this.actorRoot.add(mesh);return mesh;
+  };
+  this.signalPosts=install(new T.CylinderGeometry(.075,.10,3.8,7),this.library.material(0x315563,'metal'),posts);
+  this.signalBoxes=install(new T.BoxGeometry(.37,.95,.32),this.library.material(0x264651),housing);
+  this.signalLamps=install(new T.SphereGeometry(.12,7,5),new T.MeshBasicMaterial({color:0xffffff}),lamps);
+  this.signalGeometry={posts,housing,lamps};
+  this.signalColors=[0xf05a42,0x4fe0a2,0x354348].map(c=>new T.Color(c));
+ }
+ updateSignals(car,time){
+  let n=0;const {posts,housing,lamps}=this.signalGeometry,[red,green,dim]=this.signalColors;
+  for(let i=0;i<this.signalPool.length;i++){
+   const {p,axis,x,z}=this.signalPool[i];if(Math.hypot(x-car.x,z-car.z)>this.quality.range)continue;
+   const go=signalGreen(p.x,p.z,axis,time);
+   this.signalPosts.setMatrixAt(n,posts[i]);this.signalBoxes.setMatrixAt(n,housing[i]);
+   this.signalLamps.setMatrixAt(2*n,lamps[2*i]);this.signalLamps.setMatrixAt(2*n+1,lamps[2*i+1]);
+   this.signalLamps.setColorAt(2*n,go?dim:red);this.signalLamps.setColorAt(2*n+1,go?green:dim);n++;
+  }
+  this.signalPosts.count=this.signalBoxes.count=n;this.signalLamps.count=2*n;
+  for(const mesh of [this.signalPosts,this.signalBoxes,this.signalLamps])mesh.instanceMatrix.needsUpdate=true;
+  if(this.signalLamps.instanceColor)this.signalLamps.instanceColor.needsUpdate=true;
+ }
  vehicle(s,dt){
   const c=s.car;if(this.player){this.player.position.set(c.x,c.y+.03,c.z);this.player.rotation.set(c.pitch,-c.yaw,c.roll,'YXZ');let steer=wrap(c.yaw-c.travelYaw);for(const o of this.axles)o.rotation.x-=c.v*dt/.405;
    for(const axle of this.steering)axle.rotation.y=-(steer*.6+wrap(c.yaw-(this.previousYaw??c.yaw))*10);
@@ -73,7 +105,7 @@ export class RemasteredRenderer{
   const c=s.car;this.detailOrigin=c;this.farBody.count=this.farHead.count=0;for(const p of this.people.values())p.visible=false;
   const range=Math.min(this.quality.range*.40,this.quality.detail>.8?65:45);
   for(const p of s.pedestrians)if(Math.hypot(p.x-c.x,p.z-c.z)<range)this.person('ped:'+p.id,p,s.elapsed);
-  for(const {group,lamps,p,axis,red,green,dark} of this.signalPool){group.visible=Math.hypot(p.x-c.x,p.z-c.z)<this.quality.range;if(group.visible){const g=signalGreen(p.x,p.z,axis,s.elapsed);lamps[0].material=g?dark:red;lamps[1].material=g?green:dark;}}
+  this.updateSignals(c,s.elapsed);
   for(const m of this.markerPool.values())m.visible=false;
   for(const id of markerIds(s)){
    const p=STOPS[id];if(Math.hypot(p.x-c.x,p.z-c.z)>this.quality.range)continue;
