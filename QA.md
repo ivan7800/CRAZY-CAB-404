@@ -1,20 +1,30 @@
-# Remastered 3.0 RC.1 — QA
+# Premium Arcade 4.0 RC1 · QA
 
-Línea base main afb96e8: 86/86 pruebas Node y Chromium modular WebGL/offline PASS. La investigación real de REA y los resultados originales están en docs/REA-INVESTIGATION.md y docs/evidence.
+## Compilación y simulación
 
-Candidata: 96/96 Node. Incluye las 86 regresiones anteriores, eventos de recogida/entrega sin mutación de estado, navegación de menús con mando, normales de vegetación, carga real de los cuatro GLB, cache asíncrona/recursos compartidos, integridad de modelos, articulaciones, siluetas, identidades de partidas, animación de personajes, cuatro perfiles y pasos fijos con 120 Hz. El validador comprueba Three.js fijado, licencia, cache PWA, integridad/frescura de distribución y HTML inline. npm audit: 0 vulnerabilidades observadas.
+`npm ci`, `npm run build`, `npm test` y `npm run validate` se ejecutaron sobre la distribución local. Pasaron 100 pruebas Node. Entre ellas hay regresiones para la geometría y las UV de los cuatro GLB distribuidos, los materiales de freno y las bisagras, los nueve estilos de tráfico con LOD, las normales de arquitectura, la flexión de rodilla y los resultados discontinuos de las consultas de GPU. Se conservan las pruebas de las veinte combinaciones de conductor y modo, de las tarifas, de la progresión, de la circulación y de los trucos.
 
-Pruebas Chromium ejecutadas:
+El [workflow de la compilación jugable](https://github.com/ivan7800/CRAZY-CAB-404/actions/runs/47664712283) pasó la verificación de WebGL, PWA sin conexión, HTML autónomo, fallback 2D, guardados y recuperación de contexto. El despliegue en Pages se reserva a main. También se completaron las cuatro capturas de dispositivo mediante el compositor de Chromium 158, con eventos táctiles emulados.
 
-- Modular WebGL, selección de conductores/perfiles, teclado, pausa/reanudación, modos, PWA y recarga offline: PASS.
-- Documento autónomo completo con la red desactivada: PASS.
-- Fallback 2D forzado y controles/modos/offline: PASS.
-- Pérdida real de contexto WebGL, continuación 2D y reconstrucción 3D, con guardado v1 de Lola: PASS.
+## Reproducir con Chromium
 
-El navegador local bloquea file:// por política administrativa. No se intenta cambiar esa política ni se declara ese caso validado localmente; la prueba file:// independiente del workflow sí se ha observado en verde sobre la candidata.
+```sh
+CAB_REQUIRE_GL=1 python3 tests/browser.py
+CAB_INLINE=1 CAB_REQUIRE_GL=1 python3 tests/browser.py
+CAB_INLINE=1 CAB_FILE=1 CAB_REQUIRE_GL=1 python3 tests/browser.py
+CAB_FORCE_2D=1 python3 tests/browser.py
+python3 tests/recovery.py
+python3 tests/visual_qa.py
+python3 tests/device_views.py
+```
 
-Las capturas y su inspección están en docs/VISUAL-QA.md. La prueba visual registra errores de página y errores de consola para detectar fallos de shaders además de capturar imágenes. Escenas preparadas no certifican un playthrough. No se han observado GPUs físicas, dispositivos iPhone/Android, Steam Deck, Windows 11/Linux Mint ni mandos físicos. WebKit/Firefox, mezcla de audio, calidad artística final y rendimiento térmico siguen pendientes.
+El primer recorrido arranca con WebGL, conduce, pausa, navega por modos y recarga la PWA sin conexión. Las siguientes ejecuciones prueban el documento inline aislado, la navegación directa por archivo y el fallback 2D. La recuperación parte de una partida v1 con Lola desbloqueada, pierde contexto, conduce en 2D y reconstruye el 3D dos veces.
 
-La auditoría adversarial corrigió recepción de sombras al cambiar de perfil, congelación de animación en pausa, normales de hojas, versionado integral del cache PWA, normales de las tapas de carrocería, pilares inclinados, sustitución de `$&` en la generación del HTML, carga de modelos cacheada, límites de partículas/marcas, coste de peatones lejanos y recuperación de GPU. Ver RELEASE-REPORT.md para limitaciones residuales. Ninguna puntuación artística se deduce del número de pruebas.
+Para reproducir la comparación se necesita Pillow además de Playwright. Desde una copia limpia de la RC se puede usar un segundo worktree.
 
-CI 47523233137 identificó una pérdida de contexto durante compilación de shaders: createShader devolvía null y shaderSource detenía el callback antes de programar el siguiente frame. Se programa la continuidad al principio del callback y se comprueba la pérdida usando la instancia que estaba dibujando, conservando el fallback y descartando eventos tardíos del canvas retirado. Los errores que no correspondan a pérdida de contexto no se silencian. La prueba de recuperación continúa siendo obligatoria.
+```sh
+git worktree add --detach ../cab-base c52e80ad364b9fca4cd7521067f57938692b4cdc
+python3 tests/compare_releases.py ../cab-base
+```
+
+[Informe visual](docs/VISUAL-QA.md) · [Mediciones](docs/PERFORMANCE.md) · [Aceptación por categoría](docs/RELEASE-REPORT.md).

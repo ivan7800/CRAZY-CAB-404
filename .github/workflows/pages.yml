@@ -1,4 +1,4 @@
-name: Remastered quality and Pages
+name: Arcade quality and Pages
 on:
   push:
     branches: [main, remastered/3.0]
@@ -33,6 +33,8 @@ jobs:
       - run: python3 -m playwright install --with-deps chromium
       - name: WebGL game and offline PWA
         run: CAB_REQUIRE_GL=1 python3 tests/browser.py
+      - name: Disconnected standalone document
+        run: CAB_INLINE=1 CAB_REQUIRE_GL=1 python3 tests/browser.py
       - name: Actual standalone file
         run: CAB_INLINE=1 CAB_FILE=1 CAB_REQUIRE_GL=1 python3 tests/browser.py
       - name: Forced 2D fallback
@@ -59,7 +61,7 @@ jobs:
             assets/textures/
       - uses: actions/upload-artifact@v4
         with:
-          name: remastered-3.0-rc-distribution
+          name: arcade-rc-distribution
           path: site/
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'

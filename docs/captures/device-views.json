@@ -1,0 +1,110 @@
+[
+  {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "buffer": [
+      1920,
+      1080
+    ],
+    "profile": "medium",
+    "touchInput": false,
+    "stats": {
+      "engine": "Three.js r180",
+      "calls": 328,
+      "triangles": 391834,
+      "geometries": 172,
+      "textures": 22,
+      "scale": 1,
+      "submitMs": 2.3999999999068677,
+      "gpuMs": 1307.512458,
+      "observedFps": 6.548252435131624,
+      "frames": 16,
+      "loadError": null,
+      "readyDriver": "mara",
+      "shadowsEnabled": true
+    }
+  },
+  {
+    "viewport": [
+      1280,
+      800
+    ],
+    "buffer": [
+      1024,
+      640
+    ],
+    "profile": "low",
+    "touchInput": false,
+    "stats": {
+      "engine": "Three.js r180",
+      "calls": 159,
+      "triangles": 165128,
+      "geometries": 118,
+      "textures": 21,
+      "scale": 1,
+      "submitMs": 3.1000000000931323,
+      "gpuMs": 736.747418,
+      "observedFps": 1.8884552436106157,
+      "frames": 15,
+      "loadError": null,
+      "readyDriver": "mara",
+      "shadowsEnabled": false
+    }
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      312,
+      675
+    ],
+    "profile": "low",
+    "touchInput": true,
+    "stats": {
+      "engine": "Three.js r180",
+      "calls": 139,
+      "triangles": 120356,
+      "geometries": 101,
+      "textures": 21,
+      "scale": 1,
+      "submitMs": 6.7999999998137355,
+      "gpuMs": 127.118804,
+      "observedFps": 15.984015984015985,
+      "frames": 23,
+      "loadError": null,
+      "readyDriver": "mara",
+      "shadowsEnabled": false
+    }
+  },
+  {
+    "viewport": [
+      2560,
+      1440
+    ],
+    "buffer": [
+      2560,
+      1440
+    ],
+    "profile": "high",
+    "touchInput": false,
+    "stats": {
+      "engine": "Three.js r180",
+      "calls": 545,
+      "triangles": 845451,
+      "geometries": 192,
+      "textures": 29,
+      "scale": 1,
+      "submitMs": 13,
+      "gpuMs": 2773.795718,
+      "observedFps": 3.071017274472169,
+      "frames": 15,
+      "loadError": null,
+      "readyDriver": "mara",
+      "shadowsEnabled": true
+    }
+  }
+]

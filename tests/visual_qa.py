@@ -39,6 +39,13 @@ try:
   shot('title',keep=True)
   page.locator('#garageToggle').click();shot('garage',{'menu':True},True);page.locator('#garageToggle').click()
   for driver in ['mara','nico','lola','kai']:shot('taxi-'+driver,{'driver':driver,'menu':True},True)
+  # A second angle for each body, using the same orbit control as the garage.
+  page.locator('#garageToggle').click()
+  for driver in ['mara','nico','lola','kai']:
+   page.locator('#orbitNext').evaluate('(b)=>{for(let i=0;i<4;i++)b.click()}')
+   shot('rear-'+driver,{'driver':driver,'menu':True},True)
+   page.locator('#orbitBack').evaluate('(b)=>{for(let i=0;i<4;i++)b.click()}')
+  page.locator('#garageToggle').click()
   # The driving road and camera face toward each district, preserving main's topology.
   for name,z in [('altos',-150),('riviera',-92),('comercial',-34),('downtown',24),('sunset',82),('puerto',150)]:shot('district-'+name,{'x':0,'z':z,'yaw':0})
   if not os.environ.get('CAB_QA_FAST'):
@@ -46,6 +53,8 @@ try:
    import math
    shot('traffic',{'x':near['x']-math.sin(near['yaw'])*9,'z':near['z']+math.cos(near['yaw'])*9,'yaw':near['yaw']})
    shot('pedestrians',{'x':-29,'z':-58,'yaw':math.pi/2})
+   pose=page.evaluate('__cabQA.portrait()');page.screenshot(path=str(out/'pedestrian-close.png'))
+   report['captures'].append({'file':'pedestrian-close.png','setup':pose,'profile':'low','stats':page.evaluate('__cabQA.snapshot().renderer')})
    shot('coast',{'x':0,'z':172,'yaw':3.14159265359})
    shot('ramp',{'x':-145,'z':-81,'yaw':0,'v':18})
    shot('jump',{'x':-145,'z':-93,'yaw':0,'air':2.8,'v':20})
